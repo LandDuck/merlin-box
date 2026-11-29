@@ -64,6 +64,14 @@
       </td>
     </tr>
     <tr>
+      <td>屏蔽 LAN 侧 WebRTC <br />有限的端口屏蔽</td>
+      <td>✅ 已处理</td>
+      <td>
+        默认拦截（DROP UDP 3478:3479,5349,19302:19309），避免 UDP 直连泄露。<br>
+        可修改 merlin-box.sh 中的 MB_DISABLE_WEBRTC_FROM_LAN 变量手动禁用拦截功能。
+      </td>
+    </tr>
+    <tr>
       <td>smartdns 解析分流</td>
       <td>✅ 已支持</td>
       <td>
@@ -178,6 +186,7 @@
 - IPv6 需要本地网络和上游服务器均支持；MB_ENABLE_IPV6=1 时脚本会自动检测本地网络 IPv6 可用性，不可用时自动降级到 IPv4 流程。
 - ⚠️脚本无法检测上游服务器是否支持 IPv6，若上游不支持 IPv6，且 MB_ENABLE_IPV6=1，由于会走IPV6优先模式，可能导致无法上网。
 - QUIC 属于 UDP，无论是否开启 UDP 代理，项目均采取拦截方案（DROP UDP 443），因此会导致依赖 H3/QUIC 的网站在客户端侧无法以 QUIC 访问（通常会回退到 TCP/TLS；个别站点可能表现为打不开或异常）。
+- 屏蔽 WebRTC 仅屏蔽部分端口，无法完全屏蔽所有 WebRTC 流量；同时，如果开启了屏蔽 WebRTC 功能，可能会导致部分依赖 WebRTC 的应用无法正常使用。
 - ⚠️设备黑白名单功能依赖 device_blacklist.txt/device_whitelist.txt 文件是否存在，只要文件存在，脚本就会启用黑/白名单功能，如果不需要此功能，请删除这两个文件。
 - WEB UI 使用 ./merlin-box.sh server 启动，默认端口为 8080，可以启动时指定端口号：./merlin-box.sh server 8081 。登录用户名密码默认为 admin/merlinbox。
 
@@ -431,19 +440,19 @@ chmod +x merlin-box.sh
 主入口命令：
 
 ```bash
-./merlin-box.sh start                      #启动服务（默认参数: 1 1 0 0 1）
-./merlin-box.sh start 1 1 0 0 1            #显式参数启动：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen
+./merlin-box.sh start                      #启动服务（默认参数: 1 1 0 0 1 0）
+./merlin-box.sh start 1 1 0 0 1 0          #显式参数启动：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截
 ./merlin-box.sh stop                       #停止服务
 ./merlin-box.sh restart                    #重启服务
-./merlin-box.sh restart 1 1 0 0 1          #显式参数重启：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen
+./merlin-box.sh restart 1 1 0 0 1 0        #显式参数重启：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截
 ./merlin-box.sh server                     #启动 WEB UI server，默认端口为 8080，可以启动时指定端口号：./merlin-box.sh server 8081 。支持子命令 start/stop/restart，默认为 start。./merlin-box.sh server start 8081
 ./merlin-box.sh -h                         #显示帮助信息
 ./merlin-box.sh -v                         #显示版本信息
 ```
 
 - ▶️`start`：清理旧规则 -> 启动 sing-box -> 启动 smartdns -> 重启 dnsmasq
-- `start` 参数（均可选，每个参数值为 `0` 或 `1`，默认值 `1 1 0 0 1`）：
-    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open`
+- `start` 参数（均可选，每个参数值为 `0` 或 `1`，默认值 `1 1 0 0 1 0`）：
+    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block`
 - ⏹️ `stop`：停止 sing-box/smartdns -> 清理 iptables/ip6tables/ip rule/ipset -> 重启 dnsmasq
 
 安装与卸载（开机启动）：

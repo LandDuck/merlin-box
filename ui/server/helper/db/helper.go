@@ -293,6 +293,7 @@ func GetBaseConfig() (resp.BaseConfigFull, error) {
 		DnsChina:       file.DNS.China,
 		DnsForeign:     file.DNS.Foreign,
 		TcpFastOpen:    file.BaseConfig.TcpFastOpen,
+		DisableWebRTC:  file.BaseConfig.DisableWebRTC,
 	}, nil
 }
 
@@ -308,6 +309,7 @@ func SaveBaseConfig(config resp.BaseConfigFull) error {
 		DisableQUIC:    config.DisableQUIC,
 		RouteSelfProxy: config.RouteSelfProxy,
 		TcpFastOpen:    config.TcpFastOpen,
+		DisableWebRTC:  config.DisableWebRTC,
 	}
 	file.DNS = dbModel.DNSInfo{
 		China:   config.DnsChina,
@@ -327,6 +329,7 @@ const (
 	defaultEnableUDP      = 0
 	defaultRouteSelfProxy = 0
 	defaultTcpFastOpen    = 0
+	defaultDisableWebRTC  = 0
 )
 
 // GetBaseConfigScriptArgs 获取 start/restart 使用的基础配置脚本参数
@@ -343,6 +346,7 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 			DisableQUIC    *int `json:"disableQUIC"`
 			RouteSelfProxy *int `json:"routeSelfProxy"`
 			TcpFastOpen    *int `json:"tcpFastOpen"`
+			DisableWebRTC  *int `json:"disableWebRTC"`
 		} `json:"baseConfig"`
 	}
 	if err := json.Unmarshal(content, &file); err != nil {
@@ -354,6 +358,7 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 	enableUDP := fallbackBinaryConfig(file.BaseConfig.EnableUDP, defaultEnableUDP)
 	routeSelfProxy := fallbackBinaryConfig(file.BaseConfig.RouteSelfProxy, defaultRouteSelfProxy)
 	tcpFastOpen := fallbackBinaryConfig(file.BaseConfig.TcpFastOpen, defaultTcpFastOpen)
+	disableWebRTC := fallbackBinaryConfig(file.BaseConfig.DisableWebRTC, defaultDisableWebRTC)
 
 	return []string{
 		strconv.Itoa(enableIPv6),
@@ -361,6 +366,7 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 		strconv.Itoa(enableUDP),
 		strconv.Itoa(routeSelfProxy),
 		strconv.Itoa(tcpFastOpen),
+		strconv.Itoa(disableWebRTC),
 	}, nil
 }
 

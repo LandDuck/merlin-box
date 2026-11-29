@@ -592,6 +592,13 @@ setup_lan_tproxy()
         iptables -t mangle -A "$MB_PROXY_CHAIN" -p udp --dport 443 -j DROP
     fi
 
+    # 3.1 仅在开关开启时屏蔽部分WebRTC流量 (UDP 3478:3479,5349,19302:19309)
+    if [ "$MB_DISABLE_WEBRTC_FROM_LAN" = "1" ]; then
+        iptables -t mangle -A "$MB_PROXY_CHAIN" -p udp --dport 3478:3479 -j DROP
+        iptables -t mangle -A "$MB_PROXY_CHAIN" -p udp --dport 5349 -j DROP
+        iptables -t mangle -A "$MB_PROXY_CHAIN" -p udp --dport 19302:19309 -j DROP
+    fi
+
     # 4. 剩余流量全部送入 TPROXY，使用全局变量端口和打标值
     iptables -t mangle -A "$MB_PROXY_CHAIN" -p tcp -j TPROXY --on-port "$MB_TPROXY_PORT" --tproxy-mark "$MB_FWMARK"
     # UDP 支持
@@ -664,6 +671,13 @@ setup_lan_tproxy_ipv6()
     # 3. 仅在开关开启时屏蔽局域网的 v6 QUIC (UDP 443)
     if [ "$MB_DISABLE_QUIC_FROM_LAN" = "1" ]; then
         ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p udp --dport 443 -j DROP
+    fi
+
+    # 3.1 仅在开关开启时屏蔽部分WebRTC流量 (UDP 3478:3479,5349,19302:19309)
+    if [ "$MB_DISABLE_WEBRTC_FROM_LAN" = "1" ]; then
+        ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p udp --dport 3478:3479 -j DROP
+        ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p udp --dport 5349 -j DROP
+        ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p udp --dport 19302:19309 -j DROP
     fi
 
     # 4. 剩余 TCP 流量全部送入 TPROXY 本地端口

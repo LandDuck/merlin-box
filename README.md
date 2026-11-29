@@ -5,7 +5,6 @@
 - English
 - [简体中文](README.zh-CN.md)
 
-
 A **sing-box + smartdns** routing and proxy script solution based on the **ASUSWRT-Merlin** router environment.
 
 This project aims to clearly separate responsibilities:
@@ -60,6 +59,14 @@ This project aims to clearly separate responsibilities:
       <td>
         Blocks by default (DROP UDP 443) to prevent UDP direct connection leaks.<br>
         You can disable this by modifying the MB_DISABLE_QUIC_FROM_LAN variable in merlin-box.sh.
+      </td>
+    </tr>
+    <tr>
+      <td>Block LAN-side WebRTC <br />Limited Port Blocking</td>
+      <td>✅ Handled</td>
+      <td>
+        Blocks by default (DROP UDP 3478:3479,5349,19302:19309) to prevent UDP direct connection leaks.<br>
+        You can disable this by modifying the MB_DISABLE_WEBRTC_FROM_LAN variable in merlin-box.sh.
       </td>
     </tr>
     <tr>
@@ -177,8 +184,10 @@ This project aims to clearly separate responsibilities:
 - IPv6 requires both local network and upstream server support; when MB_ENABLE_IPV6=1, the script will automatically detect local network IPv6 availability and automatically downgrade to IPv4 if unavailable.
 - ⚠️ The script cannot detect whether the upstream server supports IPv6. If the upstream does not support IPv6 and MB_ENABLE_IPV6=1, since IPv6 priority mode will be used, you may not be able to connect to the internet.
 - QUIC is part of UDP. Regardless of whether UDP proxy is enabled, the project adopts an interception scheme (DROP UDP 443), which means websites that rely on H3/QUIC will not be able to access via QUIC on the client side (usually falls back to TCP/TLS; some sites may fail to open or behave abnormally).
+- Blocking WebRTC only blocks certain ports and cannot completely block all WebRTC traffic. Additionally, if the WebRTC blocking feature is enabled, some applications that rely on WebRTC may not function properly.
 - ⚠️ Device blacklist and whitelist functionality depends on whether device_blacklist.txt/device_whitelist.txt files exist. As long as the files exist, the script will enable the blacklist/whitelist functionality. If you do not need this feature, please delete these two files.
 - WEB UI is started using ./merlin-box.sh server, with the default port being 8080. You can specify a port when starting: ./merlin-box.sh server 8081. The default login username/password is admin/merlinbox.
+
 ---
 
 # 🖥️ UI Preview
@@ -364,8 +373,8 @@ chmod +x merlin-box.sh
 
    Use the default credentials:
 
-  * Username: `admin`
-  * Password: `merlinbox`
+* Username: `admin`
+* Password: `merlinbox`
 
 4. **Configure Proxy Nodes**
 
@@ -375,15 +384,14 @@ chmod +x merlin-box.sh
 
    Adjust the following settings according to your needs:
 
-  * DNS upstream servers
-  * IP whitelist / blacklist
-  * Domain blacklist
-  * Other routing and proxy settings
+* DNS upstream servers
+* IP whitelist / blacklist
+* Domain blacklist
+* Other routing and proxy settings
 
 6. **Start the Proxy**
 
    Once the configuration is complete, start the proxy service.
-
 
 ---
 
@@ -430,19 +438,19 @@ chmod +x merlin-box.sh
 Main entry command:
 
 ```bash
-./merlin-box.sh start                      #Start service (defaults: 1 1 0 0 1)
-./merlin-box.sh start 1 1 0 0 1            #Start with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen
+./merlin-box.sh start                      #Start service (defaults: 1 1 0 0 1 0)
+./merlin-box.sh start 1 1 0 0 1 0            #Start with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block
 ./merlin-box.sh stop                       #Stop service
 ./merlin-box.sh restart                    #Restart service
-./merlin-box.sh restart 1 1 0 0 1          #Restart with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen
+./merlin-box.sh restart 1 1 0 0 1 0          #Restart with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block
 ./merlin-box.sh server                     #Start WEB UI server, default port is 8080, can specify port on startup: ./merlin-box.sh server 8081. Supports subcommands start/stop/restart, default is start. ./merlin-box.sh server start 8081
 ./merlin-box.sh -h                         #Show help information
 ./merlin-box.sh -v                         #Show version information
 ```
 
 - ▶️ `start`: Clean old rules -> Start sing-box -> Start smartdns -> Restart dnsmasq
-- `start` parameters (all optional, each value is `0` or `1`, default is `1 1 0 0 1`):
-  - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open`
+- `start` parameters (all optional, each value is `0` or `1`, default is `1 1 0 0 1 0`):
+    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block`
 - ⏹️ `stop`: Stop sing-box/smartdns -> Clean iptables/ip6tables/ip rule/ipset -> Restart dnsmasq
 
 Installation and uninstallation (boot startup):
@@ -471,14 +479,17 @@ Tool commands:
 ```
 
 1. Commands are only executed on the local system (or WSL), not on the router. Compression depends on the upx tool.
+
 - The binary files included in this repository have been compressed.
 - ⚠️ While compression can significantly reduce file size, startup will be slower than the original program.
 
 2. Rule updates have two behaviors:
+
 - In development mode, a Python script is called to download the latest rule files from three sources and overwrite the local files.
 - In production mode (on the router), wget is used to download the latest rule files from the raw files of this repository and overwrite the local files.
 
 3. Subscription conversion has two behaviors:
+
 - In development mode, a Python script is called to convert the subscription to sing-box configuration.
 - In production mode (on the router), the merlin-box (under development) binary file is called for conversion.
 

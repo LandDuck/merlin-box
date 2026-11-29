@@ -75,6 +75,8 @@ MB_DISABLE_QUIC_FROM_LAN=1
 MB_ENABLE_UDP=0
 # 是否启用路由自身代理 (0 DISABLE, 1 ENABLE)。需要 singbox 的 inbound 配置中有 redirect
 MB_ENABLE_ONESELF_PROXY=0
+# 屏蔽来自局域网的WebRTC (0 不屏蔽, 1 屏蔽)
+MB_DISABLE_WEBRTC_FROM_LAN=0
 
 # 引入fun.sh脚本, ./sh/fun.sh
 if [ -f "$CUR_DIR/sh/fun.sh" ]; then
@@ -95,9 +97,9 @@ show_help() {
   $SCRIPT_NAME <command> [args]
 
 命令:
-  start             启动服务，可选参数: [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)]
+  start             启动服务，可选参数: [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]
   stop              停止服务
-  restart           重启服务，可选参数: [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)]
+  restart           重启服务，可选参数: [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]
   restart_singbox   仅重启 sing-box 服务
   restart_smartdns  仅重启 smartdns 服务
   server            启动WEBUI服务，子命令：start/stop/restart 默认start，可选参数: [port]
@@ -127,12 +129,13 @@ test 子命令:
   print        测试彩色打印输出
   debug        测试调试函数
 
-start 参数说明 (默认值: 1 1 0 0 1):
+start 参数说明 (默认值: 1 1 0 0 1 0):
   enable_ipv6            是否启用 IPv6 (0/1)
   disable_quic_from_lan  是否屏蔽 LAN 侧 QUIC (0/1)
   enable_udp             是否启用 UDP 代理 (0/1)
   enable_oneself_proxy   是否启用路由自身代理 (0/1)
   tcp_fast_open          TCP Fast Open 值 (0/1/2/3)
+  enable_webrtc_block    是否屏蔽 LAN 侧 WebRTC (0/1)
 
 选项:
   -h, --help    显示帮助信息
@@ -166,6 +169,7 @@ start() {
   local start_enable_udp="${3:-$MB_ENABLE_UDP}"
   local start_enable_oneself_proxy="${4:-$MB_ENABLE_ONESELF_PROXY}"
   local tcp_fast_open="${5:-1}"
+  local start_enable_webRTC_from_lan="${6:-$MB_DISABLE_WEBRTC_FROM_LAN}"
 
   case "$start_enable_ipv6" in
     0|1) ;;
@@ -195,13 +199,21 @@ start() {
       exit 1
       ;;
   esac
+  case "$start_enable_webRTC_from_lan" in
+    0|1) ;;
+    *)
+      print_error "错误: start 参数 enable_webRTC_from_lan 只能是 0 或 1，当前值: '$start_enable_webRTC_from_lan'"
+      exit 1
+      ;;
+  esac
 
   MB_ENABLE_IPV6="$start_enable_ipv6"
   MB_DISABLE_QUIC_FROM_LAN="$start_disable_quic_from_lan"
   MB_ENABLE_UDP="$start_enable_udp"
   MB_ENABLE_ONESELF_PROXY="$start_enable_oneself_proxy"
+  MB_DISABLE_WEBRTC_FROM_LAN="$start_enable_webRTC_from_lan"
 
-	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${tcp_fast_open}"
+	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${MB_DISABLE_WEBRTC_FROM_LAN} ${tcp_fast_open}"
 
   # 如果已经启用IPV6支持，使用 check_ipv6_support 函数检测当前路由是否支持IPv6，如果不支持则禁用IPv6支持
   if [ "$MB_ENABLE_IPV6" -eq 1 ]; then
@@ -278,12 +290,12 @@ restart() {
 
   #如果未在路由器中执行, 直接return并给出警告
   if ! is_running_on_router; then
-      print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。$1 $2 $3 $4 $5"
+      print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。$1 $2 $3 $4 $5 $6"
       #print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。"
       return 1
   fi
 
-  print_line "restart merlin-box $1 $2 $3 $4 $5"
+  print_line "restart merlin-box $1 $2 $3 $4 $5 $6"
 
   stop_singbox
   stop_smartdns
@@ -293,7 +305,7 @@ restart() {
     rm -f "$PID_FILE"
   fi
   sleep 2
-  start "$1" "$2" "$3" "$4" "$5"
+  start "$1" "$2" "$3" "$4" "$5" "$6"
 }
 
 #=========================================
@@ -634,12 +646,12 @@ main() {
       esac
       ;;
 		start)
-      if [ "$#" -gt 6 ]; then
-        print_error "错误: start 最多支持 5 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)]"
+      if [ "$#" -gt 7 ]; then
+        print_error "错误: start 最多支持 6 个可选参数，当前传入: $(($# - 1))"
+        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]"
         exit 1
       fi
-			start "$2" "$3" "$4" "$5" "$6"
+			start "$2" "$3" "$4" "$5" "$6" "$7"
 			;;
 		stop)
 			stop
@@ -737,12 +749,12 @@ main() {
       esac
       ;;
 	  restart)
-	    if [ "$#" -gt 6 ]; then
-        print_error "错误: restart 最多支持 5 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)]"
+	    if [ "$#" -gt 7 ]; then
+        print_error "错误: restart 最多支持 6 个可选参数，当前传入: $(($# - 1))"
+        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]"
         exit 1
       fi
-			restart "$2" "$3" "$4" "$5" "$6"
+			restart "$2" "$3" "$4" "$5" "$6" "$7"
 			;;
 	  restart_singbox)
       restart_singbox

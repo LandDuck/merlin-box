@@ -171,6 +171,7 @@ class BaseConfig extends React.Component {
                     disableQUIC: data.disableQUIC ?? 1,
                     routeSelfProxy: data.routeSelfProxy ?? 0,
                     tcpFastOpen: data.tcpFastOpen ?? 0,
+                    disableWebRTC: data.disableWebRTC ?? 0,
                     dnsChina1: (data.dnsChina && data.dnsChina[0]) || "223.5.5.5",
                     dnsChina2: (data.dnsChina && data.dnsChina[1]) || "119.28.28.28",
                     dnsForeign1: (data.dnsForeign && data.dnsForeign[0]) || "https://cloudflare-dns.com/dns-query",
@@ -205,6 +206,7 @@ class BaseConfig extends React.Component {
                 disableQUIC: s.disableQUIC,
                 routeSelfProxy: s.routeSelfProxy,
                 tcpFastOpen: s.tcpFastOpen,
+                disableWebRTC: s.disableWebRTC,
                 dnsChina: [s.dnsChina1, s.dnsChina2],
                 dnsForeign: [s.dnsForeign1, s.dnsForeign2]
             },
@@ -272,6 +274,23 @@ class BaseConfig extends React.Component {
                                         const val = checked ? 1 : 0;
                                         this.setState({disableQUIC: val});
                                         this.#saveWith({disableQUIC: val});
+                                    }}
+                                />
+                            </antd.Tooltip>
+                        </div>
+                    </div>
+                    <div className="item">
+                        <div className="item-name">
+                            禁用WebRTC
+                        </div>
+                        <div className="item-comp">
+                            <antd.Tooltip title="启用后，将通过屏蔽常用端口有限拦截局域网设备的WebRTC流量，以降低真实IP泄露风险，但无法保证完全防止泄露，并可能影响视频通话等正常的WebRTC应用。">
+                                <antd.Switch
+                                    checked={this.state.disableWebRTC === 1}
+                                    onChange={(checked) => {
+                                        const val = checked ? 1 : 0;
+                                        this.setState({disableWebRTC: val});
+                                        this.#saveWith({disableWebRTC: val});
                                     }}
                                 />
                             </antd.Tooltip>

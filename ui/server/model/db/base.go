@@ -30,6 +30,8 @@ type BaseConfigInfo struct {
 	RouteSelfProxy int `json:"routeSelfProxy"`
 	// TcpFastOpen 是否启用 TCP Fast Open，0 禁用，1 仅启用客户端，3 启用客户端和服务端
 	TcpFastOpen int `json:"tcpFastOpen"`
+	// DisableWebRTC 是否禁用 WebRTC，1 禁用，0 不禁用
+	DisableWebRTC int `json:"disableWebRTC"`
 }
 
 // DNSInfo DNS 配置
