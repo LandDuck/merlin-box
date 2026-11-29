@@ -76,7 +76,7 @@ MB_ENABLE_UDP=0
 # 是否启用路由自身代理 (0 DISABLE, 1 ENABLE)。需要 singbox 的 inbound 配置中有 redirect
 MB_ENABLE_ONESELF_PROXY=0
 # 屏蔽来自局域网的WebRTC (0 不屏蔽, 1 屏蔽)
-MB_DISABLE_WEBRTC_FROM_LAN=0
+MB_DISABLE_WEBRTC_FROM_LAN=1
 
 # 引入fun.sh脚本, ./sh/fun.sh
 if [ -f "$CUR_DIR/sh/fun.sh" ]; then
