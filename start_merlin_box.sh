@@ -152,7 +152,7 @@ if { [ "$FROM" = "wan_event" ] && [ "$P1" = "0" ] && [ "$P2" = "connected" ]; } 
           disableQUIC=$(get_json_value "disableQUIC" 1 "$MD_ROOT_DIR/db/db.json")
           routeSelfProxy=$(get_json_value "routeSelfProxy" 0 "$MD_ROOT_DIR/db/db.json")
           tcpFastOpen=$(get_json_value "tcpFastOpen" 0 "$MD_ROOT_DIR/db/db.json")
-          disableWebRTC=$(get_json_value "disableWebRTC" 0 "$MD_ROOT_DIR/db/db.json")
+          disableWebRTC=$(get_json_value "disableWebRTC" 1 "$MD_ROOT_DIR/db/db.json")
           #显式参数重启：IPv6 QUIC拦截 UDP 自身代理 TCP快速打开
           ./merlin-box.sh restart "$enableIPv6" "$disableQUIC" "$enableUDP" "$routeSelfProxy" "$disableWebRTC" "$tcpFastOpen" >> "$LOGFILE" 2>&1
           EXIT_CODE=$?
