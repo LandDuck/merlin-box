@@ -24,7 +24,7 @@ class BaseConfig extends React.Component {
     //中国DNS列表
     #chinaDnsList = [
         {
-            label: "IPv4",
+            label: "Public UDP IPv4",
             options: [
                 {
                     "value": "223.5.5.5",
@@ -73,7 +73,7 @@ class BaseConfig extends React.Component {
             ]
         },
         {
-            label: "IPv6",
+            label: "Public UDP IPv6",
             options: [
                 {
                     "value": "2400:3200::1",
@@ -102,7 +102,7 @@ class BaseConfig extends React.Component {
     //国际DNS列表
     #foreignDnsList = [
         {
-            label: "IPv4",
+            label: "DoH IPv4",
             options: [
                 {
                     "value": "https://1.1.1.1/dns-query",
@@ -147,7 +147,7 @@ class BaseConfig extends React.Component {
             ]
         },
         {
-            label: "IPv6",
+            label: "DoH IPv6",
             options: [
                 {
                     "value": "https://[2606:4700:4700::1111]/dns-query",
@@ -193,6 +193,7 @@ class BaseConfig extends React.Component {
         },
     ]
 
+    //TcpFastOpen选项列表
     #tcpFastOpenOptions = [
         {
             "value": 0,
@@ -216,6 +217,8 @@ class BaseConfig extends React.Component {
         super(props);
         this.state = {
             inited: false,
+
+            chinaDnsList: this.#chinaDnsList,
 
             enableIPv6: 1,
             enableUDP: 0,
@@ -242,6 +245,35 @@ class BaseConfig extends React.Component {
      * 加载数据
      */
     #load() {
+        //获取ISP DNS列表
+        this.$http.sendPost({
+            url: this.$config.apis.comm_getIspDNS,
+            success: (data) => {
+                if (data && data.length > 0) {
+                    const arr = data.split(" ");
+                    const ispDns = {
+                        label: "ISP DNS",
+                        options: []
+                    }
+                    for (let i = 0; i < arr.length; i++) {
+                        const ip = arr[i].trim();
+                        ispDns.options.push({
+                            value: ip,
+                            label: `ISP DNS ${i + 1} (${ip})`
+                        })
+                    }
+                    if (ispDns.options.length > 0) {
+                        this.setState({
+                            chinaDnsList: [ispDns, ...this.#chinaDnsList]
+                        });
+                    }
+                }
+            },
+            fail: (err) => {
+                return true;
+            }
+        });
+        // 获取基础配置
         this.$http.sendPost({
             url: this.$config.apis.comm_getBaseConfig,
             success: (data) => {
@@ -429,7 +461,7 @@ class BaseConfig extends React.Component {
                                     this.setState({dnsChina1: val});
                                     this.#saveWith({dnsChina1: val});
                                 }}
-                                options={this.#chinaDnsList}
+                                options={this.state.chinaDnsList}
                             />
                         </div>
                     </div>
@@ -445,7 +477,7 @@ class BaseConfig extends React.Component {
                                     this.setState({dnsChina2: val});
                                     this.#saveWith({dnsChina2: val});
                                 }}
-                                options={this.#chinaDnsList}
+                                options={this.state.chinaDnsList}
                             />
                         </div>
                     </div>

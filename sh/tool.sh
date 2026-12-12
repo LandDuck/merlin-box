@@ -1352,3 +1352,16 @@ get_router_lan_ip() {
     return 1
   fi
 }
+
+#=========================================
+# 显示路由器ISP DNS
+#=========================================
+show_isp_dns() {
+  local dns_servers
+  dns_servers="$(nvram get wan0_dns 2>/dev/null)"
+  if [ -n "$dns_servers" ]; then
+    print_normal "路由器ISP DNS: $dns_servers"
+  else
+    print_warning "无法获取路由器ISP DNS"
+  fi
+}

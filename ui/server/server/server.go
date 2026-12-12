@@ -117,6 +117,8 @@ func startHTTPServer(port int) {
 	router.Post("/api/load_subscription", handlers.LoadSubscription)
 	router.Post("/api/update_subscription_nodes", handlers.UpdateSubscriptionNodes)
 
+	router.Post("/api/get_isp_dns", handlers.GetIspDNS)
+
 	logger.Success("HTTP server is running on port ", port)
 
 	lanIP, err := getLanIP()

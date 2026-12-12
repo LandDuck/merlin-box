@@ -297,3 +297,20 @@ func ShowDhcpClientList(w http.ResponseWriter, r *http.Request) {
 	}
 	httpHelper.ResponseSuccess(w, output)
 }
+
+// GetIspDNS 返回运营商 DNS 服务器列表
+func GetIspDNS(w http.ResponseWriter, r *http.Request) {
+	output, err := runServiceScript("tool", "show_isp_dns")
+	if err != nil {
+		httpHelper.ResponseFailure(w, "获取 运营商 DNS 服务器列表失败: "+err.Error())
+		return
+	}
+	//output := "路由器ISP DNS: 222.222.222.222 222.222.222.223"
+	// 将 output 用 ':' 分割成数组，并去除空字符串
+	arr := strings.Split(output, ":")
+	if len(arr) != 2 {
+		httpHelper.ResponseFailure(w, "获取 运营商 DNS 服务器列表失败: 输出格式不正确")
+		return
+	}
+	httpHelper.ResponseSuccess(w, strings.TrimSpace(arr[1]))
+}

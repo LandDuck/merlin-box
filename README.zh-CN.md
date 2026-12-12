@@ -477,6 +477,7 @@ chmod +x merlin-box.sh
 ./merlin-box.sh tool build_ui               #构建 WEB UI 及 相关资源
 ./merlin-box.sh tool build_merlinbox        #构建 merlin-box 服务端
 ./merlin-box.sh tool package                #打包最终文件
+./merlin-box.sh tool show_isp_dns           #显示运营商 DNS 服务器列表
 ./merlin-box.sh tool -h
 ```
 

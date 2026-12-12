@@ -124,6 +124,7 @@ tool 子命令:
   build_merlinbox    编译构建 merlin-box 可执行文件
   build_ui           构建 web-ui
   package            打包为tar.gz文件
+  show_isp_dns       显示运营商 DNS 服务器列表
 
 test 子命令:
   print        测试彩色打印输出
@@ -674,6 +675,9 @@ main() {
       ;;
     tool)
       case "$2" in
+        show_isp_dns)
+          show_isp_dns
+          ;;
         compress_singbox)
           compress_singbox
           ;;
@@ -739,11 +743,11 @@ main() {
           ;;
         -h|--help|"")
           print_normal "用法: $SCRIPT_NAME tool <subcommand>"
-          print_normal "可用子命令: compress_singbox, compress_smartdns, compress_merlinbox, show_devices, update_rules, build_singbox, download_smartdns, sub2box, sub2nodes, build_ui, build_merlinbox, package"
+          print_normal "可用子命令: compress_singbox, compress_smartdns, compress_merlinbox, show_devices, update_rules, build_singbox, download_smartdns, sub2box, sub2nodes, build_ui, build_merlinbox, package, show_isp_dns"
           ;;
         *)
           print_error "错误: 不支持的工具子命令 '$2'"
-          print_normal "可用子命令: compress_singbox, compress_smartdns, compress_merlinbox, show_devices, update_rules, build_singbox, download_smartdns, sub2box, sub2nodes, build_ui, build_merlinbox, package"
+          print_normal "可用子命令: compress_singbox, compress_smartdns, compress_merlinbox, show_devices, update_rules, build_singbox, download_smartdns, sub2box, sub2nodes, build_ui, build_merlinbox, package, show_isp_dns"
           exit 1
           ;;
       esac

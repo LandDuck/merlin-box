@@ -475,6 +475,7 @@ Tool commands:
 ./merlin-box.sh tool build_ui               #Build WEB UI front-end and resources
 ./merlin-box.sh tool build_merlinbox        #Build merlin-box server
 ./merlin-box.sh tool package                #Build final package
+./merlin-box.sh tool show_isp_dns           #Show ISP DNS server list
 ./merlin-box.sh tool -h
 ```
 
