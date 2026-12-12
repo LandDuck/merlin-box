@@ -24,93 +24,173 @@ class BaseConfig extends React.Component {
     //中国DNS列表
     #chinaDnsList = [
         {
-            "value": "223.5.5.5",
-            "label": "阿里 DNS(223.5.5.5)"
+            label: "IPv4",
+            options: [
+                {
+                    "value": "223.5.5.5",
+                    "label": "阿里 DNS(223.5.5.5)"
+                },
+                {
+                    "value": "223.6.6.6",
+                    "label": "阿里 DNS(223.6.6.6)"
+                },
+                {
+                    "value": "119.28.28.28",
+                    "label": "腾讯 DNSPod(119.28.28.28)"
+                },
+                {
+                    "value": "119.29.29.29",
+                    "label": "腾讯 DNSPod(119.29.29.29)"
+                },
+                {
+                    "value": "114.114.114.114",
+                    "label": "114 DNS(114.114.114.114)"
+                },
+                {
+                    "value": "114.114.115.115",
+                    "label": "114 DNS(114.114.115.115)"
+                },
+                {
+                    "value": "180.76.76.76",
+                    "label": "百度 DNS(180.76.76.76)"
+                },
+                {
+                    "value": "180.184.1.1",
+                    "label": "火山引擎 DNS(180.184.1.1)"
+                },
+                {
+                    "value": "180.184.2.2",
+                    "label": "火山引擎 DNS(180.184.2.2)"
+                },
+                {
+                    "value": "1.2.4.8",
+                    "label": "CNNIC SDNS(1.2.4.8)"
+                },
+                {
+                    "value": "210.2.4.8",
+                    "label": "CNNIC SDNS(210.2.4.8)"
+                }
+            ]
         },
         {
-            "value": "223.6.6.6",
-            "label": "阿里 DNS(223.6.6.6)"
+            label: "IPv6",
+            options: [
+                {
+                    "value": "2400:3200::1",
+                    "label": "阿里 DNS(2400:3200::1)"
+                },
+                {
+                    "value": "2400:3200:baba::1",
+                    "label": "阿里 DNS(2400:3200:baba::1)"
+                },
+                {
+                    "value": "2402:4e00::",
+                    "label": "腾讯 DNSPod(2402:4e00::)"
+                },
+                {
+                    "value": "2402:4e00:1::",
+                    "label": "腾讯 DNSPod(2402:4e00:1::)"
+                },
+                {
+                    "value": "2001:dc7:1000::1",
+                    "label": "CNNIC SDNS(2001:dc7:1000::1)"
+                }
+            ]
         },
-        {
-            "value": "119.28.28.28",
-            "label": "腾讯 DNSPod(119.28.28.28)"
-        },
-        {
-            "value": "119.29.29.29",
-            "label": "腾讯 DNSPod(119.29.29.29)"
-        },
-        {
-            "value": "114.114.114.114",
-            "label": "114 DNS(114.114.114.114)"
-        },
-        {
-            "value": "114.114.115.115",
-            "label": "114 DNS(114.114.115.115)"
-        },
-        {
-            "value": "180.76.76.76",
-            "label": "百度 DNS(180.76.76.76)"
-        },
-        {
-            "value": "180.184.1.1",
-            "label": "火山引擎 DNS(180.184.1.1)"
-        },
-        {
-            "value": "180.184.2.2",
-            "label": "火山引擎 DNS(180.184.2.2)"
-        },
-        {
-            "value": "1.2.4.8",
-            "label": "CNNIC SDNS(1.2.4.8)"
-        },
-        {
-            "value": "210.2.4.8",
-            "label": "CNNIC SDNS(210.2.4.8)"
-        }
     ]
 
     //国际DNS列表
     #foreignDnsList = [
         {
-            "value": "https://1.1.1.1/dns-query",
-            "label": "Cloudflare"
+            label: "IPv4",
+            options: [
+                {
+                    "value": "https://1.1.1.1/dns-query",
+                    "label": "Cloudflare"
+                },
+                {
+                    "value": "https://1.1.1.2/dns-query",
+                    "label": "Cloudflare Security"
+                },
+                {
+                    "value": "https://1.1.1.3/dns-query",
+                    "label": "Cloudflare Family"
+                },
+                {
+                    "value": "https://8.8.8.8/dns-query",
+                    "label": "Google"
+                },
+                {
+                    "value": "https://9.9.9.9/dns-query",
+                    "label": "Quad9 Security"
+                },
+                {
+                    "value": "https://9.9.9.10/dns-query",
+                    "label": "Quad9 Unfiltered"
+                },
+                {
+                    "value": "https://9.9.9.11/dns-query",
+                    "label": "Quad9 Security + ECS"
+                },
+                {
+                    "value": "https://94.140.14.14/dns-query",
+                    "label": "AdGuard"
+                },
+                {
+                    "value": "https://94.140.14.15/dns-query",
+                    "label": "AdGuard Family"
+                },
+                {
+                    "value": "https://208.67.222.222/dns-query",
+                    "label": "OpenDNS"
+                }
+            ]
         },
         {
-            "value": "https://1.1.1.2/dns-query",
-            "label": "Cloudflare Security"
+            label: "IPv6",
+            options: [
+                {
+                    "value": "https://[2606:4700:4700::1111]/dns-query",
+                    "label": "Cloudflare"
+                },
+                {
+                    "value": "https://[2606:4700:4700::1112]/dns-query",
+                    "label": "Cloudflare Security"
+                },
+                {
+                    "value": "https://[2606:4700:4700::1113]/dns-query",
+                    "label": "Cloudflare Family"
+                },
+                {
+                    "value": "https://[2001:4860:4860::8888]/dns-query",
+                    "label": "Google"
+                },
+                {
+                    "value": "https://[2620:fe::fe]/dns-query",
+                    "label": "Quad9 Security"
+                },
+                {
+                    "value": "https://[2620:fe::10]/dns-query",
+                    "label": "Quad9 Unfiltered"
+                },
+                {
+                    "value": "https://[2620:fe::11]/dns-query",
+                    "label": "Quad9 Security + ECS"
+                },
+                {
+                    "value": "https://[2a10:50c0::ad1:ff]/dns-query",
+                    "label": "AdGuard"
+                },
+                {
+                    "value": "https://[2a10:50c0::bad1:ff]/dns-query",
+                    "label": "AdGuard Family"
+                },
+                {
+                    "value": "https://[2620:119:35::35]/dns-query",
+                    "label": "OpenDNS"
+                }
+            ]
         },
-        {
-            "value": "https://1.1.1.3/dns-query",
-            "label": "Cloudflare Family"
-        },
-        {
-            "value": "https://8.8.8.8/dns-query",
-            "label": "Google"
-        },
-        {
-            "value": "https://9.9.9.9/dns-query",
-            "label": "Quad9 Security"
-        },
-        {
-            "value": "https://9.9.9.10/dns-query",
-            "label": "Quad9 Unfiltered"
-        },
-        {
-            "value": "https://9.9.9.11/dns-query",
-            "label": "Quad9 Security + ECS"
-        },
-        {
-            "value": "https://94.140.14.14/dns-query",
-            "label": "AdGuard"
-        },
-        {
-            "value": "https://94.140.14.15/dns-query",
-            "label": "AdGuard Family"
-        },
-        {
-            "value": "https://208.67.222.222/dns-query",
-            "label": "OpenDNS"
-        }
     ]
 
     #tcpFastOpenOptions = [
@@ -146,8 +226,8 @@ class BaseConfig extends React.Component {
             dnsChina1: "223.5.5.5",
             dnsChina2: "119.28.28.28",
 
-            dnsForeign1: "https://cloudflare-dns.com/dns-query",
-            dnsForeign2: "https://dns.google/dns-query"
+            dnsForeign1: "https://1.1.1.1/dns-query",
+            dnsForeign2: "https://8.8.8.8/dns-query"
         };
     }
 
@@ -174,8 +254,8 @@ class BaseConfig extends React.Component {
                     disableWebRTC: data.disableWebRTC ?? 0,
                     dnsChina1: (data.dnsChina && data.dnsChina[0]) || "223.5.5.5",
                     dnsChina2: (data.dnsChina && data.dnsChina[1]) || "119.28.28.28",
-                    dnsForeign1: (data.dnsForeign && data.dnsForeign[0]) || "https://cloudflare-dns.com/dns-query",
-                    dnsForeign2: (data.dnsForeign && data.dnsForeign[1]) || "https://dns.google/dns-query",
+                    dnsForeign1: (data.dnsForeign && data.dnsForeign[0]) || "https://1.1.1.1/dns-query",
+                    dnsForeign2: (data.dnsForeign && data.dnsForeign[1]) || "https://8.8.8.8/dns-query",
                     inited: true
                 });
             }
