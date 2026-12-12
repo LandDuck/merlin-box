@@ -187,11 +187,11 @@ class SubscriptionList extends React.Component {
                     <span>添加订阅</span>
                 </button>
             </div>
-            <div className="subscription-table">
+            <div className="list-table">
                 <div className="table-header">
                     <div className="col-index">序号</div>
                     <div className="col-name">名称</div>
-                    <div className="col-url">链接</div>
+                    <div className="col-value">链接</div>
                     <div className="col-actions">操作</div>
                 </div>
                 <div className="table-body">
@@ -200,13 +200,13 @@ class SubscriptionList extends React.Component {
                             暂无订阅
                         </div>
                         : this.state.subscriptionList.map((item, index) =>
-                            <div className="subscription-item" key={item.guid}>
+                            <div className="table-row" key={item.guid}>
                                 <div className="col-index">{String(index + 1).padStart(2, '0')}</div>
                                 <div className="col-name">
                                     <span className="name">{item.name}</span>
                                 </div>
-                                <div className="col-url">
-                                    <span className="url" title={item.link}>{item.link}</span>
+                                <div className="col-value">
+                                    <span className="value" title={item.link}>{item.link}</span>
                                 </div>
                                 <div className="col-actions">
                                     <div className="actions">
@@ -228,13 +228,13 @@ class SubscriptionList extends React.Component {
                                 </div>
                             </div>
                         )}
-                    {/*<div className="subscription-item">
+                    {/*<div className="table-row">
                         <div className="col-index">01</div>
                         <div className="col-name">
                             <span className="name">HK-Special-HighSpeedHK-Special-HighSpeedHK-Special-HighSpeed</span>
                         </div>
-                        <div className="col-url">
-                              <span className="url" title="https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29">
+                        <div className="col-value">
+                              <span className="value" title="https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29">
                                 https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29
                               </span>
                         </div>
@@ -255,13 +255,13 @@ class SubscriptionList extends React.Component {
                             </div>
                         </div>
                     </div>
-                    <div className="subscription-item">
+                    <div className="table-row">
                         <div className="col-index">02</div>
                         <div className="col-name">
                             <span className="name">Tokyo-Gaming-Relay</span>
                         </div>
-                        <div className="col-url">
-                          <span className="url">
+                        <div className="col-value">
+                          <span className="value">
                             https://sub.stellaros.io/
                           </span>
                         </div>
