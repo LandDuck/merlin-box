@@ -44,7 +44,7 @@ import React from "react";
  *   },
  *   "password": "goofy_ahh_password",  //普通 input  必须输入  字符串
  *   "network": "tcp",                  //tcp or udp, default all  //使用antd.Select  ALL=""/TCP="tcp"/UDP="udp"
- *   "tls": {},                          //不实现管理,  由 server_name 决定        "tls": {"enabled": true,"server_name": "xxx.xxx.net","alpn": ["h3"]}
+ *   "tls": {},                          //由 server_name 和 Insecure 开关决定，示例: {"enabled": true,"server_name": "xxx.xxx.net","insecure": false,"alpn": ["h3"]}
  *
  *   },
  *
@@ -106,6 +106,7 @@ class Hysteria2Form extends React.Component {
             obfsPassword: "", // 混淆密码
             password: "", // Hysteria2 密码
             network: "", // 网络协议
+            insecure: false,
             enableHop: 0, // 端口跳跃
             serverPorts: "", // 端口范围，如 1000:2000,3000:4000
             hopInterval: "30", // 跳跃间隔(秒)
@@ -129,6 +130,7 @@ class Hysteria2Form extends React.Component {
             this.state.name = editData.name || "";
             this.state.server = editData.server || "";
             this.state.serverName = (editData.tls && editData.tls.server_name) || "";
+            this.state.insecure = !!(editData.tls && editData.tls.insecure);
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.upMbps = editData.up_mbps === undefined || editData.up_mbps === null ? "100" : String(editData.up_mbps);
             this.state.downMbps = editData.down_mbps === undefined || editData.down_mbps === null ? "100" : String(editData.down_mbps);
@@ -184,6 +186,7 @@ class Hysteria2Form extends React.Component {
             tls: {
                 enabled: true,
                 server_name: state.serverName.trim(),
+                insecure: state.insecure,
                 alpn: ["h3"]
             }
         };
@@ -457,6 +460,21 @@ class Hysteria2Form extends React.Component {
                         }}
                         options={this.#networkOptions}
                     />
+                </div>
+            </div>
+            <div className="form-item">
+                <label>Insecure</label>
+                <div className="form-field">
+                    <div className="nlc-empty">
+                        <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                            <antd.Switch
+                                checked={this.state.insecure}
+                                onChange={(val) => {
+                                    this.setState({insecure: val});
+                                }}
+                            />
+                        </antd.Tooltip>
+                    </div>
                 </div>
             </div>
         </div>

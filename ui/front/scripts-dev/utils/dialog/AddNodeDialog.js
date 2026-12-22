@@ -168,36 +168,54 @@ class AddNodeDialog extends DialogBase {
                     </div>
                     <div className="tab-group">
                         <div className="tab-bar">
-                            <a href="javascript:void(0);" className={this.state.current === "naive" ? "active" : ""} onClick={() =>
-                                this.setState({current: "naive"})
-                            }>Naive</a>
-                            <a href="javascript:void(0);" className={this.state.current === "hysteria2" ? "active" : ""} onClick={() =>
-                                this.setState({current: "hysteria2"})
-                            }>Hysteria2</a>
-                            <a href="javascript:void(0);" className={this.state.current === "shadowsocks" ? "active" : ""} onClick={() =>
-                                this.setState({current: "shadowsocks"})
-                            }>Shadowsocks</a>
-                            <a href="javascript:void(0);" className={this.state.current === "vmess" ? "active" : ""} onClick={() =>
-                                this.setState({current: "vmess"})
-                            }>Vmess</a>
-                            <a href="javascript:void(0);" className={this.state.current === "vless" ? "active" : ""} onClick={() =>
-                                this.setState({current: "vless"})
-                            }>Vless</a>
-                            <a href="javascript:void(0);" className={this.state.current === "trojan" ? "active" : ""} onClick={() =>
-                                this.setState({current: "trojan"})
-                            }>Trojan</a>
+                            {
+                                this.#config.data && this.#config.data.type !== 'naive' ? null : <a href="javascript:void(0);" className={this.state.current === "naive" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "naive"})
+                                }>Naive</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'hysteria2' ? null : <a href="javascript:void(0);" className={this.state.current === "hysteria2" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "hysteria2"})
+                                }>Hysteria2</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'shadowsocks' ? null : <a href="javascript:void(0);" className={this.state.current === "shadowsocks" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "shadowsocks"})
+                                }>Shadowsocks</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'vmess' ? null : <a href="javascript:void(0);" className={this.state.current === "vmess" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "vmess"})
+                                }>Vmess</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'vless' ? null : <a href="javascript:void(0);" className={this.state.current === "vless" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "vless"})
+                                }>Vless</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'trojan' ? null : <a href="javascript:void(0);" className={this.state.current === "trojan" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "trojan"})
+                                }>Trojan</a>
+                            }
                             {/*<a href="javascript:void(0);" className={this.state.current === "wireguard" ? "active" : ""} onClick={() =>
                                 this.setState({current: "wireguard"})
                             }>Wireguard</a>*/}
-                            <a href="javascript:void(0);" className={this.state.current === "tuic" ? "active" : ""} onClick={() =>
-                                this.setState({current: "tuic"})
-                            }>TUIC</a>
-                            <a href="javascript:void(0);" className={this.state.current === "anytls" ? "active" : ""} onClick={() =>
-                                this.setState({current: "anytls"})
-                            }>Anytls</a>
-                            <a href="javascript:void(0);" className={this.state.current === "snell" ? "active" : ""} onClick={() =>
-                                this.setState({current: "snell"})
-                            }>Snell</a>
+                            {
+                                this.#config.data && this.#config.data.type !== 'tuic' ? null : <a href="javascript:void(0);" className={this.state.current === "tuic" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "tuic"})
+                                }>TUIC</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'anytls' ? null : <a href="javascript:void(0);" className={this.state.current === "anytls" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "anytls"})
+                                }>Anytls</a>
+                            }
+                            {
+                                this.#config.data && this.#config.data.type !== 'snell' ? null : <a href="javascript:void(0);" className={this.state.current === "snell" ? "active" : ""} onClick={() =>
+                                    this.setState({current: "snell"})
+                                }>Snell</a>
+                            }
                         </div>
                         <div className="tab-content">
                             {

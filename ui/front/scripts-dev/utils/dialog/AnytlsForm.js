@@ -33,7 +33,7 @@ import React from "react";
  *   "idle_session_timeout": "30s", //不实现
  *   "min_idle_session": 5, //不实现
  *   "client_metadata": "", //不实现
- *   "tls": {}, //不实现管理,  由 server_name 决定       "tls": { "enabled": true, "server_name": "xxx.xxx.net"}
+ *   "tls": {}, //由 server_name 决定这里的 server_name; insecure开关决定这里的insecure.  支持字段示例: "tls": { "enabled": true, "server_name": "xxx.xxx.net", "insecure": false }
  *
  *   ... // 拨号字段
  * }
@@ -67,6 +67,7 @@ class AnytlsForm extends React.Component {
             serverName: "", // TLS Server Name
             serverPort: "", // 端口
             password: "", // 密码
+            insecure: false,
             nameError: false,
             serverError: false,
             serverNameError: false,
@@ -82,6 +83,7 @@ class AnytlsForm extends React.Component {
             this.state.name = editData.name || "";
             this.state.server = editData.server || "";
             this.state.serverName = (editData.tls && editData.tls.server_name) || "";
+            this.state.insecure = !!(editData.tls && editData.tls.insecure);
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.password = editData.password || "";
         }
@@ -122,6 +124,7 @@ class AnytlsForm extends React.Component {
             tls: {
                 enabled: true,
                 server_name: state.serverName.trim(),
+                insecure: state.insecure,
             }
         };
     }
@@ -219,6 +222,22 @@ class AnytlsForm extends React.Component {
                             this.#validate();
                         }}/>
                     </div>
+                </div>
+            </div>
+            <div className="form-item">
+                <label>Insecure</label>
+                <div className="form-field">
+                    <div className="nlc-empty">
+                        <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                            <antd.Switch
+                                checked={this.state.insecure}
+                                onChange={(val) => {
+                                    this.setState({insecure: val});
+                                }}
+                            />
+                        </antd.Tooltip>
+                    </div>
+
                 </div>
             </div>
         </div>

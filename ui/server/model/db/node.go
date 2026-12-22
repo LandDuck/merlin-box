@@ -42,6 +42,8 @@ type TLSConfig struct {
 	Enabled bool `json:"enabled"`
 	// ServerName TLS 服务器名称
 	ServerName string `json:"server_name"`
+	// Insecure 是否启用不安全模式，true 启用，false 禁用
+	Insecure bool `json:"insecure"`
 }
 
 // RealityConfig 节点 Reality 配置结构体

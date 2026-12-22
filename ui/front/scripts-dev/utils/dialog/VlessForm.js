@@ -32,8 +32,8 @@ import React from "react";
  *   "uuid": "bf000d23-0752-40b4-affe-68f7707a9661", //普通 input  必须输入  uuid
  *   "flow": "xtls-rprx-vision",            //antd.Select None=""/xtls-rprx-vision="xtls-rprx-vision" default None
  *   "network": "tcp",                      //tcp or udp, default all  //使用antd.Select  ALL=""/TCP="tcp"/UDP="udp"
- *   "tls": {},                             //不实现管理,  由 server_name 决定
- *                                           "tls": { "enabled": true, "server_name": "xxx.xxx.net"}
+ *   "tls": {},                             //由 server_name 和 Insecure 开关决定
+ *                                           "tls": { "enabled": true, "server_name": "xxx.xxx.net", "insecure": false }
  *   "packet_encoding": "",                 //不实现
  *   "multiplex": {},                       //不实现
  *   "transport": {},                       //由antd.Select选择传输层
@@ -128,6 +128,7 @@ class VlessForm extends React.Component {
             uuid: "",       // VLESS UUID
             flow: "",       // 流控
             network: "",    // 网络协议
+            insecure: false,
 
             // Transport
             transportType: "",       // 传输协议
@@ -166,6 +167,7 @@ class VlessForm extends React.Component {
             this.state.transportMethod = transport.method || "GET";
             this.state.transportServiceName = transport.service_name || "";
             const tls = editData.tls || {};
+            this.state.insecure = !!tls.insecure;
             this.state.realityEnabled = !!(tls.reality && tls.reality.enabled);
             this.state.realityPublicKey = (tls.reality && tls.reality.public_key) || "";
             this.state.realityShortId = (tls.reality && tls.reality.short_id) || "";
@@ -237,10 +239,12 @@ class VlessForm extends React.Component {
         const tls = hasTls
             ? {
                 enabled: true,
-                server_name: state.serverName.trim()
+                server_name: state.serverName.trim(),
+                insecure: state.insecure
             }
             : {
-                enabled: false
+                enabled: false,
+                insecure: state.insecure
             };
 
         if (hasTls && state.realityEnabled) {
@@ -746,6 +750,22 @@ class VlessForm extends React.Component {
                 </div>
 
                 {this.#renderTransportOptions()}
+
+                <div className="form-item">
+                    <label>Insecure</label>
+                    <div className="form-field">
+                        <div className="nlc-empty">
+                            <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                                <antd.Switch
+                                    checked={this.state.insecure}
+                                    onChange={(val) => {
+                                        this.setState({insecure: val});
+                                    }}
+                                />
+                            </antd.Tooltip>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         );

@@ -31,7 +31,8 @@ import React from "react";
  *
  *   "tls": {
  *       "enabled": true,
- *       "server_name": "example.com"
+ *       "server_name": "example.com",
+ *       "insecure": false                   // antd.Switch 默认关闭
  *   },
  *
  *   "multiplex": {},                       // 不实现
@@ -142,6 +143,7 @@ class TrojanForm extends React.Component {
             serverPort: "",         // 端口
             password: "",           // 密码
             network: "",            // 网络协议
+            insecure: false,
 
             // Transport
             transportType: "",      // 传输协议
@@ -165,6 +167,7 @@ class TrojanForm extends React.Component {
             this.state.name = editData.name || "";
             this.state.server = editData.server || "";
             this.state.serverName = (editData.tls && editData.tls.server_name) || "";
+            this.state.insecure = !!(editData.tls && editData.tls.insecure);
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.password = editData.password || "";
             this.state.network = editData.network || "";
@@ -264,6 +267,7 @@ class TrojanForm extends React.Component {
             tls: {
                 enabled: true,
                 server_name: state.serverName.trim(),
+                insecure: state.insecure,
             }
         };
 
@@ -689,6 +693,22 @@ class TrojanForm extends React.Component {
                 </div>
 
                 {this.#renderTransportOptions()}
+
+                <div className="form-item">
+                    <label>Insecure</label>
+                    <div className="form-field">
+                        <div className="nlc-empty">
+                            <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                                <antd.Switch
+                                    checked={this.state.insecure}
+                                    onChange={(val) => {
+                                        this.setState({insecure: val});
+                                    }}
+                                />
+                            </antd.Tooltip>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         );

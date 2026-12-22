@@ -37,7 +37,7 @@ import React from "react";
  *   "zero_rtt_handshake": false, //不实现
  *   "heartbeat": "10s",   //不实现
  *   "network": "tcp",                 //tcp or udp, default all  //使用antd.Select  ALL=""/TCP="tcp"/UDP="udp"
- *   "tls": {}, //不实现管理,  由 server_name 决定       "tls": { "enabled": true, "server_name": "xxx.xxx.net"}
+ *   "tls": {}, //由 server_name 和 Insecure 开关决定，示例: "tls": { "enabled": true, "server_name": "xxx.xxx.net", "insecure": false }
  *
  *   ... // QUIC 字段   //不实现
  *
@@ -90,6 +90,7 @@ class TuicForm extends React.Component {
             congestionControl: "cubic", // 拥塞控制算法
             udpRelayMode: "native", // UDP Relay 模式
             network: "", // 网络协议
+            insecure: false,
             nameError: false,
             serverError: false,
             serverNameError: false,
@@ -106,6 +107,7 @@ class TuicForm extends React.Component {
             this.state.name = editData.name || "";
             this.state.server = editData.server || "";
             this.state.serverName = (editData.tls && editData.tls.server_name) || "";
+            this.state.insecure = !!(editData.tls && editData.tls.insecure);
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.uuid = editData.uuid || "";
             this.state.password = editData.password || "";
@@ -155,6 +157,7 @@ class TuicForm extends React.Component {
             tls: {
                 enabled: true,
                 server_name: state.serverName.trim(),
+                insecure: state.insecure,
             }
         };
     }
@@ -313,6 +316,21 @@ class TuicForm extends React.Component {
                         }}
                         options={this.#networkOptions}
                     />
+                </div>
+            </div>
+            <div className="form-item">
+                <label>Insecure</label>
+                <div className="form-field">
+                    <div className="nlc-empty">
+                        <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                            <antd.Switch
+                                checked={this.state.insecure}
+                                onChange={(val) => {
+                                    this.setState({insecure: val});
+                                }}
+                            />
+                        </antd.Tooltip>
+                    </div>
                 </div>
             </div>
         </div>

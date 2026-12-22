@@ -36,7 +36,7 @@ import React from "react";
  *   "udp_over_tcp": false | {},       //antd.Switch 默认false
  *   "quic": false,                    //antd.Switch 默认false
  *   "quic_congestion_control": "",    //antd.Select 默认 bbr
- *   "tls": {},                        //不实现管理,  由 server_name 决定       "tls": { "enabled": true, "server_name": "xxx.xxx.net"}
+ *   "tls": {},                        //由 server_name 和 Insecure 开关决定，示例: { "enabled": true, "server_name": "xxx.xxx.net", "insecure": false }
  *
  *   ... // 拨号字段
  * }
@@ -103,6 +103,7 @@ class NaiveForm extends React.Component {
             udpOverTcp: false, // UDP over TCP
             quic: false, // QUIC
             quicCongestionControl: "bbr", // QUIC 拥塞控制
+            insecure: false,
             nameError: false,
             serverError: false,
             serverNameError: false,
@@ -119,6 +120,7 @@ class NaiveForm extends React.Component {
             this.state.name = editData.name || "";
             this.state.server = editData.server || "";
             this.state.serverName = (editData.tls && editData.tls.server_name) || "";
+            this.state.insecure = !!(editData.tls && editData.tls.insecure);
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.username = editData.username || "";
             this.state.password = editData.password || "";
@@ -166,6 +168,7 @@ class NaiveForm extends React.Component {
             tls: {
                 enabled: true,
                 server_name: state.serverName.trim(),
+                insecure: state.insecure,
             }
         };
         if (state.quic) {
@@ -333,6 +336,21 @@ class NaiveForm extends React.Component {
                         }}
                         options={this.#quicCongestionControlOptions}
                     />
+                </div>
+            </div>
+            <div className="form-item">
+                <label>Insecure</label>
+                <div className="form-field">
+                    <div className="nlc-empty">
+                        <antd.Tooltip title=" 开启后将跳过 TLS 证书验证，不安全！！！">
+                            <antd.Switch
+                                checked={this.state.insecure}
+                                onChange={(val) => {
+                                    this.setState({insecure: val});
+                                }}
+                            />
+                        </antd.Tooltip>
+                    </div>
                 </div>
             </div>
         </div>
