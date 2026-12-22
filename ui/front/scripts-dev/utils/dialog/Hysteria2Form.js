@@ -75,6 +75,10 @@ class Hysteria2Form extends React.Component {
 
     #obfsTypeOptions = [
         {
+            label: "disabled",
+            value: ""
+        },
+        {
             label: "salamander",
             value: "salamander"
         },
@@ -102,7 +106,7 @@ class Hysteria2Form extends React.Component {
             serverPort: "", // 端口
             upMbps: "100", // 上行速率 Mbps
             downMbps: "100", // 下行速率 Mbps
-            obfsType: "salamander", // 混淆类型
+            obfsType: "", // 混淆类型
             obfsPassword: "", // 混淆密码
             password: "", // Hysteria2 密码
             network: "", // 网络协议
@@ -134,7 +138,7 @@ class Hysteria2Form extends React.Component {
             this.state.serverPort = editData.server_port.toString() || "";
             this.state.upMbps = editData.up_mbps === undefined || editData.up_mbps === null ? "100" : String(editData.up_mbps);
             this.state.downMbps = editData.down_mbps === undefined || editData.down_mbps === null ? "100" : String(editData.down_mbps);
-            this.state.obfsType = (editData.obfs && editData.obfs.type) || "salamander";
+            this.state.obfsType = (editData.obfs && editData.obfs.type) || "";
             this.state.obfsPassword = (editData.obfs && editData.obfs.password) || "";
             this.state.password = editData.password || "";
             this.state.network = editData.network || "";

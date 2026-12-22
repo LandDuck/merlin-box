@@ -144,6 +144,32 @@ func parseSS(uri string) map[string]any {
 	}
 }
 
+// 仅当所有显式提供的参数都同意跳过验证时才开启。
+func parseTLSInsecure[T any](params map[string]T) bool {
+	enabled := false
+	for _, key := range []string{"insecure", "allowInsecure"} {
+		raw, ok := params[key]
+		if !ok {
+			continue
+		}
+		values, ok := any(raw).([]string)
+		if !ok {
+			values = []string{asString(raw)}
+		}
+		for _, value := range values {
+			value = strings.TrimSpace(value)
+			if value != "1" && !strings.EqualFold(value, "true") {
+				return false
+			}
+			enabled = true
+		}
+	}
+	if enabled {
+		logger.Warn("订阅节点已跳过 TLS 证书验证")
+	}
+	return enabled
+}
+
 // parseVMess 解析 vmess:// URI 并转换为 sing-box 的 vmess outbound。
 func parseVMess(uri string) map[string]any {
 	raw := uri
@@ -201,6 +227,7 @@ func parseVMess(uri string) map[string]any {
 		outbound["tls"] = map[string]any{
 			"enabled":     true,
 			"server_name": serverName,
+			"insecure":    parseTLSInsecure(data),
 		}
 	}
 
@@ -271,6 +298,7 @@ func parseTrojan(uri string) map[string]any {
 		"tls": map[string]any{
 			"enabled":     true,
 			"server_name": sni,
+			"insecure":    parseTLSInsecure(query),
 		},
 	}
 	if transport := buildTransport(transportType, host, path); transport != nil {
@@ -339,7 +367,9 @@ func parseVLess(uri string) map[string]any {
 			"enabled":     true,
 			"server_name": sni,
 		}
-		if security == "reality" {
+		if security == "tls" {
+			tls["insecure"] = parseTLSInsecure(query)
+		} else if security == "reality" {
 			outbound["tag"] = asString(outbound["tag"]) + "（不安全）"
 			tls["utls"] = map[string]any{
 				"enabled":     true,
@@ -362,6 +392,64 @@ func parseVLess(uri string) map[string]any {
 	return outbound
 }
 
+// parseHysteria2 将 hysteria2:// 分享链接转换为 sing-box 出站。
+func parseHysteria2(uri string) map[string]any {
+	u, err := url.Parse(uri)
+	if err != nil || u.Scheme != "hysteria2" || u.Hostname() == "" {
+		logger.Warn("跳过无法解析的 Hysteria2 URI：链接无效或缺少服务器")
+		return nil
+	}
+	server := strings.ToLower(u.Hostname())
+	port, err := strconv.Atoi(withDefault(u.Port(), "443"))
+	if err != nil || port < 1 || port > 65535 {
+		logger.Warn("跳过无法解析的 Hysteria2 URI：端口无效")
+		return nil
+	}
+
+	// 整段用户信息都是密码，保留 user:pass 中的冒号。
+	password := u.User.Username()
+	if suffix, ok := u.User.Password(); ok {
+		password += ":" + suffix
+	}
+	if password == "" {
+		logger.Warn("跳过无法解析的 Hysteria2 URI：缺少密码")
+		return nil
+	}
+	name := withDefault(u.Fragment, "hysteria2-"+server)
+	if isLocalIP(server) {
+		logger.Warn(fmt.Sprintf("跳过本地 IP 节点: %s (%s)", name, server))
+		return nil
+	}
+
+	query := u.Query()
+	insecure := query.Get("insecure")
+	if query.Has("insecure") && insecure != "0" && insecure != "1" {
+		logger.Warn("跳过无法解析的 Hysteria2 URI：insecure 必须为 0 或 1")
+		return nil
+	}
+	outbound := map[string]any{
+		"type":        "hysteria2",
+		"tag":         name,
+		"server":      server,
+		"server_port": port,
+		"password":    password,
+		"tls": map[string]any{
+			"enabled":     true,
+			"server_name": withDefault(query.Get("sni"), server),
+			"insecure":    insecure == "1",
+		},
+	}
+	obfs, obfsPassword := query.Get("obfs"), query.Get("obfs-password")
+	if obfs != "" || obfsPassword != "" {
+		if obfs != "salamander" || obfsPassword == "" {
+			logger.Warn("跳过无法解析的 Hysteria2 URI：不支持的混淆类型或缺少混淆密码")
+			return nil
+		}
+		outbound["obfs"] = map[string]any{"type": obfs, "password": obfsPassword}
+	}
+	return outbound
+}
+
 // parseURI 按协议分发 URI 到对应解析函数。
 func parseURI(uri string) map[string]any {
 	uri = strings.TrimSpace(uri)
@@ -377,6 +465,8 @@ func parseURI(uri string) map[string]any {
 		return parseTrojan(uri)
 	case strings.HasPrefix(uri, "vless://"):
 		return parseVLess(uri)
+	case strings.HasPrefix(uri, "hysteria2://"):
+		return parseHysteria2(uri)
 	}
 
 	proto := uri

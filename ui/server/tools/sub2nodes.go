@@ -167,6 +167,31 @@ func saveVlessNode(outbound map[string]any, category string) bool {
 	return persistNode(dbModel.NodeBase, dbModel)
 }
 
+// saveHysteria2Node 保存 Hysteria2 订阅节点。
+func saveHysteria2Node(outbound map[string]any, category string) bool {
+	base := getNodeBase("hysteria2", category, outbound)
+	if base == nil {
+		logger.Error("保存“" + asString(outbound["tag"]) + "”节点失败: 无法解析服务器地址")
+		return false
+	}
+	node := db.Hysteria2Node{
+		NodeBase:    *base,
+		EnableHop:   getOutboundField[int](outbound, "enable_hop"),
+		ServerPorts: getOutboundField[string](outbound, "server_ports"),
+		HopInterval: getOutboundField[int](outbound, "hop_interval"),
+		UpMbps:      getOutboundField[int](outbound, "up_mbps"),
+		DownMbps:    getOutboundField[int](outbound, "down_mbps"),
+		Password:    getOutboundField[string](outbound, "password"),
+		Network:     getOutboundField[string](outbound, "network"),
+		Obfs:        getOutboundField[db.Hysteria2Obfs](outbound, "obfs"),
+		Tls:         getOutboundField[db.Hysteria2Tls](outbound, "tls"),
+	}
+	if len(node.Tls.Alpn) == 0 {
+		node.Tls.Alpn = []string{"h3"}
+	}
+	return persistNode(node.NodeBase, node)
+}
+
 // getOutboundField 从 outbound 中按 key 取出子配置并转换为指定类型，缺失或解析失败时返回零值
 func getOutboundField[T any](outbound map[string]any, key string) T {
 	var result T
@@ -228,6 +253,10 @@ func Sub2nodes(url string, category string) {
 		for _, outbound := range outbounds {
 			var nodeType = outbound["type"].(string)
 			switch nodeType {
+			case "hysteria2":
+				if saveHysteria2Node(outbound, category) {
+					writeNodes++
+				}
 			case "vless":
 				if saveVlessNode(outbound, category) {
 					writeNodes++

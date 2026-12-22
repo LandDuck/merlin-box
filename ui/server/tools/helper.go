@@ -211,7 +211,7 @@ func isPrivateLikeIP(ip net.IP) bool {
 // fetchSubscription 拉取订阅链接内容并返回去除首尾空白后的文本。
 func fetchSubscription(rawURL string, timeout time.Duration) (string, error) {
 	headers := map[string]string{
-		"User-Agent": "clash.meta",
+		"User-Agent": "v2rayN",
 	}
 	logger.Success("正在拉取订阅: " + rawURL)
 	req, err := http.NewRequest(http.MethodGet, rawURL, nil)

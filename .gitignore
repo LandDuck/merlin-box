@@ -17,3 +17,4 @@ RELEASE.md
 记录.txt
 merlin-box2.sh
 *_test.go
+__pycache__

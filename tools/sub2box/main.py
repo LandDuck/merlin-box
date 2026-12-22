@@ -31,7 +31,6 @@ from typing import List, Dict, Any
 
 import requests
 
-
 RESET = "\033[0m"
 RED = "\033[31m"
 GREEN = "\033[32m"
@@ -72,11 +71,11 @@ def is_local_ip(server: str) -> bool:
     try:
         addr = ipaddress.ip_address(host)
         return (
-            addr.is_private
-            or addr.is_loopback
-            or addr.is_link_local
-            or addr.is_multicast
-            or addr.is_unspecified
+                addr.is_private
+                or addr.is_loopback
+                or addr.is_link_local
+                or addr.is_multicast
+                or addr.is_unspecified
         )
     except ValueError:
         pass
@@ -91,11 +90,11 @@ def is_local_ip(server: str) -> bool:
         try:
             addr = ipaddress.ip_address(ip)
             if (
-                addr.is_private
-                or addr.is_loopback
-                or addr.is_link_local
-                or addr.is_multicast
-                or addr.is_unspecified
+                    addr.is_private
+                    or addr.is_loopback
+                    or addr.is_link_local
+                    or addr.is_multicast
+                    or addr.is_unspecified
             ):
                 return True
         except ValueError:
@@ -107,7 +106,7 @@ def is_local_ip(server: str) -> bool:
 def fetch_subscription(url: str, timeout: int = 15) -> str:
     """拉取订阅内容"""
     headers = {
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+        "User-Agent": "v2rayN"
     }
     print_success(f"正在拉取订阅: {url}")
     resp = requests.get(url, headers=headers, timeout=timeout)
@@ -200,6 +199,22 @@ def parse_ss(uri: str) -> Dict[str, Any] | None:
         return None
 
 
+def parse_tls_insecure(params: Dict[str, Any], *, from_query: bool = False) -> bool:
+    # 重复或冲突的参数只要有一个未明确开启，就保留证书验证。
+    enabled = False
+    for key in ("insecure", "allowInsecure"):
+        if key not in params:
+            continue
+        values = params[key] if from_query else [params[key]]
+        for value in values:
+            if str(value).strip().lower() not in ("1", "true"):
+                return False
+            enabled = True
+    if enabled:
+        print_warning("订阅节点已跳过 TLS 证书验证")
+    return enabled
+
+
 def parse_vmess(uri: str) -> Dict[str, Any] | None:
     """解析 vmess://"""
     try:
@@ -227,7 +242,8 @@ def parse_vmess(uri: str) -> Dict[str, Any] | None:
         if data.get("tls") == "tls":
             outbound["tls"] = {
                 "enabled": True,
-                "server_name": data.get("sni") or data.get("host") or server
+                "server_name": data.get("sni") or data.get("host") or server,
+                "insecure": parse_tls_insecure(data)
             }
 
         # Transport
@@ -274,7 +290,8 @@ def parse_trojan(uri: str) -> Dict[str, Any] | None:
             "password": password,
             "tls": {
                 "enabled": True,
-                "server_name": sni
+                "server_name": sni,
+                "insecure": parse_tls_insecure(query, from_query=True)
             }
         }
         outbound["transport"] = build_transport(transport_type, host, path)
@@ -322,6 +339,8 @@ def parse_vless(uri: str) -> Dict[str, Any] | None:
                 "enabled": True,
                 "server_name": sni
             }
+            if security == "tls":
+                outbound["tls"]["insecure"] = parse_tls_insecure(query, from_query=True)
             if security == "reality":
                 outbound["tag"] = f"{outbound['tag']}（不安全）"
                 outbound["tls"]["utls"] = {
@@ -344,6 +363,54 @@ def parse_vless(uri: str) -> Dict[str, Any] | None:
         return None
 
 
+def parse_hysteria2(uri: str) -> Dict[str, Any] | None:
+    """解析 hysteria2://"""
+    try:
+        parsed = urlparse(uri)
+        server = parsed.hostname
+        port = parsed.port if parsed.port is not None else 443
+        if parsed.scheme != "hysteria2" or not server or "@" not in parsed.netloc or not 1 <= port <= 65535:
+            raise ValueError("缺少服务器或端口无效")
+
+        password = unquote(parsed.netloc.rsplit("@", 1)[0])
+        if not password:
+            raise ValueError("缺少密码")
+
+        name = unquote(parsed.fragment) if parsed.fragment else f"hysteria2-{server}"
+        if is_local_ip(server):
+            print_warning(f"跳过本地 IP 节点: {name} ({server})")
+            return None
+
+        query = parse_qs(parsed.query, keep_blank_values=True)
+        insecure = query.get("insecure", ["0"])[0]
+        if insecure not in ("0", "1"):
+            raise ValueError("insecure 必须为 0 或 1")
+
+        outbound = {
+            "type": "hysteria2",
+            "tag": name,
+            "server": server,
+            "server_port": port,
+            "password": password,
+            "tls": {
+                "enabled": True,
+                "server_name": query.get("sni", [server])[0] or server,
+                "insecure": insecure == "1"
+            }
+        }
+
+        obfs = query.get("obfs", [""])[0]
+        obfs_password = query.get("obfs-password", [""])[0]
+        if obfs or obfs_password:
+            if obfs != "salamander" or not obfs_password:
+                raise ValueError("不支持的混淆类型或缺少混淆密码")
+            outbound["obfs"] = {"type": obfs, "password": obfs_password}
+        return outbound
+    except ValueError as e:
+        print_warning(f"跳过无法解析的 Hysteria2 URI: {e}")
+        return None
+
+
 def parse_uri(uri: str) -> Dict[str, Any] | None:
     """统一解析各种协议 URI"""
     uri = uri.strip()
@@ -358,9 +425,11 @@ def parse_uri(uri: str) -> Dict[str, Any] | None:
         return parse_trojan(uri)
     elif uri.startswith("vless://"):
         return parse_vless(uri)
+    elif uri.startswith("hysteria2://"):
+        return parse_hysteria2(uri)
 
     protocol = uri.split("://", 1)[0].upper() if "://" in uri else uri
-    print_warning(f"跳过未实现的转换协议: {protocol}")
+    print_warning(f"跳过未实现的转换协议: {protocol}, URI: {uri}")
     return None
 
 
@@ -381,20 +450,17 @@ def build_singbox_config(outbounds: List[Dict[str, Any]]) -> Dict[str, Any]:
             "output": "logs/singbox-bin.log",
             "timestamp": True
         },
-        "dns": {
-            "servers": [
-                {
-                    "type": "hosts",
-                    "tag": "hosts-dns",
-                    "predefined": {}
-                }
-            ]
-        },
         "inbounds": [
             {
                 "type": "socks",
-                "tag": "socks-in",
-                "listen": "::",
+                "tag": "socks-in-v4",
+                "listen": "127.0.0.1",
+                "listen_port": 65001
+            },
+            {
+                "type": "socks",
+                "tag": "socks-in-v6",
+                "listen": "::1",
                 "listen_port": 65001
             },
             {
@@ -405,8 +471,14 @@ def build_singbox_config(outbounds: List[Dict[str, Any]]) -> Dict[str, Any]:
             },
             {
                 "type": "redirect",
-                "tag": "redirect-in",
-                "listen": "::",
+                "tag": "redirect-in-v4",
+                "listen": "127.0.0.1",
+                "listen_port": 65003
+            },
+            {
+                "type": "redirect",
+                "tag": "redirect-in-v6",
+                "listen": "::1",
                 "listen_port": 65003
             }
         ],
