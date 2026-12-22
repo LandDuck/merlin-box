@@ -304,6 +304,7 @@ class DeviceControl extends React.Component {
                                     <div className="table-row" key={device.mac}>
                                         <div className="col-index">{String(index + 1).padStart(2, "0")}</div>
                                         <div className="col-value col-mac">
+                                            <span className="name">{device.name}</span>
                                             <span className="value">{device.mac}</span>
                                         </div>
                                         <div className="col-value col-ip">

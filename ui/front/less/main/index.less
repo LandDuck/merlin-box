@@ -1123,6 +1123,7 @@
             width: contain;
             /*max-width: 100%;*/
             padding: 4px 10px;
+            text-align: center;
             overflow: hidden;
             color: rgba(151, 203, 255, 0.8);
             background: rgba(151, 203, 255, 0.1);
@@ -1229,11 +1230,15 @@
       min-width: 540px;
 
       .col-mac {
-        flex: 0 0 160px;
+        flex: 0 0 150px;
+
+        .name {
+          display: none;
+        }
       }
 
       .col-ip {
-        flex: 0 0 130px;
+        flex: 0 0 140px;
       }
 
       .col-name {
@@ -1270,6 +1275,14 @@
               font-size: 12px !important;
             }
           }
+        }
+      }
+    }
+
+    .device-table {
+      .col-name {
+        .name {
+          font-size: 12px !important;
         }
       }
     }
@@ -2063,7 +2076,7 @@ body[data-theme="dark-night"] {
       background-color: transparent !important;
     }
 
-    .connect-icon{
+    .connect-icon {
       background-color: transparent !important;
     }
 
@@ -2542,6 +2555,36 @@ body[data-theme="dawn-white"] {
               align-items: flex-end !important;
             }
           }
+        }
+      }
+    }
+
+    .device-table {
+      .col-value.col-ip {
+        display: none !important;
+      }
+
+      .table-header, .table-row {
+        min-width: 280px;
+      }
+
+      .col-mac {
+        padding: 15px 8px !important;
+      }
+
+      .col-index {
+        padding: 15px 8px !important;
+      }
+
+      .col-actions {
+        width: 100px !important;
+        padding: 15px 8px !important;
+
+        .actions {
+          gap: 2px !important;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end !important;
         }
       }
     }
@@ -3196,6 +3239,24 @@ body[data-theme="dawn-white"] {
           box-shadow: 0 0 14px rgba(37, 99, 235, .35) !important;
         }
       }
+    }
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .device-table {
+    .col-mac {
+      flex: 1 !important;
+
+      .name {
+        padding-bottom: 5px;
+        display: block !important;
+        font-size: 12px;
+      }
+    }
+
+    .col-name {
+      display: none !important;
     }
   }
 }
