@@ -145,6 +145,8 @@ def read_ip_to_set(file_path, ip_set):
 def main():
     """
     程序实现从
+
+    1. 大陆白名单模式
     域名
     https://github.com/qxzg/Actions/blob/3.0/fancyss_rules/chnlist.txt
     https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf
@@ -154,6 +156,18 @@ def main():
     https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china.txt
     https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china6.txt
     这些地方下载数据到 ./res/中, 同时读取并合并这些数据, 最终将结果写入 ../../res/chn-ip4.txt, ../../res/chn-ip6.txt, ../../res/chn-site.txt (路径为相对当前脚本的路径)
+
+    2. GFWList模式
+    域名
+    https://github.com/qxzg/Actions/blob/3.0/fancyss_rules/gfwlist.txt
+    https://raw.githubusercontent.com/DDCHlsq/sing-ruleset/ruleset/gfw.srs
+    这些地方下载数据到 ./res/中, 同时读取并合并这些数据, 最终将结果写入 ../../res/gfw-site.txt (路径为相对当前脚本的路径)
+
+    3. AI模式(用于HK)
+    域名
+    https://github.com/SagerNet/sing-geosite/blob/rule-set/geosite-openai.srs
+    https://github.com/SagerNet/sing-geosite/blob/rule-set/geosite-anthropic.srs
+    这些地方下载数据到 ./res/中, 同时读取并合并这些数据, 最终将结果写入 ../../res/ai-site.txt (路径为相对当前脚本的路径)
     """
     # 先清理资源
     print("清理资源目录 ./res/ ...")
@@ -168,11 +182,24 @@ def main():
     download("https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs", RES_DIR / "geoip-cn.srs")
     download("https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt", RES_DIR / "china.txt")
     download("https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt", RES_DIR / "china6.txt")
+    # -----
+    download("https://raw.githubusercontent.com/qxzg/Actions/3.0/fancyss_rules/gfwlist.txt", RES_DIR / "gfwlist.txt")
+    download("https://raw.githubusercontent.com/DDCHlsq/sing-ruleset/ruleset/gfw.srs", RES_DIR / "gfw.srs")
+    # -----
+    download("https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs", RES_DIR / "geosite-openai.srs")
+    download("https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-anthropic.srs", RES_DIR / "geosite-anthropic.srs")
+
     # singbox decompile srs files
     print("解压缩 srs 文件 ...")
     decompile_srs(RES_DIR / "geosite-cn.srs", RES_DIR / "geosite-cn.json")
     decompile_srs(RES_DIR / "geoip-cn.srs", RES_DIR / "geoip-cn.json")
-    # 读取域名数据并合并
+    # -----
+    decompile_srs(RES_DIR / "gfw.srs", RES_DIR / "gfw.json")
+    # ----
+    decompile_srs(RES_DIR / "geosite-openai.srs", RES_DIR / "geosite-openai.json")
+    decompile_srs(RES_DIR / "geosite-anthropic.srs", RES_DIR / "geosite-anthropic.json")
+
+    # 读取域名数据并合并(大陆白名单模式)
     print("读取chnlist.txt ...")
     read_domain_to_set(RES_DIR / "chnlist.txt")
     print("读取accelerated-domains.china.conf ...")
@@ -187,6 +214,35 @@ def main():
             f.write(domain + "\n")
     print(f"已写入域名数据到 {output_site_path}")
 
+    # 读取域名数据并合并(GFWList模式)
+    DOMAIN_SET.clear()
+    print("读取gfwlist.txt ...")
+    read_domain_to_set(RES_DIR / "gfwlist.txt")
+    print("读取gfw.json ...")
+    read_domain_to_set(RES_DIR / "gfw.json")
+    print("完成域名数据读取, 准备写入 {} 个域名".format(len(DOMAIN_SET)))
+    # 将域名集合写入 ../../res/gfw-site.txt
+    output_gfw_site_path = BASE_DIR / "../../res/gfw-site.txt"
+    with open(output_gfw_site_path, 'w', encoding='utf-8') as f:
+        for domain in sorted(DOMAIN_SET):
+            f.write(domain + "\n")
+    print(f"已写入域名数据到 {output_gfw_site_path}")
+
+    # 读取域名数据并合并(AI模式)
+    DOMAIN_SET.clear()
+    print("读取geosite-openai.json ...")
+    read_domain_to_set(RES_DIR / "geosite-openai.json")
+    print("读取geosite-anthropic.json ...")
+    read_domain_to_set(RES_DIR / "geosite-anthropic.json")
+    print("完成域名数据读取, 准备写入 {} 个域名".format(len(DOMAIN_SET)))
+    # 将域名集合写入 ../../res/ai-site.txt
+    output_ai_site_path = BASE_DIR / "../../res/ai-site.txt"
+    with open(output_ai_site_path, 'w', encoding='utf-8') as f:
+        for domain in sorted(DOMAIN_SET):
+            f.write(domain + "\n")
+    print(f"已写入域名数据到 {output_ai_site_path}")
+
+    # 读取IP数据并合并(大陆白名单模式)
     print("读取china.txt ...")
     read_ip_to_set(RES_DIR / "china.txt", IPV4_SET)
     print("读取geoip-cn.json v4 ...")
