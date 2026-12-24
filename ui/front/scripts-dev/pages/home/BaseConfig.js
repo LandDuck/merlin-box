@@ -514,6 +514,16 @@ class BaseConfig extends React.Component {
                         </div>
                     </div>
                 </div>
+                {/*<div className="domain-editor">
+                    <div className="item">
+                        <div className="item-name">
+                            运行模式
+                        </div>
+                        <div className="item-comp">
+
+                        </div>
+                    </div>
+                </div>*/}
             </div>
         </div> : null
     }
