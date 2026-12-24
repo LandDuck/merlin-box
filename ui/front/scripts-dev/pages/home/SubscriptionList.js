@@ -228,60 +228,9 @@ class SubscriptionList extends React.Component {
                                 </div>
                             </div>
                         )}
-                    {/*<div className="table-row">
-                        <div className="col-index">01</div>
-                        <div className="col-name">
-                            <span className="name">HK-Special-HighSpeedHK-Special-HighSpeedHK-Special-HighSpeed</span>
-                        </div>
-                        <div className="col-value">
-                              <span className="value" title="https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29">
-                                https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29https://sub.stellaros.io/v1/sub?token=7f90c3ae4b29
-                              </span>
-                        </div>
-                        <div className="col-actions">
-                            <div className="actions">
-                                <button className="action update">
-                                    <span className="icon"></span>
-                                    <span>更新</span>
-                                </button>
-                                <button className="action edit">
-                                    <span className="icon"></span>
-                                    <span>编辑</span>
-                                </button>
-                                <button className="action delete">
-                                    <span className="icon"></span>
-                                    <span>删除</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="table-row">
-                        <div className="col-index">02</div>
-                        <div className="col-name">
-                            <span className="name">Tokyo-Gaming-Relay</span>
-                        </div>
-                        <div className="col-value">
-                          <span className="value">
-                            https://sub.stellaros.io/
-                          </span>
-                        </div>
-                        <div className="col-actions">
-                            <div className="actions">
-                                <button className="action update">
-                                    <span className="icon"></span>
-                                    <span>更新</span>
-                                </button>
-                                <button className="action edit">
-                                    <span className="icon"></span>
-                                    <span>编辑</span>
-                                </button>
-                                <button className="action delete">
-                                    <span className="icon"></span>
-                                    <span>删除</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>*/}
+                </div>
+                <div className="table-footer">
+                    * 支持与 v2rayN、Shadowrocket 兼容的订阅格式，包括 Base64 编码及明文 URI 节点列表。
                 </div>
             </div>
         </section>
