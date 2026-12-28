@@ -82,7 +82,7 @@ func SaveBaseConfig(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := updateSmartDNSConfig(requestData); err != nil {
-		httpHelper.ResponseFailure(w, "更新 smartdns.conf 失败")
+		httpHelper.ResponseFailure(w, "更新 dns 配置失败")
 		return
 	}
 
@@ -94,7 +94,12 @@ func updateSmartDNSConfig(config resp.BaseConfigFull) error {
 		return fmt.Errorf("invalid dns count")
 	}
 
-	confPath := filepath.Join(global.ConfDir, "smartdns.conf")
+	//模式
+	modeConfigPath := filepath.Join(global.ConfDir, "mode.conf")
+	_ = os.WriteFile(modeConfigPath, []byte("conf-file ./"+config.Mode+".conf"), 0644)
+
+	//dns
+	confPath := filepath.Join(global.ConfDir, "dns.conf")
 	contentBytes, err := os.ReadFile(confPath)
 	if err != nil {
 		return err

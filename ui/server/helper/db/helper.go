@@ -294,6 +294,7 @@ func GetBaseConfig() (resp.BaseConfigFull, error) {
 		DnsForeign:     file.DNS.Foreign,
 		TcpFastOpen:    file.BaseConfig.TcpFastOpen,
 		DisableWebRTC:  file.BaseConfig.DisableWebRTC,
+		Mode:           file.BaseConfig.Mode,
 	}, nil
 }
 
@@ -310,6 +311,7 @@ func SaveBaseConfig(config resp.BaseConfigFull) error {
 		RouteSelfProxy: config.RouteSelfProxy,
 		TcpFastOpen:    config.TcpFastOpen,
 		DisableWebRTC:  config.DisableWebRTC,
+		Mode:           config.Mode,
 	}
 	file.DNS = dbModel.DNSInfo{
 		China:   config.DnsChina,

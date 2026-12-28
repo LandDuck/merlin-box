@@ -296,6 +296,10 @@ merlin-box/
 │  └─ merlin-box             # WEB UI server executable
 ├─ conf/
 │  ├─ config.json           # sing-box configuration
+│  ├─ dns.conf              # smartdns upstream configuration
+│  ├─ mode.conf             # smartdns mode configuration
+│  ├─ chn.conf              # smartdns mainland whitelist mode configuration
+│  ├─ gfw.conf              # smartdns GFW blacklist mode configuration
 │  └─ smartdns.conf         # smartdns configuration
 ├─ scripts/
 │  ├─ merlinbox_webui.sh    # KoolCenter Software Center backend script
@@ -307,6 +311,9 @@ merlin-box/
 │  ├─ sub2box/              # Tool for converting subscriptions to sing-box configuration
 │  └─ update-rules/         # Rule update scripts
 └─ res/
+   ├─ blacklist/            # SmartDNS blacklist/force proxy configuration set
+   ├─ blocklist/            # SmartDNS blackhole/block configuration set
+   ├─ whitelist/            # SmartDNS whitelist configuration set
    ├─ chn-ip4.txt           # China IPv4
    ├─ chn-ip6.txt           # China IPv6
    ├─ chn-site.txt          # China domain list

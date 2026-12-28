@@ -20,7 +20,17 @@
  * BaseConfig
  */
 class BaseConfig extends React.Component {
-
+    //Mode
+    #modeOptions = [
+        {
+            "value": "chn",
+            "label": "大陆白名单"
+        },
+        {
+            "value": "gfw",
+            "label": "GFW黑名单"
+        }
+    ]
     //中国DNS列表
     #chinaDnsList = [
         {
@@ -98,7 +108,6 @@ class BaseConfig extends React.Component {
             ]
         },
     ]
-
     //国际DNS列表
     #foreignDnsList = [
         {
@@ -192,7 +201,6 @@ class BaseConfig extends React.Component {
             ]
         },
     ]
-
     //TcpFastOpen选项列表
     #tcpFastOpenOptions = [
         {
@@ -230,7 +238,9 @@ class BaseConfig extends React.Component {
             dnsChina2: "119.28.28.28",
 
             dnsForeign1: "https://1.1.1.1/dns-query",
-            dnsForeign2: "https://8.8.8.8/dns-query"
+            dnsForeign2: "https://8.8.8.8/dns-query",
+
+            mode: "chn"
         };
     }
 
@@ -288,6 +298,7 @@ class BaseConfig extends React.Component {
                     dnsChina2: (data.dnsChina && data.dnsChina[1]) || "119.28.28.28",
                     dnsForeign1: (data.dnsForeign && data.dnsForeign[0]) || "https://1.1.1.1/dns-query",
                     dnsForeign2: (data.dnsForeign && data.dnsForeign[1]) || "https://8.8.8.8/dns-query",
+                    mode: data.mode || "chn",
                     inited: true
                 });
             }
@@ -320,7 +331,8 @@ class BaseConfig extends React.Component {
                 tcpFastOpen: s.tcpFastOpen,
                 disableWebRTC: s.disableWebRTC,
                 dnsChina: [s.dnsChina1, s.dnsChina2],
-                dnsForeign: [s.dnsForeign1, s.dnsForeign2]
+                dnsForeign: [s.dnsForeign1, s.dnsForeign2],
+                mode: s.mode
             },
             success: () => {
                 this.$helper.success("保存成功");
@@ -514,16 +526,24 @@ class BaseConfig extends React.Component {
                         </div>
                     </div>
                 </div>
-                {/*<div className="domain-editor">
+                <div className="domain-editor">
                     <div className="item">
                         <div className="item-name">
                             运行模式
                         </div>
                         <div className="item-comp">
-
+                            <antd.Select
+                                value={this.state.mode}
+                                style={{width: "100%"}}
+                                onChange={(val) => {
+                                    this.setState({mode: val});
+                                    this.#saveWith({mode: val});
+                                }}
+                                options={this.#modeOptions}
+                            />
                         </div>
                     </div>
-                </div>*/}
+                </div>
             </div>
         </div> : null
     }

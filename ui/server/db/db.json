@@ -11,7 +11,8 @@
     "disableQUIC": 1,
     "routeSelfProxy": 0,
     "tcpFastOpen": 0,
-    "disableWebRTC": 0
+    "disableWebRTC": 0,
+    "mode": "chn"
   },
   "dns": {
     "china": [

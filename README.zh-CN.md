@@ -295,10 +295,14 @@ merlin-box/
 ├─ bin/
 │  ├─ sing-box              # sing-box 可执行文件
 │  ├─ smartdns              # smartdns 可执行文件
-│  └─ merlin-box             # WEB UI server 可执行文件
+│  └─ merlin-box            # WEB UI server 可执行文件
 ├─ conf/
 │  ├─ config.json           # sing-box 配置
-│  └─ smartdns.conf         # smartdns 配置
+│  ├─ dns.conf              # smartdns 上游配置
+│  ├─ mode.conf             # smartdns 模式配置
+│  ├─ chn.conf              # smartdns 大陆白名单模式配置
+│  ├─ gfw.conf              # smartdns GFW黑名单模式配置
+│  └─ smartdns.conf         # smartdns 核心配置
 ├─ scripts/
 │  ├─ merlinbox_webui.sh    # KoolCenter 软件中心后端脚本
 │  └─ dnsmasq.postconf      # dnsmasq 后处理脚本（接管 53 端口时使用）
@@ -309,6 +313,9 @@ merlin-box/
 │  ├─ sub2box/              # 用于将订阅转换为 sing-box 配置的工具
 │  └─ update-rules/         # 规则更新脚本
 └─ res/
+   ├─ blacklist/            # SmartDNS 黑名单配置集
+   ├─ blocklist/            # SmartDNS 黑洞/屏蔽配置集
+   ├─ whitelist/            # SmartDNS 白名单配置集
    ├─ chn-ip4.txt           # 中国 IPv4
    ├─ chn-ip6.txt           # 中国 IPv6
    ├─ chn-site.txt          # 中国域名列表

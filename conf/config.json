@@ -33,7 +33,8 @@
       "password": "3",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com"
+        "server_name": "www.cloudflare.com",
+        "insecure": false
       },
       "tcp_fast_open": false,
       "tag": "2009cb0a-44a1-45c1-babb-c888e12adeb1",

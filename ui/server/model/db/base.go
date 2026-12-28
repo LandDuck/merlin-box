@@ -32,6 +32,8 @@ type BaseConfigInfo struct {
 	TcpFastOpen int `json:"tcpFastOpen"`
 	// DisableWebRTC 是否禁用 WebRTC，1 禁用，0 不禁用
 	DisableWebRTC int `json:"disableWebRTC"`
+	// Mode 运行模式，"chn" or "gfw"
+	Mode string `json:"mode"`
 }
 
 // DNSInfo DNS 配置
