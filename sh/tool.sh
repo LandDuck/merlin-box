@@ -875,7 +875,7 @@ get_github_latest_release() {
 
         # curl 可能不支持 proxy，失败后自动使用 wget
         if type curl >/dev/null 2>&1; then
-            release_json=$(curl -fsS \
+            release_json=$(curl -fsSL \
                 --proxy "socks5h://127.0.0.1:65001" \
                 "$api_url" 2>/dev/null)
         fi
@@ -891,7 +891,7 @@ get_github_latest_release() {
         print_normal "在PC上运行，使用本机直连" >&2
 
         if type curl >/dev/null 2>&1; then
-            release_json=$(curl -fsS "$api_url" 2>/dev/null)
+            release_json=$(curl -fsSL "$api_url" 2>/dev/null)
         fi
 
         if [ -z "$release_json" ]; then
