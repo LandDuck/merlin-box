@@ -259,6 +259,8 @@ update_rules() {
     # https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/chn-ip4.txt
     # https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/chn-ip6.txt
     # https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/chn-site.txt
+    # https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/gfw-site.txt
+    # https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/ai-site.txt
 
     local tmp_dir="${CUR_DIR}/.tmp-update-rules"
     rm -rf "${tmp_dir}"
@@ -268,7 +270,7 @@ update_rules() {
       exit 1
     fi
 
-    for rule in chn-ip4 chn-ip6 chn-site; do
+    for rule in chn-ip4 chn-ip6 chn-site gfw-site ai-site; do
       local target_file="${CUR_DIR}/res/${rule}.txt"
       local tmp_file="${tmp_dir}/${rule}.txt"
       if download_file "https://raw.githubusercontent.com/LandDuck/merlin-box/main/res/${rule}.txt" "${tmp_file}"; then
