@@ -234,8 +234,8 @@ This project aims to clearly separate responsibilities:
 ## 🌍 Domain Routing (smartdns)
 
 - `res/chn-site.txt` serves as the domain collection
-- Matching domain -> Use China DNS upstream for resolution (`china` group)
-- Other domains -> Use international DNS upstream (`foreign` group, proxied through socks5 by default)
+- Matching domain -> Use direct DNS upstream for resolution (`direct` group)
+- Other domains -> Use proxy DNS upstream (`proxy` group, proxied through socks5 by default)
 
 smartdns configuration:
 
@@ -298,7 +298,7 @@ merlin-box/
 │  ├─ config.json           # sing-box configuration
 │  ├─ dns.conf              # smartdns upstream configuration
 │  ├─ mode.conf             # smartdns mode configuration
-│  ├─ chn.conf              # smartdns mainland whitelist mode configuration
+│  ├─ chn.conf              # smartdns china mainland whitelist mode configuration
 │  ├─ gfw.conf              # smartdns GFW blacklist mode configuration
 │  └─ smartdns.conf         # smartdns configuration
 ├─ scripts/
@@ -314,9 +314,9 @@ merlin-box/
    ├─ blacklist/            # SmartDNS blacklist/force proxy configuration set
    ├─ blocklist/            # SmartDNS blackhole/block configuration set
    ├─ whitelist/            # SmartDNS whitelist configuration set
-   ├─ chn-ip4.txt           # China IPv4
-   ├─ chn-ip6.txt           # China IPv6
-   ├─ chn-site.txt          # China domain list
+   ├─ chn-ip4.txt           # China mainland IPv4
+   ├─ chn-ip6.txt           # China mainland IPv6
+   ├─ chn-site.txt          # China mainland domain list
    ├─ device_blacklist.txt  # Device blacklist (devices cannot use proxy)
    ├─ device_whitelist.txt  # Device whitelist (only authorized devices can use proxy)
    ├─ site-blocklist.txt    # Blocked domain list (blackhole)
@@ -411,7 +411,7 @@ chmod +x merlin-box.sh
 
 ### 2. Modify `conf/smartdns.conf`
 
-- Replace China/International DNS upstream as needed
+- Replace direct/proxy DNS upstream as needed
 - Maintain domain routing rules (`chn-site.txt`)
 
 ### 3. If you need additional direct connection IPs, you can create and maintain (optional):
@@ -430,7 +430,7 @@ chmod +x merlin-box.sh
 
 ### 6. Force proxy domain (blacklist)
 
-- `res/site-blacklist.txt` This project includes Apple-related domains in this file, which helps solve many problems accessing foreign Apple services. Friends accessing China region should modify this file themselves.
+- `res/site-blacklist.txt` This project includes Apple-related domains in this file, which helps solve many problems accessing foreign Apple services. Friends accessing China mainland region should modify this file themselves.
 
 ### 7. Device blacklist and whitelist (optional)
 

@@ -24,15 +24,19 @@ class BaseConfig extends React.Component {
     #modeOptions = [
         {
             "value": "chn",
-            "label": "大陆白名单"
+            "label": "中国大陆白名单"
         },
         {
             "value": "gfw",
             "label": "GFW黑名单"
+        },
+        {
+            "value": "ai",
+            "label": "AI模式(在HK地区使用)"
         }
     ]
-    //中国DNS列表
-    #chinaDnsList = [
+    //直连DNS列表
+    #directDnsList = [
         {
             label: "Public UDP IPv4",
             options: [
@@ -79,6 +83,22 @@ class BaseConfig extends React.Component {
                 {
                     "value": "210.2.4.8",
                     "label": "CNNIC SDNS(210.2.4.8)"
+                },
+                {
+                    "value": "8.8.8.8",
+                    "label": "Google DNS(8.8.8.8)"
+                },
+                {
+                    "value": "8.8.4.4",
+                    "label": "Google DNS(8.8.4.4)"
+                },
+                {
+                    "value": "1.1.1.1",
+                    "label": "Cloudflare DNS(1.1.1.1)"
+                },
+                {
+                    "value": "1.0.0.1",
+                    "label": "Cloudflare DNS(1.0.0.1)"
                 }
             ]
         },
@@ -104,12 +124,28 @@ class BaseConfig extends React.Component {
                 {
                     "value": "2001:dc7:1000::1",
                     "label": "CNNIC SDNS(2001:dc7:1000::1)"
+                },
+                {
+                    "value": "2001:4860:4860::8888",
+                    "label": "Google DNS(2001:4860:4860::8888)"
+                },
+                {
+                    "value": "2001:4860:4860::8844",
+                    "label": "Google DNS(2001:4860:4860::8844)"
+                },
+                {
+                    "value": "2606:4700:4700::1111",
+                    "label": "Cloudflare DNS(2606:4700:4700::1111)"
+                },
+                {
+                    "value": "2606:4700:4700::1001",
+                    "label": "Cloudflare DNS(2606:4700:4700::1001)"
                 }
             ]
         },
     ]
-    //国际DNS列表
-    #foreignDnsList = [
+    //代理DNS列表
+    #proxyDnsList = [
         {
             label: "DoH IPv4",
             options: [
@@ -226,7 +262,7 @@ class BaseConfig extends React.Component {
         this.state = {
             inited: false,
 
-            chinaDnsList: this.#chinaDnsList,
+            directDnsList: this.#directDnsList,
 
             enableIPv6: 1,
             enableUDP: 0,
@@ -234,11 +270,11 @@ class BaseConfig extends React.Component {
             routeSelfProxy: 0,
             tcpFastOpen: 0, //0:关闭，1:仅客户端 3:客户端+服务端
 
-            dnsChina1: "223.5.5.5",
-            dnsChina2: "119.28.28.28",
+            dnsDirect1: "223.5.5.5",
+            dnsDirect2: "119.28.28.28",
 
-            dnsForeign1: "https://1.1.1.1/dns-query",
-            dnsForeign2: "https://8.8.8.8/dns-query",
+            dnsProxy1: "https://1.1.1.1/dns-query",
+            dnsProxy2: "https://8.8.8.8/dns-query",
 
             mode: "chn"
         };
@@ -274,7 +310,7 @@ class BaseConfig extends React.Component {
                     }
                     if (ispDns.options.length > 0) {
                         this.setState({
-                            chinaDnsList: [ispDns, ...this.#chinaDnsList]
+                            directDnsList: [ispDns, ...this.#directDnsList]
                         });
                     }
                 }
@@ -294,10 +330,10 @@ class BaseConfig extends React.Component {
                     routeSelfProxy: data.routeSelfProxy ?? 0,
                     tcpFastOpen: data.tcpFastOpen ?? 0,
                     disableWebRTC: data.disableWebRTC ?? 0,
-                    dnsChina1: (data.dnsChina && data.dnsChina[0]) || "223.5.5.5",
-                    dnsChina2: (data.dnsChina && data.dnsChina[1]) || "119.28.28.28",
-                    dnsForeign1: (data.dnsForeign && data.dnsForeign[0]) || "https://1.1.1.1/dns-query",
-                    dnsForeign2: (data.dnsForeign && data.dnsForeign[1]) || "https://8.8.8.8/dns-query",
+                    dnsDirect1: (data.dnsDirect && data.dnsDirect[0]) || "223.5.5.5",
+                    dnsDirect2: (data.dnsDirect && data.dnsDirect[1]) || "119.28.28.28",
+                    dnsProxy1: (data.dnsProxy && data.dnsProxy[0]) || "https://1.1.1.1/dns-query",
+                    dnsProxy2: (data.dnsProxy && data.dnsProxy[1]) || "https://8.8.8.8/dns-query",
                     mode: data.mode || "chn",
                     inited: true
                 });
@@ -312,12 +348,12 @@ class BaseConfig extends React.Component {
     #saveWith(updates) {
         const s = {...this.state, ...updates};
 
-        if (s.dnsChina1 === s.dnsChina2) {
-            this.$helper.error("大陆DNS不能配置相同的地址");
+        if (s.dnsDirect1 === s.dnsDirect2) {
+            this.$helper.error("直连DNS不能配置相同的地址");
             return;
         }
-        if (s.dnsForeign1 === s.dnsForeign2) {
-            this.$helper.error("国际DNS不能配置相同的地址");
+        if (s.dnsProxy1 === s.dnsProxy2) {
+            this.$helper.error("代理DNS不能配置相同的地址");
             return;
         }
 
@@ -330,8 +366,8 @@ class BaseConfig extends React.Component {
                 routeSelfProxy: s.routeSelfProxy,
                 tcpFastOpen: s.tcpFastOpen,
                 disableWebRTC: s.disableWebRTC,
-                dnsChina: [s.dnsChina1, s.dnsChina2],
-                dnsForeign: [s.dnsForeign1, s.dnsForeign2],
+                dnsDirect: [s.dnsDirect1, s.dnsDirect2],
+                dnsProxy: [s.dnsProxy1, s.dnsProxy2],
                 mode: s.mode
             },
             success: () => {
@@ -463,65 +499,65 @@ class BaseConfig extends React.Component {
                 <div className="domain-editor">
                     <div className="item">
                         <div className="item-name">
-                            大陆DNS1
+                            直连DNS1
                         </div>
                         <div className="item-comp">
                             <antd.Select
-                                value={this.state.dnsChina1}
+                                value={this.state.dnsDirect1}
                                 style={{width: "100%"}}
                                 onChange={(val) => {
-                                    this.setState({dnsChina1: val});
-                                    this.#saveWith({dnsChina1: val});
+                                    this.setState({dnsDirect1: val});
+                                    this.#saveWith({dnsDirect1: val});
                                 }}
-                                options={this.state.chinaDnsList}
+                                options={this.state.directDnsList}
                             />
                         </div>
                     </div>
                     <div className="item">
                         <div className="item-name">
-                            大陆DNS2
+                            直连DNS2
                         </div>
                         <div className="item-comp">
                             <antd.Select
-                                value={this.state.dnsChina2}
+                                value={this.state.dnsDirect2}
                                 style={{width: "100%"}}
                                 onChange={(val) => {
-                                    this.setState({dnsChina2: val});
-                                    this.#saveWith({dnsChina2: val});
+                                    this.setState({dnsDirect2: val});
+                                    this.#saveWith({dnsDirect2: val});
                                 }}
-                                options={this.state.chinaDnsList}
+                                options={this.state.directDnsList}
                             />
                         </div>
                     </div>
                     <div className="item">
                         <div className="item-name">
-                            国际DNS1
+                            代理DNS1
                         </div>
                         <div className="item-comp">
                             <antd.Select
-                                value={this.state.dnsForeign1}
+                                value={this.state.dnsProxy1}
                                 style={{width: "100%"}}
                                 onChange={(val) => {
-                                    this.setState({dnsForeign1: val});
-                                    this.#saveWith({dnsForeign1: val});
+                                    this.setState({dnsProxy1: val});
+                                    this.#saveWith({dnsProxy1: val});
                                 }}
-                                options={this.#foreignDnsList}
+                                options={this.#proxyDnsList}
                             />
                         </div>
                     </div>
                     <div className="item">
                         <div className="item-name">
-                            国际DNS2
+                            代理DNS2
                         </div>
                         <div className="item-comp">
                             <antd.Select
-                                value={this.state.dnsForeign2}
+                                value={this.state.dnsProxy2}
                                 style={{width: "100%"}}
                                 onChange={(val) => {
-                                    this.setState({dnsForeign2: val});
-                                    this.#saveWith({dnsForeign2: val});
+                                    this.setState({dnsProxy2: val});
+                                    this.#saveWith({dnsProxy2: val});
                                 }}
-                                options={this.#foreignDnsList}
+                                options={this.#proxyDnsList}
                             />
                         </div>
                     </div>

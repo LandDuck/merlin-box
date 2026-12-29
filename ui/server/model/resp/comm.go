@@ -37,17 +37,13 @@ type StatusResponse struct {
 	Status int `json:"status"`
 	// WorkingDir merlin-box 的路径
 	WorkingDir string `json:"workingDir"`
-	// DomesticDelay 国内延迟 ms
-	// DomesticDelay int `json:"domesticDelay"`
-	// InternationalDelay 国际延迟 ms
-	// InternationalDelay int `json:"internationalDelay"`
 }
 
-// DelayResponse 延迟响应结构体，包含国内和国际延迟
+// DelayResponse 延迟响应结构体，包含直连和代理延迟
 type DelayResponse struct {
-	// DomesticDelay 国内延迟 ms
+	// DomesticDelay 直连延迟 ms
 	DomesticDelay int `json:"domesticDelay"`
-	// InternationalDelay 国际延迟 ms
+	// InternationalDelay 代理延迟 ms
 	InternationalDelay int `json:"internationalDelay"`
 }
 
@@ -61,10 +57,10 @@ type BaseConfigFull struct {
 	DisableQUIC int `json:"disableQUIC"`
 	// RouteSelfProxy 是否路由自身代理，1 启用，0 禁用
 	RouteSelfProxy int `json:"routeSelfProxy"`
-	// DnsChina 大陆 DNS，固定两个
-	DnsChina []string `json:"dnsChina"`
-	// DnsForeign 国际 DNS，固定两个
-	DnsForeign []string `json:"dnsForeign"`
+	// DnsDirect 直连 DNS，固定两个
+	DnsDirect []string `json:"dnsDirect"`
+	// DnsProxy 代理 DNS，固定两个
+	DnsProxy []string `json:"dnsProxy"`
 	// TcpFastOpen 是否启用 TCP Fast Open，0 禁用，1 仅启用客户端，3 启用客户端和服务端
 	TcpFastOpen int `json:"tcpFastOpen"`
 	// DisableWebRTC 是否禁用 WebRTC，1 禁用，0 不禁用

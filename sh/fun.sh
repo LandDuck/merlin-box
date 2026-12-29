@@ -168,7 +168,7 @@ print_line() {
 # ==========================================
 # 按进程名清理正在运行的进程
 # 找到目标进程后优先使用 killall，再补充按 PID 精准清理残留进程
-# 用法: kill_process_by_name "chinadns-ng"
+# 用法: kill_process_by_name "smartdns"
 # ==========================================
 kill_process_by_name() {
     local process_name="$1"
@@ -661,7 +661,7 @@ setup_lan_tproxy_ipv6()
         ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p udp -m set --match-set "$MB_IPSET_BLACKLIST_NAME_V6" dst -j TPROXY --on-port "$MB_TPROXY_PORT" --tproxy-mark "$MB_FWMARK"
     fi
 
-    # 2. 匹配 IPSET 大陆 IPv6 白名单网段直接直连放行
+    # 2. 匹配 IPSET 直连 IPv6 白名单网段直接直连放行
     ip6tables -t mangle -A "$MB_PROXY_CHAIN_V6" -p tcp -m set --match-set "$MB_IPSET_NAME_V6" dst -j RETURN
     # UDP 支持
     if [ "$MB_ENABLE_UDP" = "1" ]; then
@@ -762,7 +762,7 @@ reset_iptables()
     ipset destroy "$MB_IPSET_NAME" 2>/dev/null
     ipset create "$MB_IPSET_NAME" hash:net
 
-    # 中国 IP 段
+    # 直连 IP 段
     if [ -f "$MB_CHN_IP4_FILE" ]; then
         dos2unix "$MB_CHN_IP4_FILE" 2>/dev/null
         (
@@ -773,9 +773,9 @@ reset_iptables()
                 {print "add '"$MB_IPSET_NAME"' " $1}
             ' "$MB_CHN_IP4_FILE"
         ) | ipset restore 2>/dev/null
-        print_success "✅ 已加载中国 IPv4 白名单。"
+        print_success "✅ 已加载直连 IPv4 白名单。"
     else
-        print_warning "⚠️ 未找到中国 IPv4 白名单文件：$MB_CHN_IP4_FILE"
+        print_warning "⚠️ 未找到直连 IPv4 白名单文件：$MB_CHN_IP4_FILE"
     fi
 
     # 用户自定义白名单
@@ -935,7 +935,7 @@ reset_iptables_ipv6()
     ipset destroy "$MB_IPSET_NAME_V6" 2>/dev/null
     ipset create "$MB_IPSET_NAME_V6" hash:net family inet6
 
-    # 中国 IPv6 段
+    # 直连 IPv6 段
     if [ -f "$MB_CHN_IP6_FILE" ]; then
         dos2unix "$MB_CHN_IP6_FILE" 2>/dev/null
         (
@@ -946,9 +946,9 @@ reset_iptables_ipv6()
                 {print "add '"$MB_IPSET_NAME_V6"' " $1}
             ' "$MB_CHN_IP6_FILE"
         ) | ipset restore 2>/dev/null
-        print_success "✅ 已加载中国 IPv6 白名单。"
+        print_success "✅ 已加载直连 IPv6 白名单。"
     else
-        print_warning "⚠️ 未找到中国 IPv6 白名单文件：$MB_CHN_IP6_FILE"
+        print_warning "⚠️ 未找到直连 IPv6 白名单文件：$MB_CHN_IP6_FILE"
     fi
 
     # 用户自定义 IPv6 白名单
@@ -1175,10 +1175,10 @@ setup_oneself_redirect()
     iptables -t nat -A "$MB_ONESELF_CHAIN" -d 172.16.0.0/12 -j RETURN
     iptables -t nat -A "$MB_ONESELF_CHAIN" -d 10.0.0.0/8 -j RETURN
 
-    # 黑名单 IP 强制走代理（优先级高于大陆白名单）
+    # 黑名单 IP 强制走代理（优先级高于直连白名单）
     iptables -t nat -A "$MB_ONESELF_CHAIN" -p tcp -m set --match-set "$MB_IPSET_BLACKLIST_NAME" dst -j REDIRECT --to-ports "$MB_REDIRECT_PORT"
 
-    # 放行大陆 IP 直连流量
+    # 放行直连 IP 流量
     iptables -t nat -A "$MB_ONESELF_CHAIN" -p tcp -m set --match-set "$MB_IPSET_NAME" dst -j RETURN
 
     # 放行本机 DNS 查询
@@ -1225,10 +1225,10 @@ setup_oneself_redirect_ipv6()
     # 放行 IPv6 私有地址
     ip6tables -t nat -A "$MB_ONESELF_CHAIN_V6" -d fc00::/7 -j RETURN
 
-    # 黑名单 IPv6 IP 强制走代理（优先级高于大陆白名单）
+    # 黑名单 IPv6 IP 强制走代理（优先级高于直连白名单）
     ip6tables -t nat -A "$MB_ONESELF_CHAIN_V6" -p tcp -m set --match-set "$MB_IPSET_BLACKLIST_NAME_V6" dst -j REDIRECT --to-ports "$MB_REDIRECT_PORT"
 
-    # 放行大陆 IPv6 IP 直连流量
+    # 放行直连 IPv6 IP 流量
     ip6tables -t nat -A "$MB_ONESELF_CHAIN_V6" -p tcp -m set --match-set "$MB_IPSET_NAME_V6" dst -j RETURN
 
     # 放行本机 DNS 查询

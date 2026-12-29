@@ -50,15 +50,15 @@ func SaveBaseConfig(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 验证大陆DNS不能配置相同的值
-	if len(requestData.DnsChina) == 2 && requestData.DnsChina[0] == requestData.DnsChina[1] {
-		httpHelper.ResponseFailure(w, "大陆DNS不能配置相同的地址")
+	// 验证直连DNS不能配置相同的值
+	if len(requestData.DnsDirect) == 2 && requestData.DnsDirect[0] == requestData.DnsDirect[1] {
+		httpHelper.ResponseFailure(w, "直连DNS不能配置相同的地址")
 		return
 	}
 
-	// 验证国际DNS不能配置相同的值
-	if len(requestData.DnsForeign) == 2 && requestData.DnsForeign[0] == requestData.DnsForeign[1] {
-		httpHelper.ResponseFailure(w, "国际DNS不能配置相同的地址")
+	// 验证代理DNS不能配置相同的值
+	if len(requestData.DnsProxy) == 2 && requestData.DnsProxy[0] == requestData.DnsProxy[1] {
+		httpHelper.ResponseFailure(w, "代理DNS不能配置相同的地址")
 		return
 	}
 
@@ -90,7 +90,7 @@ func SaveBaseConfig(w http.ResponseWriter, r *http.Request) {
 }
 
 func updateSmartDNSConfig(config resp.BaseConfigFull) error {
-	if len(config.DnsChina) != 2 || len(config.DnsForeign) != 2 {
+	if len(config.DnsDirect) != 2 || len(config.DnsProxy) != 2 {
 		return fmt.Errorf("invalid dns count")
 	}
 
@@ -121,25 +121,25 @@ func updateSmartDNSConfig(config resp.BaseConfigFull) error {
 
 func buildSmartDNSBlock(config resp.BaseConfigFull) string {
 	var builder strings.Builder
-	builder.WriteString("# china dns 1\n")
+	builder.WriteString("# direct dns 1\n")
 	builder.WriteString("server ")
-	builder.WriteString(config.DnsChina[0])
-	builder.WriteString(" -g china -exclude-from-default-group\n")
-	builder.WriteString("# china dns 2\n")
+	builder.WriteString(config.DnsDirect[0])
+	builder.WriteString(" -g direct -exclude-from-default-group\n")
+	builder.WriteString("# direct dns 2\n")
 	builder.WriteString("server ")
-	builder.WriteString(config.DnsChina[1])
-	builder.WriteString(" -g china -exclude-from-default-group\n\n")
-	builder.WriteString("# foreign dns 1\n")
-	builder.WriteString(buildForeignDNSServerLine(config.DnsForeign[0]))
+	builder.WriteString(config.DnsDirect[1])
+	builder.WriteString(" -g direct -exclude-from-default-group\n\n")
+	builder.WriteString("# proxy dns 1\n")
+	builder.WriteString(buildProxyDNSServerLine(config.DnsProxy[0]))
 	builder.WriteString("\n")
-	builder.WriteString("# foreign dns 2\n")
-	builder.WriteString(buildForeignDNSServerLine(config.DnsForeign[1]))
+	builder.WriteString("# proxy dns 2\n")
+	builder.WriteString(buildProxyDNSServerLine(config.DnsProxy[1]))
 	return builder.String()
 }
 
-func buildForeignDNSServerLine(dns string) string {
+func buildProxyDNSServerLine(dns string) string {
 	if strings.HasPrefix(dns, "https://") || strings.HasPrefix(dns, "http://") {
-		return "server-https " + dns + " -proxy socks5 -group foreign"
+		return "server-https " + dns + " -proxy socks5 -group proxy"
 	}
-	return "server " + dns + " -proxy socks5 -group foreign"
+	return "server " + dns + " -proxy socks5 -group proxy"
 }

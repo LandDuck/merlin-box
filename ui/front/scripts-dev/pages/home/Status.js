@@ -321,13 +321,13 @@ class Status extends React.Component {
                     </div>
                 </div>
                 <div className="system-stat">
-                    <div className="stat-label">国内延时</div>
+                    <div className="stat-label">直连延时</div>
                     <div className="stat-value speed">
                         {this.state.domesticDelay} ms
                     </div>
                 </div>
                 <div className="system-stat">
-                    <div className="stat-label">国际延时</div>
+                    <div className="stat-label">代理延时</div>
                     <div className="stat-value speed">
                         {this.state.internationalDelay} ms
                     </div>

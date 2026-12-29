@@ -38,8 +38,8 @@ type BaseConfigInfo struct {
 
 // DNSInfo DNS 配置
 type DNSInfo struct {
-	// China 大陆 DNS 列表
-	China []string `json:"china"`
-	// Foreign 国际 DNS 列表
-	Foreign []string `json:"foreign"`
+	// 直连 DNS 列表
+	Direct []string `json:"direct"`
+	// 代理 DNS 列表
+	Proxy []string `json:"proxy"`
 }

@@ -236,8 +236,8 @@
 ## 🌍 域名分流（smartdns）
 
 - `res/chn-site.txt` 作为域名集合
-- 命中域名 -> 使用中国 DNS 上游解析（`china` 组）
-- 其他域名 -> 走国际 DNS 上游（`foreign` 组，默认经 socks5 代理）
+- 命中域名 -> 使用直连 DNS 上游解析（`direct` 组）
+- 其他域名 -> 走代理 DNS 上游（`proxy` 组，默认经 socks5 代理）
 
 smartdns 配置：
 
@@ -300,7 +300,7 @@ merlin-box/
 │  ├─ config.json           # sing-box 配置
 │  ├─ dns.conf              # smartdns 上游配置
 │  ├─ mode.conf             # smartdns 模式配置
-│  ├─ chn.conf              # smartdns 大陆白名单模式配置
+│  ├─ chn.conf              # smartdns 中国大陆白名单模式配置
 │  ├─ gfw.conf              # smartdns GFW黑名单模式配置
 │  └─ smartdns.conf         # smartdns 核心配置
 ├─ scripts/
@@ -316,9 +316,9 @@ merlin-box/
    ├─ blacklist/            # SmartDNS 黑名单配置集
    ├─ blocklist/            # SmartDNS 黑洞/屏蔽配置集
    ├─ whitelist/            # SmartDNS 白名单配置集
-   ├─ chn-ip4.txt           # 中国 IPv4
-   ├─ chn-ip6.txt           # 中国 IPv6
-   ├─ chn-site.txt          # 中国域名列表
+   ├─ chn-ip4.txt           # 中国大陆 IPv4
+   ├─ chn-ip6.txt           # 中国大陆 IPv6
+   ├─ chn-site.txt          # 中国大陆域名列表
    ├─ device_blacklist.txt  # 设备黑名单列表(设备不能走代理)
    ├─ device_whitelist.txt  # 设备白名单列表(仅允许的设备可以走代理)
    ├─ site-blocklist.txt    # 屏蔽域名列表(进入黑洞)
@@ -413,7 +413,7 @@ chmod +x merlin-box.sh
 
 ### 2. 修改 `conf/smartdns.conf`
 
-- 按需替换中国/国际 DNS 上游
+- 按需替换直连/代理 DNS 上游
 - 保持域名分流规则（`chn-site.txt`）
 
 ### 3. 如需额外直连 IP，可创建并维护 (可选)：

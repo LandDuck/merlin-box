@@ -146,7 +146,7 @@ def main():
     """
     程序实现从
 
-    1. 大陆白名单模式
+    1. 中国大陆白名单白名单模式
     域名
     https://github.com/qxzg/Actions/blob/3.0/fancyss_rules/chnlist.txt
     https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf
@@ -199,7 +199,7 @@ def main():
     decompile_srs(RES_DIR / "geosite-openai.srs", RES_DIR / "geosite-openai.json")
     decompile_srs(RES_DIR / "geosite-anthropic.srs", RES_DIR / "geosite-anthropic.json")
 
-    # 读取域名数据并合并(大陆白名单模式)
+    # 读取域名数据并合并(中国大陆白名单白名单模式)
     print("读取chnlist.txt ...")
     read_domain_to_set(RES_DIR / "chnlist.txt")
     print("读取accelerated-domains.china.conf ...")
@@ -242,7 +242,7 @@ def main():
             f.write(domain + "\n")
     print(f"已写入域名数据到 {output_ai_site_path}")
 
-    # 读取IP数据并合并(大陆白名单模式)
+    # 读取IP数据并合并(中国大陆白名单白名单模式)
     print("读取china.txt ...")
     read_ip_to_set(RES_DIR / "china.txt", IPV4_SET)
     print("读取geoip-cn.json v4 ...")

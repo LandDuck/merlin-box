@@ -290,8 +290,8 @@ func GetBaseConfig() (resp.BaseConfigFull, error) {
 		EnableUDP:      file.BaseConfig.EnableUDP,
 		DisableQUIC:    file.BaseConfig.DisableQUIC,
 		RouteSelfProxy: file.BaseConfig.RouteSelfProxy,
-		DnsChina:       file.DNS.China,
-		DnsForeign:     file.DNS.Foreign,
+		DnsDirect:      file.DNS.Direct,
+		DnsProxy:       file.DNS.Proxy,
 		TcpFastOpen:    file.BaseConfig.TcpFastOpen,
 		DisableWebRTC:  file.BaseConfig.DisableWebRTC,
 		Mode:           file.BaseConfig.Mode,
@@ -314,8 +314,8 @@ func SaveBaseConfig(config resp.BaseConfigFull) error {
 		Mode:           config.Mode,
 	}
 	file.DNS = dbModel.DNSInfo{
-		China:   config.DnsChina,
-		Foreign: config.DnsForeign,
+		Direct: config.DnsDirect,
+		Proxy:  config.DnsProxy,
 	}
 
 	content, err := json.MarshalIndent(file, "", "  ")
