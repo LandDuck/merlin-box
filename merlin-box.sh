@@ -50,8 +50,8 @@ readonly MB_ROUTE_TABLE=111
 # 必须在 sing-box 的 outbound 中配置 （一个32位无符号整数, 建议1到255）
 readonly MB_SINGBOX_OUT_MARK=169
 # IP分流/白名单相关变量(直连)
-readonly MB_IPSET_NAME="merlinkbox_chn"
-readonly MB_IPSET_NAME_V6="merlinkbox_chn_v6"
+readonly MB_IPSET_NAME="merlinkbox_whitelist"
+readonly MB_IPSET_NAME_V6="merlinkbox_whitelist_v6"
 # IP分流/黑名单相关变量(强制代理)
 readonly MB_IPSET_BLACKLIST_NAME="merlinkbox_blacklist"
 readonly MB_IPSET_BLACKLIST_NAME_V6="merlinkbox_blacklist_v6"

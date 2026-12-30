@@ -250,8 +250,8 @@ smartdns 配置：
 
 - `res/chn-ip4.txt`、`res/chn-ip6.txt` 作为 IP 网段集合
 - 启动时加载到 ipset 集合：
-    - IPv4：`merlinkbox_chn`
-    - IPv6：`merlinkbox_chn_v6`
+    - IPv4：`merlinkbox_whitelist`
+    - IPv6：`merlinkbox_whitelist_v6`
 - 命中 IP 集合 -> 直连放行
 - 未命中 -> 透明代理引流到 sing-box TPROXY 端口
 

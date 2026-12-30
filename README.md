@@ -248,8 +248,8 @@ smartdns configuration:
 
 - `res/chn-ip4.txt`, `res/chn-ip6.txt` serve as the IP subnet collection
 - Loaded into ipset collections on startup:
-    - IPv4: `merlinkbox_chn`
-    - IPv6: `merlinkbox_chn_v6`
+    - IPv4: `merlinkbox_whitelist`
+    - IPv6: `merlinkbox_whitelist_v6`
 - Matching IP collection -> Direct connection pass-through
 - Non-matching -> Transparent proxy forwarding to sing-box TPROXY port
 
