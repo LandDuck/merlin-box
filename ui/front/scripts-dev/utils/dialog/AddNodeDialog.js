@@ -86,7 +86,7 @@ class AddNodeDialog extends DialogBase {
             success: () => {
                 let result = false;
                 if (this.#config.data && this.#config.data.is_default) {
-                    this.$helper.warning("节点保存成功，重启后生效。");
+                    this.$helper.warning("节点保存成功，重启服务生效。");
                 } else {
                     this.$helper.success("节点保存成功。");
                 }

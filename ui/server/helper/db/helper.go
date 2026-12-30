@@ -295,6 +295,7 @@ func GetBaseConfig() (resp.BaseConfigFull, error) {
 		TcpFastOpen:    file.BaseConfig.TcpFastOpen,
 		DisableWebRTC:  file.BaseConfig.DisableWebRTC,
 		Mode:           file.BaseConfig.Mode,
+		IpMode:         file.BaseConfig.IpMode,
 	}, nil
 }
 
@@ -312,6 +313,7 @@ func SaveBaseConfig(config resp.BaseConfigFull) error {
 		TcpFastOpen:    config.TcpFastOpen,
 		DisableWebRTC:  config.DisableWebRTC,
 		Mode:           config.Mode,
+		IpMode:         config.IpMode,
 	}
 	file.DNS = dbModel.DNSInfo{
 		Direct: config.DnsDirect,

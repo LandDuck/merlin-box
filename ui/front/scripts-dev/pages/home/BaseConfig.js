@@ -20,7 +20,7 @@
  * BaseConfig
  */
 class BaseConfig extends React.Component {
-    //Mode
+    //域名Mode
     #modeOptions = [
         {
             "value": "chn",
@@ -32,7 +32,18 @@ class BaseConfig extends React.Component {
         },
         {
             "value": "ai",
-            "label": "AI模式(在HK地区使用)"
+            "label": "AI模式"
+        }
+    ]
+    //IP Mode
+    #ipModeOptions = [
+        {
+            "value": "0",
+            "label": "关闭"
+        },
+        {
+            "value": "chn",
+            "label": "中国大陆"
         }
     ]
     //直连DNS列表
@@ -276,7 +287,8 @@ class BaseConfig extends React.Component {
             dnsProxy1: "https://1.1.1.1/dns-query",
             dnsProxy2: "https://8.8.8.8/dns-query",
 
-            mode: "chn"
+            mode: "chn",
+            ipMode: "chn"
         };
     }
 
@@ -335,6 +347,7 @@ class BaseConfig extends React.Component {
                     dnsProxy1: (data.dnsProxy && data.dnsProxy[0]) || "https://1.1.1.1/dns-query",
                     dnsProxy2: (data.dnsProxy && data.dnsProxy[1]) || "https://8.8.8.8/dns-query",
                     mode: data.mode || "chn",
+                    ipMode: data.ipMode || "chn",
                     inited: true
                 });
             }
@@ -368,10 +381,11 @@ class BaseConfig extends React.Component {
                 disableWebRTC: s.disableWebRTC,
                 dnsDirect: [s.dnsDirect1, s.dnsDirect2],
                 dnsProxy: [s.dnsProxy1, s.dnsProxy2],
-                mode: s.mode
+                mode: s.mode,
+                ipMode: s.ipMode
             },
             success: () => {
-                this.$helper.success("保存成功");
+                this.$helper.success("保存成功，重启服务生效。");
             }
         });
     }
@@ -494,7 +508,7 @@ class BaseConfig extends React.Component {
             <div className="domain-panel">
                 <div className="panel-title">
                     <span className="title-icon dns-config-icon"/>
-                    <h3>DNS配置</h3>
+                    <h3>DNS/IP分流</h3>
                 </div>
                 <div className="domain-editor">
                     <div className="item">
@@ -565,18 +579,51 @@ class BaseConfig extends React.Component {
                 <div className="domain-editor">
                     <div className="item">
                         <div className="item-name">
-                            运行模式
+                            域名模式
                         </div>
                         <div className="item-comp">
-                            <antd.Select
-                                value={this.state.mode}
-                                style={{width: "100%"}}
-                                onChange={(val) => {
-                                    this.setState({mode: val});
-                                    this.#saveWith({mode: val});
-                                }}
-                                options={this.#modeOptions}
-                            />
+                            <antd.Tooltip title={
+                                               <div style={{fontSize: "12px"}}>
+                                                  中国大陆白名单：仅代理非大陆域名流量。<br/>
+                                                  GFW黑名单：仅代理被GFW墙的域名流量。<br/>
+                                                  AI模式：仅代理anthropic、openai，适用于香港用户。<br/>
+                                              </div>
+                                          }>
+                                <antd.Select
+                                    value={this.state.mode}
+                                    style={{width: "100%"}}
+                                    onChange={(val) => {
+                                        this.setState({mode: val});
+                                        this.#saveWith({mode: val});
+                                    }}
+                                    options={this.#modeOptions}
+                                />
+                            </antd.Tooltip>
+                        </div>
+                    </div>
+                    <div className="item">
+                        <div className="item-name">
+                            IP模式
+                        </div>
+                        <div className="item-comp">
+                            <antd.Tooltip title={
+                                               <div style={{fontSize: "12px"}}>
+                                                  关闭：所有流量直连。<br/>
+                                                  中国大陆：中国大陆IP直连。
+                                                  <hr/>
+                                                  注意：配置不影响域名分流，如果域名策略走代理，相关的IP流量仍会走代理。<br/>
+                                              </div>
+                                          }>
+                                <antd.Select
+                                    value={this.state.ipMode}
+                                    style={{width: "100%"}}
+                                    onChange={(val) => {
+                                        this.setState({ipMode: val});
+                                        this.#saveWith({ipMode: val});
+                                    }}
+                                    options={this.#ipModeOptions}
+                                />
+                            </antd.Tooltip>
                         </div>
                     </div>
                 </div>

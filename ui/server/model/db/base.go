@@ -34,6 +34,8 @@ type BaseConfigInfo struct {
 	DisableWebRTC int `json:"disableWebRTC"`
 	// Mode 运行模式，"chn" or "gfw"
 	Mode string `json:"mode"`
+	// IpMode IP 模式，"chn" or "0"
+	IpMode string `json:"ipMode"`
 }
 
 // DNSInfo DNS 配置

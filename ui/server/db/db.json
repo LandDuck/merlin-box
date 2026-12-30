@@ -12,7 +12,8 @@
     "routeSelfProxy": 0,
     "tcpFastOpen": 0,
     "disableWebRTC": 0,
-    "mode": "chn"
+    "mode": "chn",
+    "ipMode": "chn"
   },
   "dns": {
     "direct": [
