@@ -30,6 +30,28 @@ main(){
   if [ ! -e "${CUR_DIR}/conf/dns.conf" ]; then
     from1_1_11
   fi
+  # 由1.1.12版本升级, 此版本需要处理配置文件
+  if [ ! -e "${CUR_DIR}/conf/ai.conf" ]; then
+    from1_1_12
+  fi
+}
+
+#=========================================
+# 1. 复制且覆盖 TMP_DIR/conf/ai.conf 文件到 CUR_DIR/conf/ai.conf
+# 2. 复制且覆盖 TMP_DIR/conf/chn.conf 文件到 CUR_DIR/conf/chn.conf
+# 3. 复制且覆盖 TMP_DIR/conf/gfw.conf 文件到 CUR_DIR/conf/gfw.conf
+# 4. 复制且覆盖 TMP_DIR/conf/smartdns.conf 文件到 CUR_DIR/conf/smartdns.conf
+# 5. 修改 CUR_DIR/conf/dns.conf 文件, 将其中的多个 'china' 替换为 'direct' 及 'foreign' 替换为 'proxy'
+# 6. 修改 CUR_DIR/db/db.json 文件, 将其中的多个 '"china"' 替换为 '"direct"' 及 '"foreign"' 替换为 '"proxy"'  (注意这里面有双引号)
+#=========================================
+from1_1_12(){
+  cp -f "${TMP_DIR}/conf/ai.conf" "${CUR_DIR}/conf/ai.conf"
+  cp -f "${TMP_DIR}/conf/chn.conf" "${CUR_DIR}/conf/chn.conf"
+  cp -f "${TMP_DIR}/conf/gfw.conf" "${CUR_DIR}/conf/gfw.conf"
+  cp -f "${TMP_DIR}/conf/smartdns.conf" "${CUR_DIR}/conf/smartdns.conf"
+
+  sed -i 's/china/direct/g; s/foreign/proxy/g' "${CUR_DIR}/conf/dns.conf"
+  sed -i 's/"china"/"direct"/g; s/"foreign"/"proxy"/g' "${CUR_DIR}/db/db.json"
 }
 
 #=========================================
