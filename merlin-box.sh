@@ -23,7 +23,7 @@ CUR_DIR=$(cd "$(dirname "$0")"; pwd)
 # 脚本名称
 SCRIPT_NAME="$(basename "$0")"
 # 脚本版本
-SCRIPT_VERSION="1.1.12"
+SCRIPT_VERSION="1.1.13"
 # PID
 PID_FILE="/tmp/merlin-box.pid"
 # Server PID
@@ -173,7 +173,7 @@ start() {
   local start_enable_oneself_proxy="${4:-$MB_ENABLE_ONESELF_PROXY}"
   local tcp_fast_open="${5:-1}"
   local start_enable_webRTC_from_lan="${6:-$MB_DISABLE_WEBRTC_FROM_LAN}"
-  local ip_traffic_mode="${7:-chn}"
+  local ip_routing_mode="${7:-chn}"
 
   case "$start_enable_ipv6" in
     0|1) ;;
@@ -217,10 +217,10 @@ start() {
       exit 1
       ;;
   esac
-  case "$ip_traffic_mode" in
+  case "$ip_routing_mode" in
     0|chn) ;;
     *)
-      print_error "错误: start 参数 ip_traffic_mode 只能是 0 或 chn，当前值: '$ip_traffic_mode'"
+      print_error "错误: start 参数 ip_routing_mode 只能是 0 或 chn，当前值: '$ip_routing_mode'"
       exit 1
       ;;
   esac
@@ -231,10 +231,10 @@ start() {
   MB_ENABLE_ONESELF_PROXY="$start_enable_oneself_proxy"
   MB_DISABLE_WEBRTC_FROM_LAN="$start_enable_webRTC_from_lan"
 
-  MB_IP4_FILE=$(printf "$MB_IP4_FILE" "$ip_traffic_mode")
-  MB_IP6_FILE=$(printf "$MB_IP6_FILE" "$ip_traffic_mode")
+  MB_IP4_FILE=$(printf "$MB_IP4_FILE" "$ip_routing_mode")
+  MB_IP6_FILE=$(printf "$MB_IP6_FILE" "$ip_routing_mode")
 
-	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${MB_DISABLE_WEBRTC_FROM_LAN} ${tcp_fast_open} ${ip_traffic_mode}"
+	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${MB_DISABLE_WEBRTC_FROM_LAN} ${tcp_fast_open} ${ip_routing_mode}"
 
   # 如果已经启用IPV6支持，使用 check_ipv6_support 函数检测当前路由是否支持IPv6，如果不支持则禁用IPv6支持
   if [ "$MB_ENABLE_IPV6" -eq 1 ]; then
@@ -669,7 +669,7 @@ main() {
 		start)
       if [ "$#" -gt 8 ]; then
         print_error "错误: start 最多支持 7 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_traffic_mode(0/chn)]"
+        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_routing_mode(0/chn)]"
         exit 1
       fi
 			start "$2" "$3" "$4" "$5" "$6" "$7" "$8"
@@ -775,7 +775,7 @@ main() {
 	  restart)
 	    if [ "$#" -gt 8 ]; then
         print_error "错误: restart 最多支持 7 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_traffic_mode(0/chn)]"
+        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_routing_mode(0/chn)]"
         exit 1
       fi
 			restart "$2" "$3" "$4" "$5" "$6" "$7" "$8"

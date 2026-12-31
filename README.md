@@ -39,7 +39,7 @@ This project aims to clearly separate responsibilities:
   </thead>
   <tbody>
     <tr>
-      <td>IPv4 / IPv6</td>
+      <td>IPv4 + IPv6</td>
       <td>✅ Supported</td>
       <td>
         Automatically detects IPv6 on startup; enables it if available, automatically downgrades to IPv4 if not available.<br>
@@ -50,7 +50,7 @@ This project aims to clearly separate responsibilities:
       <td>IPv4 / IPv6 Routing</td>
       <td>✅ Supported</td>
       <td>
-        ipset + iptables/ip6tables
+        Implemented at the kernel level using ipset + iptables/ip6tables. Routing can be independently set to "Off" or "Mainland China". The "Off" setting can be used in conjunction with the domain's "AI mode". More country-specific IP routing rules are planned for the future.
       </td>
     </tr>
     <tr>
@@ -73,7 +73,7 @@ This project aims to clearly separate responsibilities:
       <td>smartdns Resolution Routing</td>
       <td>✅ Supported</td>
       <td>
-        smartdns replaces dnsmasq to handle DNS resolution and domain routing.
+        smartdns replaces dnsmasq for DNS resolution and domain routing. Supports "Mainland China Whitelist", "GFW Blacklist", and "AI mode" (for users in Hong Kong).
       </td>
     </tr>
     <tr>
@@ -164,7 +164,7 @@ This project aims to clearly separate responsibilities:
       <td>Subscription</td>
       <td>✅ Supported</td>
       <td>
-        Subscription parsing currently supports VLESS, VMess, Trojan, and Shadowsocks protocols, with compatibility for both standard URL and Base64-encoded formats.
+        Subscription parsing currently supports VLESS, VMess, Trojan, Shadowsocks, and Hysteria2 protocols, with compatibility for both standard URL and Base64-encoded formats.
       </td>
     </tr>
     <tr>
@@ -445,19 +445,19 @@ chmod +x merlin-box.sh
 Main entry command:
 
 ```bash
-./merlin-box.sh start                      #Start service (defaults: 1 1 0 0 1 0)
-./merlin-box.sh start 1 1 0 0 1 0            #Start with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block
+./merlin-box.sh start                      #Start service (defaults: 1 1 0 0 1 0 chn)
+./merlin-box.sh start 1 1 0 0 1 0 chn      #Start with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block IP routing mode (0(Off)/chn)
 ./merlin-box.sh stop                       #Stop service
 ./merlin-box.sh restart                    #Restart service
-./merlin-box.sh restart 1 1 0 0 1 0          #Restart with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block
+./merlin-box.sh restart 1 1 0 0 1 0 chn    #Restart with explicit params: IPv6 QUIC-block UDP oneself-proxy TcpFastOpen WebRTC-block IP routing mode (0(Off)/chn)
 ./merlin-box.sh server                     #Start WEB UI server, default port is 8080, can specify port on startup: ./merlin-box.sh server 8081. Supports subcommands start/stop/restart, default is start. ./merlin-box.sh server start 8081
 ./merlin-box.sh -h                         #Show help information
 ./merlin-box.sh -v                         #Show version information
 ```
 
 - ▶️ `start`: Clean old rules -> Start sing-box -> Start smartdns -> Restart dnsmasq
-- `start` parameters (all optional, each value is `0` or `1`, default is `1 1 0 0 1 0`):
-    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block`
+- `start` parameters (all optional, default is `1 1 0 0 1 0 chn`):
+    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block` `ip_routing_mode`
 - ⏹️ `stop`: Stop sing-box/smartdns -> Clean iptables/ip6tables/ip rule/ipset -> Restart dnsmasq
 
 Installation and uninstallation (boot startup):

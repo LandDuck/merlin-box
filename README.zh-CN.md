@@ -41,7 +41,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>IPv4 / IPv6</td>
+      <td>IPv4 + IPv6</td>
       <td>✅ 已支持</td>
       <td>
         启动时自动检测 IPv6，可用则启用，不可用则自动降级到 IPv4。<br>
@@ -52,7 +52,7 @@
       <td>IPv4 / IPv6 分流</td>
       <td>✅ 已支持</td>
       <td>
-        ipset + iptables/ip6tables
+        内核层面 ipset + iptables/ip6tables 实现。分流可独立设置为「关闭」或「中国大陆」，「关闭」配合域名的「AI模式」来使用，未来计划增加更多国家的 IP 分流规则。
       </td>
     </tr>
     <tr>
@@ -75,7 +75,7 @@
       <td>smartdns 解析分流</td>
       <td>✅ 已支持</td>
       <td>
-        由 smartdns 替代 dnsmasq 承担 DNS 解析与域名分流。
+        由 smartdns 替代 dnsmasq 承担 DNS 解析与域名分流。支持「中国大陆白名单」「GFW黑名单」「AI模式」(供香港地区用户使用)。
       </td>
     </tr>
     <tr>
@@ -166,7 +166,7 @@
       <td>订阅</td>
       <td>✅ 已支持</td>
       <td>
-        目前支持解析包含 VLESS、VMess、Trojan、Shadowsocks 协议的订阅，兼容标准 URL 及 Base64 编码格式。
+        目前支持解析包含 VLESS、VMess、Trojan、Shadowsocks、Hysteria2 协议的订阅，兼容标准 URL 及 Base64 编码格式。
       </td>
     </tr>
     <tr>
@@ -448,18 +448,18 @@ chmod +x merlin-box.sh
 
 ```bash
 ./merlin-box.sh start                      #启动服务（默认参数: 1 1 0 0 1 0）
-./merlin-box.sh start 1 1 0 0 1 0          #显式参数启动：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截
+./merlin-box.sh start 1 1 0 0 1 0 chn      #显式参数启动：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截 IP分流模式（0(关闭)/chn）
 ./merlin-box.sh stop                       #停止服务
 ./merlin-box.sh restart                    #重启服务
-./merlin-box.sh restart 1 1 0 0 1 0        #显式参数重启：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截
+./merlin-box.sh restart 1 1 0 0 1 0 chn    #显式参数重启：IPv6 QUIC拦截 UDP 自身代理 TcpFastOpen WebRTC拦截 IP分流模式（0(关闭)/chn）
 ./merlin-box.sh server                     #启动 WEB UI server，默认端口为 8080，可以启动时指定端口号：./merlin-box.sh server 8081 。支持子命令 start/stop/restart，默认为 start。./merlin-box.sh server start 8081
 ./merlin-box.sh -h                         #显示帮助信息
 ./merlin-box.sh -v                         #显示版本信息
 ```
 
 - ▶️`start`：清理旧规则 -> 启动 sing-box -> 启动 smartdns -> 重启 dnsmasq
-- `start` 参数（均可选，每个参数值为 `0` 或 `1`，默认值 `1 1 0 0 1 0`）：
-    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block`
+- `start` 参数（均可选，默认值 `1 1 0 0 1 0 chn`）：
+    - `enable_ipv6` `disable_quic_from_lan` `enable_udp` `enable_oneself_proxy` `enable_tcp_fast_open` `enable_webrtc_block` `ip_routing_mode`
 - ⏹️ `stop`：停止 sing-box/smartdns -> 清理 iptables/ip6tables/ip rule/ipset -> 重启 dnsmasq
 
 安装与卸载（开机启动）：
