@@ -334,6 +334,7 @@ const (
 	defaultRouteSelfProxy = 0
 	defaultTcpFastOpen    = 0
 	defaultDisableWebRTC  = 0
+	defaultIpMode         = "chn"
 )
 
 // GetBaseConfigScriptArgs 获取 start/restart 使用的基础配置脚本参数
@@ -345,12 +346,13 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 
 	var file struct {
 		BaseConfig struct {
-			EnableIPv6     *int `json:"enableIPv6"`
-			EnableUDP      *int `json:"enableUDP"`
-			DisableQUIC    *int `json:"disableQUIC"`
-			RouteSelfProxy *int `json:"routeSelfProxy"`
-			TcpFastOpen    *int `json:"tcpFastOpen"`
-			DisableWebRTC  *int `json:"disableWebRTC"`
+			EnableIPv6     *int   `json:"enableIPv6"`
+			EnableUDP      *int   `json:"enableUDP"`
+			DisableQUIC    *int   `json:"disableQUIC"`
+			RouteSelfProxy *int   `json:"routeSelfProxy"`
+			TcpFastOpen    *int   `json:"tcpFastOpen"`
+			DisableWebRTC  *int   `json:"disableWebRTC"`
+			IpMode         string `json:"ipMode"`
 		} `json:"baseConfig"`
 	}
 	if err := json.Unmarshal(content, &file); err != nil {
@@ -363,7 +365,10 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 	routeSelfProxy := fallbackBinaryConfig(file.BaseConfig.RouteSelfProxy, defaultRouteSelfProxy)
 	tcpFastOpen := fallbackBinaryConfig(file.BaseConfig.TcpFastOpen, defaultTcpFastOpen)
 	disableWebRTC := fallbackBinaryConfig(file.BaseConfig.DisableWebRTC, defaultDisableWebRTC)
-
+	// if ipMode is empty, use defaultIpMode
+	if strings.TrimSpace(file.BaseConfig.IpMode) == "" {
+		file.BaseConfig.IpMode = defaultIpMode
+	}
 	return []string{
 		strconv.Itoa(enableIPv6),
 		strconv.Itoa(disableQUIC),
@@ -371,6 +376,7 @@ func GetBaseConfigScriptArgs() ([]string, error) {
 		strconv.Itoa(routeSelfProxy),
 		strconv.Itoa(tcpFastOpen),
 		strconv.Itoa(disableWebRTC),
+		file.BaseConfig.IpMode,
 	}, nil
 }
 

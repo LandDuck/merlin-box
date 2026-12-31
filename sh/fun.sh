@@ -763,19 +763,19 @@ reset_iptables()
     ipset create "$MB_IPSET_NAME" hash:net
 
     # 直连 IP 段
-    if [ -f "$MB_CHN_IP4_FILE" ]; then
-        dos2unix "$MB_CHN_IP4_FILE" 2>/dev/null
+    if [ -f "$MB_IP4_FILE" ]; then
+        dos2unix "$MB_IP4_FILE" 2>/dev/null
         (
             echo "create $MB_IPSET_NAME hash:net -exist"
             awk '
                 /^[[:space:]]*$/ { next }          # 空行
                 /^[[:space:]]*#/ { next }          # 注释
                 {print "add '"$MB_IPSET_NAME"' " $1}
-            ' "$MB_CHN_IP4_FILE"
+            ' "$MB_IP4_FILE"
         ) | ipset restore 2>/dev/null
         print_success "✅ 已加载直连 IPv4 白名单。"
     else
-        print_warning "⚠️ 未找到直连 IPv4 白名单文件：$MB_CHN_IP4_FILE"
+        print_warning "⚠️ 未找到直连 IPv4 白名单文件：$MB_IP4_FILE"
     fi
 
     # 用户自定义白名单
@@ -936,19 +936,19 @@ reset_iptables_ipv6()
     ipset create "$MB_IPSET_NAME_V6" hash:net family inet6
 
     # 直连 IPv6 段
-    if [ -f "$MB_CHN_IP6_FILE" ]; then
-        dos2unix "$MB_CHN_IP6_FILE" 2>/dev/null
+    if [ -f "$MB_IP6_FILE" ]; then
+        dos2unix "$MB_IP6_FILE" 2>/dev/null
         (
             echo "create $MB_IPSET_NAME_V6 hash:net family inet6 -exist"
             awk '
                 /^[[:space:]]*$/ { next }          # 空行
                 /^[[:space:]]*#/ { next }          # 注释
                 {print "add '"$MB_IPSET_NAME_V6"' " $1}
-            ' "$MB_CHN_IP6_FILE"
+            ' "$MB_IP6_FILE"
         ) | ipset restore 2>/dev/null
         print_success "✅ 已加载直连 IPv6 白名单。"
     else
-        print_warning "⚠️ 未找到直连 IPv6 白名单文件：$MB_CHN_IP6_FILE"
+        print_warning "⚠️ 未找到直连 IPv6 白名单文件：$MB_IP6_FILE"
     fi
 
     # 用户自定义 IPv6 白名单

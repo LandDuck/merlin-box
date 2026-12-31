@@ -59,12 +59,14 @@ readonly MB_IPSET_BLACKLIST_NAME_V6="merlinkbox_blacklist_v6"
 readonly MB_MAC_BLACKLIST_NAME="merlinkbox_mac_blacklist"
 # 设备白名单MAC地址SET NAME
 readonly MB_MAC_WHITELIST_NAME="merlinkbox_mac_whitelist"
-readonly MB_CHN_IP4_FILE="${CUR_DIR}/res/chn-ip4.txt"
+# IP资源文件路径
+MB_IP4_FILE="${CUR_DIR}/res/%s-ip4.txt"
 readonly MB_IP4_WHITELIST_FILE="${CUR_DIR}/res/ip4-whitelist.txt" #这里面的东西不会被代理
 readonly MB_IP4_BLACKLIST_FILE="${CUR_DIR}/res/ip4-blacklist.txt" #这里面的东西会被强制代理
-readonly MB_CHN_IP6_FILE="${CUR_DIR}/res/chn-ip6.txt"
+MB_IP6_FILE="${CUR_DIR}/res/%s-ip6.txt"
 readonly MB_IP6_WHITELIST_FILE="${CUR_DIR}/res/ip6-whitelist.txt" #这里面的东西不会被代理
 readonly MB_IP6_BLACKLIST_FILE="${CUR_DIR}/res/ip6-blacklist.txt" #这里面的东西会被强制代理
+# MAC资源文件路径
 readonly MB_MAC_BLACKLIST_FILE="${CUR_DIR}/res/device_blacklist.txt" #这里面的设备不会被代理
 readonly MB_MAC_WHITELIST_FILE="${CUR_DIR}/res/device_whitelist.txt" #这里面的设备会被代理
 # 是否启用 IPv6 支持 (0 DISABLE, 1 ENABLE)。注意系统会检测到 IPv6 是否可用，如果不可用则会自动禁用 IPv6 支持
@@ -161,7 +163,7 @@ start() {
 
   #如果未在路由器中执行, 直接return并给出警告
   if ! is_running_on_router; then
-      print_warning "⚠️ 当前环境非路由器，无法启动 merlin-box。$1 $2 $3 $4 $5"
+      print_warning "⚠️ 当前环境非路由器，无法启动 merlin-box。$1 $2 $3 $4 $5 $6 $7"
       return 1
   fi
 
@@ -171,6 +173,7 @@ start() {
   local start_enable_oneself_proxy="${4:-$MB_ENABLE_ONESELF_PROXY}"
   local tcp_fast_open="${5:-1}"
   local start_enable_webRTC_from_lan="${6:-$MB_DISABLE_WEBRTC_FROM_LAN}"
+  local ip_traffic_mode="${7:-chn}"
 
   case "$start_enable_ipv6" in
     0|1) ;;
@@ -207,6 +210,20 @@ start() {
       exit 1
       ;;
   esac
+  case "$tcp_fast_open" in
+    0|1|2|3) ;;
+    *)
+      print_error "错误: start 参数 tcp_fast_open 只能是 0, 1, 2 或 3，当前值: '$tcp_fast_open'"
+      exit 1
+      ;;
+  esac
+  case "$ip_traffic_mode" in
+    0|chn) ;;
+    *)
+      print_error "错误: start 参数 ip_traffic_mode 只能是 0 或 chn，当前值: '$ip_traffic_mode'"
+      exit 1
+      ;;
+  esac
 
   MB_ENABLE_IPV6="$start_enable_ipv6"
   MB_DISABLE_QUIC_FROM_LAN="$start_disable_quic_from_lan"
@@ -214,7 +231,10 @@ start() {
   MB_ENABLE_ONESELF_PROXY="$start_enable_oneself_proxy"
   MB_DISABLE_WEBRTC_FROM_LAN="$start_enable_webRTC_from_lan"
 
-	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${MB_DISABLE_WEBRTC_FROM_LAN} ${tcp_fast_open}"
+  MB_IP4_FILE=$(printf "$MB_IP4_FILE" "$ip_traffic_mode")
+  MB_IP6_FILE=$(printf "$MB_IP6_FILE" "$ip_traffic_mode")
+
+	print_line "start merlin-box ${MB_ENABLE_IPV6} ${MB_DISABLE_QUIC_FROM_LAN} ${MB_ENABLE_UDP} ${MB_ENABLE_ONESELF_PROXY} ${MB_DISABLE_WEBRTC_FROM_LAN} ${tcp_fast_open} ${ip_traffic_mode}"
 
   # 如果已经启用IPV6支持，使用 check_ipv6_support 函数检测当前路由是否支持IPv6，如果不支持则禁用IPv6支持
   if [ "$MB_ENABLE_IPV6" -eq 1 ]; then
@@ -291,12 +311,12 @@ restart() {
 
   #如果未在路由器中执行, 直接return并给出警告
   if ! is_running_on_router; then
-      print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。$1 $2 $3 $4 $5 $6"
+      print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。$1 $2 $3 $4 $5 $6 $7"
       #print_warning "⚠️ 当前环境非路由器，无法重启 merlin-box。"
       return 1
   fi
 
-  print_line "restart merlin-box $1 $2 $3 $4 $5 $6"
+  print_line "restart merlin-box $1 $2 $3 $4 $5 $6 $7"
 
   stop_singbox
   stop_smartdns
@@ -306,7 +326,7 @@ restart() {
     rm -f "$PID_FILE"
   fi
   sleep 2
-  start "$1" "$2" "$3" "$4" "$5" "$6"
+  start "$1" "$2" "$3" "$4" "$5" "$6" "$7"
 }
 
 #=========================================
@@ -647,12 +667,12 @@ main() {
       esac
       ;;
 		start)
-      if [ "$#" -gt 7 ]; then
-        print_error "错误: start 最多支持 6 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]"
+      if [ "$#" -gt 8 ]; then
+        print_error "错误: start 最多支持 7 个可选参数，当前传入: $(($# - 1))"
+        print_normal "用法: $SCRIPT_NAME start [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_traffic_mode(0/chn)]"
         exit 1
       fi
-			start "$2" "$3" "$4" "$5" "$6" "$7"
+			start "$2" "$3" "$4" "$5" "$6" "$7" "$8"
 			;;
 		stop)
 			stop
@@ -753,12 +773,12 @@ main() {
       esac
       ;;
 	  restart)
-	    if [ "$#" -gt 7 ]; then
-        print_error "错误: restart 最多支持 6 个可选参数，当前传入: $(($# - 1))"
-        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block]"
+	    if [ "$#" -gt 8 ]; then
+        print_error "错误: restart 最多支持 7 个可选参数，当前传入: $(($# - 1))"
+        print_normal "用法: $SCRIPT_NAME restart [enable_ipv6] [disable_quic_from_lan] [enable_udp] [enable_oneself_proxy] [tcp_fast_open(0/1/2/3)] [enable_webrtc_block] [ip_traffic_mode(0/chn)]"
         exit 1
       fi
-			restart "$2" "$3" "$4" "$5" "$6" "$7"
+			restart "$2" "$3" "$4" "$5" "$6" "$7" "$8"
 			;;
 	  restart_singbox)
       restart_singbox

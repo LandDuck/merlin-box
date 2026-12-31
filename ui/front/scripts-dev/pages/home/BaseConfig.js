@@ -579,7 +579,7 @@ class BaseConfig extends React.Component {
                 <div className="domain-editor">
                     <div className="item">
                         <div className="item-name">
-                            域名模式
+                            域名分流模式
                         </div>
                         <div className="item-comp">
                             <antd.Tooltip title={
@@ -603,7 +603,7 @@ class BaseConfig extends React.Component {
                     </div>
                     <div className="item">
                         <div className="item-name">
-                            IP模式
+                            IP分流模式
                         </div>
                         <div className="item-comp">
                             <antd.Tooltip title={
