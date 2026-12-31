@@ -532,6 +532,6 @@ chmod +x merlin-box.sh
 
 本项目基于 **GNU General Public License v3.0 (GPL-3.0)** 协议开源 - 详情请参阅 [LICENSE](LICENSE) 文件。
 
-Copyright (C) 2026 [LandDuck](https://github.com/LandDuck/).
+Copyright (C) 2027 [LandDuck](https://github.com/LandDuck/).
 
 

@@ -2,7 +2,7 @@
 
 #
 #  merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
-#  Copyright (C) 2026 LandDuck <https://github.com/LandDuck/>
+#  Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
 #
 #  This program is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by

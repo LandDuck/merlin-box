@@ -2,7 +2,7 @@
 
 #
 #  merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
-#  Copyright (C) 2026 LandDuck <https://github.com/LandDuck/>
+#  Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
 #
 #  This program is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ readonly LOGFILE="/tmp/merlin-box-boot.log"
 # merlin-box 根目录，脚本会自动修改
 readonly MD_ROOT_DIR="/jffs/xxxxxxx"
 # 安装时获取的系统年份
-readonly INSTALL_YEAR=2026
+readonly INSTALL_YEAR=2027
 # 并发锁
 readonly LOCK_DIR="/tmp/merlin-box-boot.lock"
 # 调用来自哪个脚本
