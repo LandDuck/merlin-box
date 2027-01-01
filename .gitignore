@@ -18,3 +18,4 @@ RELEASE.md
 merlin-box2.sh
 *_test.go
 __pycache__
+.yarn
