@@ -168,53 +168,10 @@
   }
 
 
-  .device-table {
-    --table-name-width: auto;
-    --table-actions-width: 240px;
-    overflow-x: auto;
 
-    .table-header, .table-row {
-      min-width: 540px;
-
-      .col-mac {
-        flex: 0 0 150px;
-
-        .name {
-          display: none;
-        }
-      }
-
-      .col-ip {
-        flex: 0 0 140px;
-      }
-
-      .col-name {
-        flex: 1;
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-    }
-
-    .action:disabled {
-      cursor: default;
-      opacity: .6;
-    }
-  }
 }
 
-@media screen and (max-width: 940px) {
-  .page-main {
 
-    .device-table {
-      .col-name {
-        .name {
-          font-size: 12px !important;
-        }
-      }
-    }
-
-  }
-}
 
 
 //----------红黑电竞风----------
@@ -489,35 +446,7 @@ body[data-theme="dawn-white"] {
   .page-main {
 
 
-    .device-table {
-      .col-value.col-ip {
-        display: none !important;
-      }
 
-      .table-header, .table-row {
-        min-width: 280px;
-      }
-
-      .col-mac {
-        padding: 15px 8px !important;
-      }
-
-      .col-index {
-        padding: 15px 8px !important;
-      }
-
-      .col-actions {
-        width: 100px !important;
-        padding: 15px 8px !important;
-
-        .actions {
-          gap: 2px !important;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end !important;
-        }
-      }
-    }
 
 
     .device-control {
@@ -694,23 +623,7 @@ body[data-theme="dawn-white"] {
   }
 }
 
-@media screen and (max-width: 460px) {
-  .device-table {
-    .col-mac {
-      flex: 1 !important;
 
-      .name {
-        padding-bottom: 5px;
-        display: block !important;
-        font-size: 12px;
-      }
-    }
-
-    .col-name {
-      display: none !important;
-    }
-  }
-}
 
 @import "./theme/dawn-white";
 @import "./theme/dark-night";
@@ -721,4 +634,4 @@ body[data-theme="dawn-white"] {
 @import "./panel-group/index";
 @import "./base-config/index";
 @import "./node/index";
-@import "./list-table/index";
+@import "table/index";

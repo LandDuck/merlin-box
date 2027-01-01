@@ -227,4 +227,37 @@
       }
     }
   }
+
+  .device-table {
+    --table-name-width: auto;
+    --table-actions-width: 240px;
+    overflow-x: auto;
+
+    .table-header, .table-row {
+      min-width: 540px;
+
+      .col-mac {
+        flex: 0 0 150px;
+
+        .name {
+          display: none;
+        }
+      }
+
+      .col-ip {
+        flex: 0 0 140px;
+      }
+
+      .col-name {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .action:disabled {
+      cursor: default;
+      opacity: .6;
+    }
+  }
 }
