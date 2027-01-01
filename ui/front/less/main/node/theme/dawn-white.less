@@ -1,0 +1,114 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../../common.less";
+
+//----------晨曦白----------
+body[data-theme="dawn-white"] {
+  .page-main {
+    .subscription-theme(#FFFFFF; #1E293B; #475569; #64748B; #2563EB; #2563EB; #1D4ED8; rgba(71, 85, 105, .16); rgba(71, 85, 105, .1); #F8FAFC; #16A34A; brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg); brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg); brightness(0) saturate(100%) invert(45%) sepia(90%) saturate(700%) hue-rotate(90deg));
+
+    .node-management {
+      .node-list {
+        .node-card {
+          background-color: #FFFFFF !important;
+          outline-color: rgba(71, 85, 105, 0.16) !important;
+
+          &.node-active {
+            outline-color: rgba(37, 99, 235, .3) !important;
+            background-color: rgba(37, 99, 235, .08) !important;
+          }
+        }
+
+        .node-icon {
+          background-color: #F8FAFC !important;
+
+          &.active {
+            background-color: rgba(37, 99, 235, .1) !important;
+
+            span {
+              background-color: transparent !important;
+              filter: brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg) !important;
+            }
+          }
+
+          span {
+            background-color: transparent !important;
+            filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
+          }
+        }
+
+        .node-tag {
+          color: #FFFFFF !important;
+          background-color: #2563EB !important;
+        }
+
+        .node-name {
+          color: #1E293B !important;
+        }
+
+        .node-ip {
+          color: #475569 !important;
+        }
+
+        .node-action {
+          color: #475569 !important;
+
+          &.primary {
+            color: #2563EB !important;
+          }
+        }
+
+        .delete-icon {
+          background-color: transparent !important;
+        }
+
+        .node-add {
+          background-color: #FFFFFF !important;
+          outline-color: rgba(71, 85, 105, 0.2) !important;
+          color: #1E293B !important;
+
+          &:hover {
+            background-color: #EEF2F7 !important;
+          }
+        }
+
+        .add-icon {
+          border-color: rgba(71, 85, 105, 0.3) !important;
+
+          span {
+            background-color: transparent !important;
+            filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="dawn-white"] {
+    .page-main {
+      .node-management {
+
+      }
+    }
+  }
+}
+
+

@@ -216,7 +216,7 @@ class DeviceControl extends React.Component {
         return [
             <section className="device-control  mb-item" key="device-config">
                 <div className="section-title">
-                    <span className="device-icon"/>
+                    <span className="section-icon device-icon"/>
                     <h2>设备控制</h2>
                 </div>
                 <div className="device-hint">
@@ -280,7 +280,7 @@ class DeviceControl extends React.Component {
             </section>,
             <section className="device-control  mb-item" key="connected-devices">
                 <div className="section-title">
-                    <span className="connect-icon"/>
+                    <span className="section-icon connect-icon"/>
                     <h2>连接的设备</h2>
                 </div>
                 <div className="device-hint">

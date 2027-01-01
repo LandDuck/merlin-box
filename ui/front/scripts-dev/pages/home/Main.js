@@ -188,9 +188,7 @@ class Main extends React.Component {
                 }>设备控制</a>
             </div>
             <Status key={"status"}/>
-            <div className="tab-content">
-                {content}
-            </div>
+            {content}
             <Copyright key={"copyright"}/>
         </div>
     }

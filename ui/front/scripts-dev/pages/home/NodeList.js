@@ -184,13 +184,13 @@ class NodeList extends React.Component {
      */
     render() {
         const components = [];
-        components.push(<SubscriptionList key="subscription-list" onUpdate={() => this.#loadNodeList()} />);
-        components.push(<section className="node-network mb-item" key="node-list">
+        components.push(<SubscriptionList key="subscription-list" onUpdate={() => this.#loadNodeList()}/>);
+        components.push(<section className="node-list mb-item" key="node-list">
             <div className="section-title">
                 <span className="section-icon"/>
                 <h2>节点列表</h2>
             </div>
-            <div className="node-list">
+            <div className="node-items">
                 {this.state.nodeList.map(node => this.#renderCard(node))}
                 <div className="node-add" onClick={() => {
                     this.#addNode();
@@ -204,7 +204,9 @@ class NodeList extends React.Component {
                 </div>
             </div>
         </section>)
-        return components;
+        return <div className="node-management">
+            {components}
+        </div>;
     }
 }
 

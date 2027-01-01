@@ -167,7 +167,7 @@ class IPControl extends React.Component {
         const version = this.props.version === "ipv4" ? "IPv4" : "IPv6";
         return <section className="device-control mb-item">
             <div className="section-title">
-                <span className="device-icon"/>
+                <span className="section-icon device-icon"/>
                 <h2>{panelName}</h2>
             </div>
             <div className="device-hint">

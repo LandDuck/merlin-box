@@ -118,3 +118,148 @@
   -webkit-animation-fill-mode: @fill-mode;
   animation-fill-mode: @fill-mode;
 }
+
+// 订阅列表主题。
+.subscription-theme(@panel; @text; @muted; @hint; @accent; @button; @button-hover; @border; @divider; @row-hover; @success; @accent-filter; @muted-filter; @success-filter) {
+  .subscription-list {
+    background-color: @panel !important;
+    outline-color: @border !important;
+
+    .subscription-header {
+      .subscription-title {
+        .title-icon {
+          color: @accent !important;
+          background-color: transparent !important;
+          filter: @accent-filter !important;
+        }
+
+        .title-text {
+          color: @text !important;
+        }
+      }
+
+      .add-subscription {
+        color: @accent !important;
+        background-color: fade(@accent, 10%) !important;
+        outline-color: fade(@accent, 30%) !important;
+
+        &:hover {
+          background-color: fade(@accent, 20%) !important;
+          outline-color: fade(@accent, 60%) !important;
+        }
+
+        &:active {
+          background-color: fade(@accent, 28%) !important;
+        }
+
+        .icon {
+          color: @accent !important;
+          filter: @accent-filter !important;
+        }
+      }
+    }
+
+    .subscription-footer {
+      border-top-color: @divider !important;
+
+      .tips {
+        color: @hint !important;
+      }
+
+      .update-all {
+        color: #FFFFFF !important;
+        background-color: @button !important;
+
+        &:hover {
+          background-color: @button-hover !important;
+        }
+      }
+    }
+
+    .list-table {
+      .subscription-empty {
+        color: @hint !important;
+      }
+
+      .table-row:hover {
+        background-color: @row-hover !important;
+      }
+
+      .table-header {
+        color: @muted !important;
+        border-bottom-color: @border !important;
+      }
+
+      .table-body {
+        .table-row {
+          + .table-row {
+            border-top-color: @divider !important;
+          }
+
+          .col-index {
+            color: @muted !important;
+          }
+
+          .col-name {
+            .status-dot {
+              background-color: @success !important;
+            }
+
+            .name {
+              color: @text !important;
+            }
+          }
+
+          .col-value {
+            .value {
+              color: @accent !important;
+              background-color: fade(@accent, 10%) !important;
+              outline-color: fade(@accent, 20%) !important;
+            }
+          }
+
+          .col-actions {
+            .actions {
+              .action {
+                color: @muted !important;
+
+                &.update {
+                  color: @success !important;
+                  background-color: fade(@success, 10%) !important;
+
+                  .icon {
+                    filter: @success-filter !important;
+                  }
+                }
+
+                &.edit {
+                  color: @accent !important;
+
+                  .icon {
+                    filter: @accent-filter !important;
+                  }
+                }
+
+                &.put {
+                  color: @accent !important;
+
+                  .icon {
+                    filter: @accent-filter !important;
+                  }
+                }
+
+                &.delete {
+                  color: @muted !important;
+
+                  .icon {
+                    filter: @muted-filter !important;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -17,203 +17,6 @@
  */
 .page-main {
 
-
-
-  .node-network {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-
-
-  .node-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .node-card {
-    position: relative;
-    min-width: 0;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    background: rgba(255, 255, 255, .08);
-    border-radius: 12px;
-    outline: 1px solid rgba(255, 255, 255, .08);
-    outline-offset: -1px;
-    backdrop-filter: blur(9px);
-
-    &.node-active {
-      outline-color: rgba(151, 203, 255, .3);
-      //在背景色上也明显一些
-      background: rgba(151, 203, 255, .08);
-    }
-  }
-
-  .node-top {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    .tags {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-  }
-
-  .node-icon {
-    width: 28px;
-    height: 28px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, .05);
-
-    &.active {
-      background: rgba(151, 203, 255, .1);
-
-      span {
-        /*background: #97CBFF;*/
-        background-image: url("../../images/icon-node-current.svg");
-        background-color: transparent;
-      }
-    }
-
-    span {
-      background-size: 100% 100%;
-      width: 14px;
-      height: 14px;
-      /*background: #BEC7D4;*/
-      background-image: url("../../images/icon-node.svg");
-      background-color: transparent;
-    }
-  }
-
-  .node-tag {
-    padding: 2px 8px;
-    color: #00385C;
-    background: #97CBFF;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .5px;
-  }
-
-  .node-name {
-    padding-top: 6px;
-    color: #DCE2F7;
-    font-size: 14px;
-    line-height: 20px;
-    overflow-wrap: anywhere;
-    //只能两行
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .node-ip {
-    color: #BEC7D4;
-    font-size: 13px;
-    line-height: 18px;
-    //超出显示...
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    margin-bottom: 24px;
-  }
-
-  .node-actions {
-    //padding-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: absolute;
-    bottom: 12px;
-  }
-
-  .node-action {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0;
-    border: none;
-    background: none;
-    color: #BEC7D4;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-
-    &.primary {
-      color: #97CBFF;
-    }
-
-    &:hover {
-      opacity: .8;
-    }
-  }
-
-  .delete-icon {
-    width: 11px;
-    height: 12px;
-    /*background: #BEC7D4;*/
-    background-image: url("../../images/icon-delete.svg");
-    background-color: transparent;
-  }
-
-  .node-add {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    gap: 8px;
-    padding: 12px;
-    background: rgba(255, 255, 255, .08);
-    border-radius: 12px;
-    outline: 1px solid rgba(255, 255, 255, .2);
-    outline-offset: -1px;
-    color: #DCE2F7;
-    font-size: 13px;
-    transition: .2s ease;
-
-    &:hover {
-      background: rgba(255, 255, 255, .15);
-    }
-
-    &:active {
-      transform: translateY(1px);
-    }
-  }
-
-  .add-icon {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, .3);
-
-    span {
-      width: 14px;
-      height: 14px;
-      background-image: url("../../images/icon-add.svg");
-      background-color: transparent;
-      background-size: 100% 100%;
-      /*background: #DCE2F7;*/
-    }
-  }
-
-
-
   .device-control {
     padding: 24px;
     display: flex;
@@ -364,337 +167,6 @@
     }
   }
 
-  .subscription-list {
-    align-self: stretch;
-    padding: 24px;
-    border-radius: 12px;
-    outline: 1px solid rgba(255, 255, 255, 0.08);
-    outline-offset: -1px;
-    backdrop-filter: blur(9px);
-    background-color: rgba(255, 255, 255, 0.08);
-    outline-color: rgba(255, 255, 255, .08) !important;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    .subscription-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      .subscription-title {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        .title-icon {
-          width: 17px;
-          height: 17px;
-          //background: #97cbff;
-          color: #97cbff;
-          background-size: 100% 100%;
-          background-image: url("../../images/icon-subscription.svg");
-        }
-
-        .title-text {
-          color: #dce2f7;
-          font-size: 20px;
-          font-weight: 600;
-          line-height: 28px;
-        }
-      }
-
-      .add-subscription {
-        padding: 6px 16px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: #97cbff;
-        background: rgba(151, 203, 255, 0.1);
-        border: 0;
-        border-radius: 12px;
-        outline: 1px solid rgba(151, 203, 255, 0.3);
-        outline-offset: -1px;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 16px;
-        cursor: pointer;
-        transition: background 0.2s ease, outline-color 0.2s ease, transform 0.1s ease;
-
-        &:hover {
-          background: rgba(151, 203, 255, 0.2);
-          outline-color: rgba(151, 203, 255, 0.6);
-        }
-
-        &:active {
-          background: rgba(151, 203, 255, 0.28);
-          transform: translateY(1px);
-        }
-
-        .icon {
-          width: 10.5px;
-          height: 10.5px;
-          //background: #97cbff;
-          color: #97cbff;
-          background-size: 100% 100%;
-          background-image: url("../../images/icon-add-subscription.svg");
-        }
-      }
-    }
-
-    .subscription-footer {
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      .tips {
-        color: rgba(190, 199, 212, 0.6);
-        font-size: 11px;
-        font-weight: 400;
-        line-height: 16.5px;
-      }
-
-      .update-all {
-        padding: 12px 24px;
-        color: #00385c;
-        background: #97cbff;
-        border: 0;
-        border-radius: 12px;
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 16px;
-        cursor: pointer;
-        transition: background 0.2s ease, transform 0.1s ease;
-
-        &:hover {
-          background: #85bdf3;
-        }
-
-        &:active {
-          transform: translateY(1px);
-        }
-      }
-    }
-  }
-
-  .list-table {
-    overflow: hidden;
-
-    .subscription-empty {
-      text-align: center;
-      color: rgba(190, 199, 212, 0.6);
-      padding: 24px 0;
-    }
-
-    .table-header, .table-row {
-      display: flex;
-      align-items: center;
-      transition: background 0.2s ease;
-
-      .col-index {
-        width: 50px;
-        flex-shrink: 0;
-      }
-
-      .col-name {
-        width: var(--table-name-width, 202px);
-        flex-shrink: 0;
-      }
-
-      .col-value {
-        flex: 1;
-      }
-
-      .col-actions {
-        width: var(--table-actions-width, 242px);
-        flex-shrink: 0;
-      }
-    }
-
-    .table-row {
-      &:hover {
-        background: rgba(255, 255, 255, 0.05);
-      }
-    }
-
-    .table-footer {
-      padding-top: 12px;
-      font-size: 12px;
-    }
-
-    .table-header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      color: #bec7d4;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 16.5px;
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-      /*.col-index {
-        padding: 10px 12px;
-        text-align: center;
-      }*/
-
-      .col-index,
-      .col-name,
-      .col-value,
-      .col-actions {
-        padding: 10px 12px;
-        text-align: center;
-      }
-
-      /*.col-actions {
-                text-align: right;
-              }*/
-    }
-
-    .table-body {
-      .table-row {
-        min-height: 59px;
-
-        + .table-row {
-          border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .col-index {
-          padding: 19.5px 12px;
-          color: #bec7d4;
-          font-size: 12px;
-          font-weight: 400;
-          line-height: 16px;
-          text-align: center;
-        }
-
-        .col-name {
-          padding: 14px 16px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-
-          .status-dot {
-            width: 6px;
-            height: 6px;
-            flex-shrink: 0;
-            background: #4ae176;
-            border-radius: 50%;
-          }
-
-          .name {
-            color: #dce2f7;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 20px;
-          }
-        }
-
-        .col-value {
-          padding: 14px 16px;
-          min-width: 0;
-
-          .value {
-            display: block;
-            width: contain;
-            /*max-width: 100%;*/
-            padding: 4px 10px;
-            text-align: center;
-            overflow: hidden;
-            color: rgba(151, 203, 255, 0.8);
-            background: rgba(151, 203, 255, 0.1);
-            border-radius: 4px;
-            outline: 1px solid rgba(151, 203, 255, 0.2);
-            outline-offset: -1px;
-            font-size: 12px;
-            font-weight: 400;
-            line-height: 16px;
-            /*white-space: normal;
-                          overflow-wrap: anywhere;*/
-            white-space: nowrap;
-            text-overflow: ellipsis;
-          }
-        }
-
-        .col-actions {
-          padding: 15.25px 16px;
-          display: flex;
-          justify-content: flex-end;
-
-          .actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-
-            .action {
-              padding: 4px 8px;
-              display: flex;
-              align-items: center;
-              gap: 4px;
-              color: #bec7d4;
-              background: transparent;
-              border: 0;
-              border-radius: 4px;
-              font-size: 12px;
-              font-weight: 600;
-              line-height: 16px;
-              cursor: pointer;
-
-              .icon {
-                width: 12px;
-                height: 12px;
-                //background: currentColor;
-              }
-
-              &:hover {
-                opacity: 0.8;
-              }
-
-              &.update {
-                padding: 4px 10px;
-                color: #4ae176;
-                background: rgba(74, 225, 118, 0.1);
-                font-weight: 600;
-
-                .icon {
-                  width: 10px;
-                  height: 10px;
-                  background-size: 100% 100%;
-                  background-image: url("../../images/icon-refresh-subscription.svg");
-                }
-              }
-
-              &.edit {
-                color: #97CBFF;
-
-                .icon {
-                  background-size: 100% 100%;
-                  background-image: url("../../images/icon-edit-subscription.svg");
-                }
-              }
-
-              &.put {
-                color: #97CBFF;
-
-                .icon {
-                  background-size: 100% 100%;
-                  background-image: url("../../images/icon-put.svg");
-                }
-              }
-
-              &.delete {
-                color: #BEC7D4;
-
-                .icon {
-                  background-size: 100% 100%;
-                  background-image: url("../../images/icon-delete-subscription.svg");
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
 
   .device-table {
     --table-name-width: auto;
@@ -732,27 +204,6 @@
 
 @media screen and (max-width: 940px) {
   .page-main {
-    .subscription-list {
-      .subscription-empty {
-        padding: 10px 0 !important;
-      }
-
-      .list-table {
-        .table-header, .table-row {
-          .col-index, .col-name, .col-value, .col-actions {
-            padding: 10px !important;
-          }
-
-          .col-name {
-            width: 180px;
-
-            .name {
-              font-size: 12px !important;
-            }
-          }
-        }
-      }
-    }
 
     .device-table {
       .col-name {
@@ -762,232 +213,13 @@
       }
     }
 
-    .node-list {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 }
 
-// 订阅列表沿用各主题的面板、文字和强调色，SVG 固定填色通过滤镜适配。
-.subscription-theme(@panel; @text; @muted; @hint; @accent; @button; @button-hover; @border; @divider; @row-hover; @success; @accent-filter; @muted-filter; @success-filter) {
-  .subscription-list {
-    background-color: @panel !important;
-    outline-color: @border !important;
-
-    .subscription-header {
-      .subscription-title {
-        .title-icon {
-          color: @accent !important;
-          background-color: transparent !important;
-          filter: @accent-filter !important;
-        }
-
-        .title-text {
-          color: @text !important;
-        }
-      }
-
-      .add-subscription {
-        color: @accent !important;
-        background-color: fade(@accent, 10%) !important;
-        outline-color: fade(@accent, 30%) !important;
-
-        &:hover {
-          background-color: fade(@accent, 20%) !important;
-          outline-color: fade(@accent, 60%) !important;
-        }
-
-        &:active {
-          background-color: fade(@accent, 28%) !important;
-        }
-
-        .icon {
-          color: @accent !important;
-          filter: @accent-filter !important;
-        }
-      }
-    }
-
-    .subscription-footer {
-      border-top-color: @divider !important;
-
-      .tips {
-        color: @hint !important;
-      }
-
-      .update-all {
-        color: #FFFFFF !important;
-        background-color: @button !important;
-
-        &:hover {
-          background-color: @button-hover !important;
-        }
-      }
-    }
-  }
-
-  .list-table {
-    .subscription-empty {
-      color: @hint !important;
-    }
-
-    .table-row:hover {
-      background-color: @row-hover !important;
-    }
-
-    .table-header {
-      color: @muted !important;
-      border-bottom-color: @border !important;
-    }
-
-    .table-body {
-      .table-row {
-        + .table-row {
-          border-top-color: @divider !important;
-        }
-
-        .col-index {
-          color: @muted !important;
-        }
-
-        .col-name {
-          .status-dot {
-            background-color: @success !important;
-          }
-
-          .name {
-            color: @text !important;
-          }
-        }
-
-        .col-value {
-          .value {
-            color: @accent !important;
-            background-color: fade(@accent, 10%) !important;
-            outline-color: fade(@accent, 20%) !important;
-          }
-        }
-
-        .col-actions {
-          .actions {
-            .action {
-              color: @muted !important;
-
-              &.update {
-                color: @success !important;
-                background-color: fade(@success, 10%) !important;
-
-                .icon {
-                  filter: @success-filter !important;
-                }
-              }
-
-              &.edit {
-                color: @accent !important;
-
-                .icon {
-                  filter: @accent-filter !important;
-                }
-              }
-
-              &.put {
-                color: @accent !important;
-
-                .icon {
-                  filter: @accent-filter !important;
-                }
-              }
-
-              &.delete {
-                color: @muted !important;
-
-                .icon {
-                  filter: @muted-filter !important;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
 
 //----------红黑电竞风----------
 body[data-theme="rog-rapture"] {
   .page-main {
-    .subscription-theme(#1C1C20; #F2F2F4; #C4C4CC; #888892; #FF7185; #C8102E; #E32646; rgba(255, 255, 255, .08); rgba(255, 255, 255, .05); #29292E; #4AE176; brightness(0) saturate(100%) invert(57%) sepia(43%) saturate(1500%) hue-rotate(310deg); brightness(0) saturate(100%) invert(80%) sepia(7%) saturate(230%) hue-rotate(202deg); none);
-
-
-    .node-card {
-      background-color: #1C1C20 !important;
-      outline-color: rgba(255, 255, 255, .08) !important;
-
-      &.node-active {
-        outline-color: rgba(255, 113, 133, .3) !important;
-        background-color: rgba(255, 113, 133, .08) !important;
-      }
-    }
-
-    .node-icon {
-      background-color: #18181C !important;
-
-      &.active {
-        background-color: rgba(255, 113, 133, .1) !important;
-
-        span {
-          background-color: transparent !important;
-        }
-      }
-
-      span {
-        background-color: transparent !important;
-      }
-    }
-
-    .node-tag {
-      color: #FFFFFF !important;
-      background-color: #C8102E !important;
-    }
-
-    .node-name {
-      color: #F2F2F4 !important;
-    }
-
-    .node-ip {
-      color: #C4C4CC !important;
-    }
-
-    .node-action {
-      color: #C4C4CC !important;
-
-      &.primary {
-        color: #FF7185 !important;
-      }
-    }
-
-    .delete-icon {
-      background-color: transparent !important;
-    }
-
-    .node-add {
-      background-color: #1C1C20 !important;
-      outline-color: rgba(255, 255, 255, .2) !important;
-      color: #F2F2F4 !important;
-
-      &:hover {
-        background-color: #29292E !important;
-      }
-    }
-
-    .add-icon {
-      border-color: rgba(255, 255, 255, .3) !important;
-
-      span {
-        background-color: transparent !important;
-      }
-    }
-
 
 
     .device-control {
@@ -1066,92 +298,12 @@ body[data-theme="rog-rapture"] {
       filter: brightness(0) saturate(100%) invert(57%) sepia(43%) saturate(1500%) hue-rotate(310deg) !important;
     }
 
-    .node-icon {
-      &.active {
-        span {
-          filter: brightness(0) saturate(100%) invert(57%) sepia(43%) saturate(1500%) hue-rotate(310deg) !important;
-        }
-      }
-    }
   }
 }
 
 //----------暗夜黑----------
 body[data-theme="dark-night"] {
   .page-main {
-    .subscription-theme(#18181C; #F4F4F5; #C4C4CD; #91919D; #A5B4FC; #5558DB; #6366E8; rgba(255, 255, 255, .08); rgba(255, 255, 255, .05); #27272E; #4AE176; brightness(0) saturate(100%) invert(77%) sepia(21%) saturate(1317%) hue-rotate(192deg); brightness(0) saturate(100%) invert(80%) sepia(7%) saturate(230%) hue-rotate(202deg); none);
-
-
-
-
-    .node-card {
-      background-color: #18181C !important;
-      outline-color: rgba(255, 255, 255, .08) !important;
-
-      &.node-active {
-        outline-color: rgba(165, 180, 252, .3) !important;
-        background-color: rgba(165, 180, 252, .08) !important;
-      }
-    }
-
-    .node-icon {
-      background-color: #141417 !important;
-
-      &.active {
-        background-color: rgba(165, 180, 252, .1) !important;
-
-        span {
-          background-color: transparent !important;
-        }
-      }
-
-      span {
-        background-color: transparent !important;
-      }
-    }
-
-    .node-tag {
-      color: #FFFFFF !important;
-      background-color: #5558DB !important;
-    }
-
-    .node-name {
-      color: #F4F4F5 !important;
-    }
-
-    .node-ip {
-      color: #C4C4CD !important;
-    }
-
-    .node-action {
-      color: #C4C4CD !important;
-
-      &.primary {
-        color: #A5B4FC !important;
-      }
-    }
-
-    .delete-icon {
-      background-color: transparent !important;
-    }
-
-    .node-add {
-      background-color: #18181C !important;
-      outline-color: rgba(255, 255, 255, .2) !important;
-      color: #F4F4F5 !important;
-
-      &:hover {
-        background-color: #27272E !important;
-      }
-    }
-
-    .add-icon {
-      border-color: rgba(255, 255, 255, .3) !important;
-
-      span {
-        background-color: transparent !important;
-      }
-    }
 
 
     .device-control {
@@ -1229,100 +381,19 @@ body[data-theme="dark-night"] {
       filter: brightness(0) saturate(100%) invert(77%) sepia(21%) saturate(1317%) hue-rotate(192deg) !important;
     }
 
-    .node-icon {
-      &.active {
-        span {
-          filter: brightness(0) saturate(100%) invert(77%) sepia(21%) saturate(1317%) hue-rotate(192deg) !important;
-        }
-      }
-    }
+
   }
 }
 
 //----------晨曦白----------
 body[data-theme="dawn-white"] {
   .page-main {
-    .subscription-theme(#FFFFFF; #1E293B; #475569; #64748B; #2563EB; #2563EB; #1D4ED8; rgba(71, 85, 105, .16); rgba(71, 85, 105, .1); #F8FAFC; #16A34A; brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg); brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg); brightness(0) saturate(100%) invert(45%) sepia(90%) saturate(700%) hue-rotate(90deg));
-
-
-
-
-    .node-card {
-      background-color: #FFFFFF !important;
-      outline-color: rgba(71, 85, 105, 0.16) !important;
-
-      &.node-active {
-        outline-color: rgba(37, 99, 235, .3) !important;
-        background-color: rgba(37, 99, 235, .08) !important;
-      }
-    }
-
-    .node-icon {
-      background-color: #F8FAFC !important;
-
-      &.active {
-        background-color: rgba(37, 99, 235, .1) !important;
-
-        span {
-          background-color: transparent !important;
-        }
-      }
-
-      span {
-        background-color: transparent !important;
-      }
-    }
-
-    .node-tag {
-      color: #FFFFFF !important;
-      background-color: #2563EB !important;
-    }
-
-    .node-name {
-      color: #1E293B !important;
-    }
-
-    .node-ip {
-      color: #475569 !important;
-    }
-
-    .node-action {
-      color: #475569 !important;
-
-      &.primary {
-        color: #2563EB !important;
-      }
-    }
-
-    .delete-icon {
-      background-color: transparent !important;
-    }
-
-    .node-add {
-      background-color: #FFFFFF !important;
-      outline-color: rgba(71, 85, 105, 0.2) !important;
-      color: #1E293B !important;
-
-      &:hover {
-        background-color: #EEF2F7 !important;
-      }
-    }
-
-    .add-icon {
-      border-color: rgba(71, 85, 105, 0.3) !important;
-
-      span {
-        background-color: transparent !important;
-      }
-    }
-
 
 
     .device-control {
       background-color: #FFFFFF !important;
       outline-color: rgba(71, 85, 105, 0.16) !important;
     }
-
 
 
     .device-icon {
@@ -1390,17 +461,10 @@ body[data-theme="dawn-white"] {
       filter: brightness(0) invert(1) !important;
     }
 
-    .section-icon, .base-config-icon, .device-icon, .connect-icon {
+    .section-icon,.base-config-icon, .device-icon, .connect-icon {
       filter: brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg) !important;
     }
 
-    .node-icon {
-      &.active {
-        span {
-          filter: brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg) !important;
-        }
-      }
-    }
   }
 
   .page-main {
@@ -1409,18 +473,6 @@ body[data-theme="dawn-white"] {
     .delete-icon, .blacklist-icon, .whitelist-icon, .icon-host,
     .dns-config-icon, .sinkhole-icon {
       filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
-    }
-
-    .node-icon {
-      span {
-        filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
-      }
-    }
-
-    .add-icon {
-      span {
-        filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
-      }
     }
 
     .btn-primary {
@@ -1436,34 +488,6 @@ body[data-theme="dawn-white"] {
   // 沿用桌面层次缩小尺寸；细边框保留，文字最小 12px。
   .page-main {
 
-
-    .subscription-list {
-      padding: 18px !important;
-      border-radius: 9px !important;
-
-      .list-table {
-        .table-header, .table-row {
-          .col-value {
-            display: none !important;
-          }
-
-          .col-name {
-            flex: 1;
-            width: auto;
-          }
-
-          .col-actions {
-            width: 80px;
-
-            .actions {
-              display: flex;
-              flex-direction: column;
-              align-items: flex-end !important;
-            }
-          }
-        }
-      }
-    }
 
     .device-table {
       .col-value.col-ip {
@@ -1494,121 +518,6 @@ body[data-theme="dawn-white"] {
         }
       }
     }
-
-
-    .node-network {
-      gap: 8px;
-    }
-
-
-
-    .node-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .node-card {
-      gap: 2px;
-      border-radius: 9px;
-      outline: 1px solid rgba(255, 255, 255, .08);
-      outline-offset: -1px;
-      backdrop-filter: blur(7px);
-      min-width: 0;
-      padding: 10px;
-    }
-
-    .node-top {
-      flex-wrap: wrap;
-      gap: 4px;
-
-      .tags {
-        gap: 3px;
-        flex-wrap: wrap;
-        min-width: 0;
-      }
-    }
-
-    .node-icon {
-      width: 21px;
-      height: 21px;
-      border-radius: 6px;
-      flex-shrink: 0;
-
-      span {
-        width: 11px;
-        height: 11px;
-      }
-    }
-
-    .node-tag {
-      border-radius: 3px;
-      font-size: 12px;
-      padding: 2px 4px;
-      letter-spacing: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .node-name {
-      padding-top: 5px;
-      font-size: 12px;
-      line-height: 17px;
-      overflow-wrap: anywhere;
-    }
-
-    .node-ip {
-      font-size: 12px;
-      line-height: 16px;
-      overflow-wrap: anywhere;
-    }
-
-    .node-actions {
-      padding-top: 6px;
-      flex-wrap: wrap;
-      gap: 8px;
-      bottom: 10px;
-    }
-
-    .node-action {
-      gap: 3px;
-      font-size: 12px;
-    }
-
-    .delete-icon {
-      width: 8px;
-      height: 9px;
-    }
-
-    .node-add {
-      gap: 6px;
-      padding: 9px;
-      border-radius: 9px;
-      outline: 1px solid rgba(255, 255, 255, .2);
-      outline-offset: -1px;
-      font-size: 12px;
-      min-width: 0;
-      min-height: 120px;
-
-      &:active {
-        transform: translateY(1px);
-      }
-    }
-
-    .add-icon {
-      width: 24px;
-      height: 24px;
-      border: 1px dashed rgba(255, 255, 255, .3);
-
-      span {
-        width: 11px;
-        height: 11px;
-      }
-    }
-
-
-
-
-
-
 
 
     .device-control {
@@ -1722,8 +631,6 @@ body[data-theme="dawn-white"] {
     .page-main {
 
 
-
-
       .device-editor {
         &:focus {
           box-shadow: 0 0 9px rgba(255, 113, 133, .15) !important;
@@ -1746,8 +653,6 @@ body[data-theme="dawn-white"] {
     .page-main {
 
 
-
-
       .device-editor {
         &:focus {
           box-shadow: 0 0 9px rgba(165, 180, 252, .15) !important;
@@ -1768,8 +673,6 @@ body[data-theme="dawn-white"] {
 
   body[data-theme="dawn-white"] {
     .page-main {
-
-
 
 
       .device-editor {
@@ -1817,3 +720,5 @@ body[data-theme="dawn-white"] {
 @import "./small";
 @import "./panel-group/index";
 @import "./base-config/index";
+@import "./node/index";
+@import "./list-table/index";

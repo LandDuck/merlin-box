@@ -237,7 +237,7 @@ class DomainControl extends React.Component {
         return <div className="panel-group  mb-item">
             <div className="panel">
                 <div className="section-title">
-                    <span className="blacklist-icon"/>
+                    <span className="section-icon blacklist-icon"/>
                     <h3>域名黑名单</h3>
                 </div>
                 <textarea
@@ -265,7 +265,7 @@ class DomainControl extends React.Component {
             </div>
             <div className="panel">
                 <div className="section-title">
-                    <span className="whitelist-icon"/>
+                    <span className="section-icon whitelist-icon"/>
                     <h3>域名白名单</h3>
                 </div>
                 <textarea
@@ -293,7 +293,7 @@ class DomainControl extends React.Component {
             </div>
             <div className="panel">
                 <div className="section-title">
-                    <span className="sinkhole-icon"/>
+                    <span className="section-icon sinkhole-icon"/>
                     <h3>域名屏蔽</h3>
                 </div>
                 <textarea
@@ -321,7 +321,7 @@ class DomainControl extends React.Component {
             </div>
             <div className="panel">
                 <div className="section-title">
-                    <span className="icon-host"/>
+                    <span className="section-icon icon-host"/>
                     <h3>自定义 HOST</h3>
                 </div>
                 <textarea

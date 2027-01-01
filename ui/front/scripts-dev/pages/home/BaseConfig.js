@@ -398,7 +398,7 @@ class BaseConfig extends React.Component {
         return this.state.inited ? <div className="panel-group base-config mb-item">
             <div className="panel">
                 <div className="section-title">
-                    <span className="base-config-icon"/>
+                    <span className="section-icon base-config-icon"/>
                     <h3>基础选项</h3>
                 </div>
                 <div className="panel-editor">
@@ -507,7 +507,7 @@ class BaseConfig extends React.Component {
             </div>
             <div className="panel">
                 <div className="section-title">
-                    <span className="dns-config-icon"/>
+                    <span className="section-icon dns-config-icon"/>
                     <h3>DNS/IP分流</h3>
                 </div>
                 <div className="panel-editor">
