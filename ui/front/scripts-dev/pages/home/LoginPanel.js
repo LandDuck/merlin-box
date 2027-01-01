@@ -150,10 +150,6 @@ class LoginPanel extends React.Component {
                         title: "提示",
                         content: "登录功能尚未实现，请联系管理员。"
                     })*/
-                    /*this.$helper.showInputLayer({
-                        title: "提示",
-                        content: "登录功能尚未实现，请联系管理员。"
-                    })*/
                     /*this.$helper.showLogLayer({
                         title: "提示",
                         content: "登录功能尚未实现，请联系管理员。"

@@ -84,8 +84,8 @@ body {
   min-height: 100%;
   height: 100%;
   background-color: #0C1322;
-  padding: 0px;
-  margin: 0px;
+  padding: 0;
+  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans CN", sans-serif !important;
   color: #DCE2F7 !important;
   line-height: 1.5 !important;
@@ -111,7 +111,7 @@ body.no-scroll {
 }
 
 p {
-  margin: 0px 0px 0px 0px;
+  margin: 0;
 }
 
 .ns-out-content {
@@ -120,33 +120,21 @@ p {
 
 .ns-content {
   width: 100%;
-  /*height: 100%;*/
   min-height: 100%;
   overflow: hidden;
 }
 
 a {
-  //.transition-duration(0.2s) !important;
-  //.transition(all 0.2s) !important;
   color: #DCE2F7;
   text-decoration: none;
 }
 
 a:active {
-  //color: #3a4a5e;
   opacity: 1 !important;
-}
-
-a:hover {
-  //color: #3a4a5e;
 }
 
 img {
   vertical-align: top;
-}
-
-a:hover {
-  /*text-decoration: none;*/
 }
 
 .hover-btn {
@@ -237,24 +225,6 @@ a.dis:hover {
   box-shadow: none !important;
 }
 
-a[title='站长统计'] {
-  display: none;
-}
-
-.nodata {
-  text-align: center;
-  padding-bottom: 15px;
-}
-
-.no-data {
-  font-weight: 500;
-  padding-top: 30px;
-  padding-bottom: 30px;
-  text-align: center;
-  font-size: 16px;
-  color: #DCE2F7;
-}
-
 .copyright {
   padding-top: 10px;
   text-align: center;
@@ -264,6 +234,10 @@ a[title='站长统计'] {
 
   a {
     color: #A7B4CF;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -271,327 +245,27 @@ a[title='站长统计'] {
   box-sizing: border-box;
 }
 
-//----------红黑电竞风----------
-body[data-theme="rog-rapture"] {
-  // ROG: 炭黑底色、深灰面板、红色交互；保留成功与错误状态色。
-  color-scheme: dark;
-  &.css-var-root, .css-var-root {
-    --ant-color-primary: #C8102E !important;
-    --ant-color-primary-hover: #E32646 !important;
-    --ant-color-primary-active: #9E102A !important;
-    --ant-color-primary-bg: rgba(200, 16, 46, 0.12) !important;
-    --ant-color-primary-bg-hover: rgba(227, 38, 70, 0.18) !important;
-    --ant-color-primary-border: rgba(200, 16, 46, 0.45) !important;
-    --ant-color-primary-border-hover: rgba(227, 38, 70, 0.72) !important;
-    --ant-color-bg-container: #18181C !important;
-    --ant-color-bg-elevated: #202024 !important;
-    --ant-color-bg-layout: #0D0D0F !important;
-    --ant-color-bg-mask: rgba(0, 0, 0, 0.56) !important;
-    --ant-color-bg-container-disabled: #252529 !important;
-    --ant-color-text: #F2F2F4 !important;
-    --ant-color-text-secondary: #ABABB5 !important;
-    --ant-color-border: #414149 !important;
-    --ant-color-border-secondary: #50505A !important;
-    --ant-color-fill: #202024 !important;
-    --ant-color-fill-secondary: #29292E !important;
-    --ant-select-hover-border-color: #E32646 !important;
-    --ant-select-active-border-color: #C8102E !important;
-    --ant-select-bg: #141417 !important;
-    --ant-select-selector-bg: #141417 !important;
-    --ant-select-selector-border-color: #414149 !important;
-    --ant-select-selector-hover-border-color: #E32646 !important;
-    --ant-select-selector-active-border-color: #C8102E !important;
-    --ant-select-selector-box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.18) !important;
-    --ant-select-dropdown-bg: #202024 !important;
-    --ant-select-item-bg: #202024 !important;
-    --ant-select-item-hover-bg: rgba(200, 16, 46, 0.16) !important;
-    --ant-select-item-selected-bg: rgba(200, 16, 46, 0.28) !important;
-    --ant-select-item-selected-color: #FFFFFF !important;
-    --ant-select-item-color: #F2F2F4 !important;
-    --ant-select-clear-bg: #141417 !important;
-    --ant-select-clear-color: #ABABB5 !important;
-    --ant-select-arrow-color: #ABABB5 !important;
-    --ant-select-placeholder-color: #888892 !important;
-    --ant-color-text-quaternary: #888892 !important;
-    --ant-control-item-bg-hover: rgba(200, 16, 46, 0.14) !important;
-    --ant-control-item-bg-active: rgba(200, 16, 46, 0.22) !important;
-    --ant-control-item-bg-active-danger: rgba(226, 89, 89, 0.14) !important;
-    --ant-control-outline: rgba(200, 16, 46, 0.32) !important;
-  }
-  background-color: #0D0D0F !important;
-  color: #F2F2F4 !important;
-  a {
-    color: #F2F2F4 !important;
-  }
-  a.dis {
-    background-color: #34343B !important;
-  }
-  .no-data {
-    color: #F2F2F4 !important;
-  }
-  .copyright {
-    color: #ABABB5 !important;
-    a {
-      color: #ABABB5 !important;
-    }
-  }
-}
-
-//----------暗夜黑----------
-body[data-theme="dark-night"] {
-  color-scheme: dark;
-  &.css-var-root, .css-var-root {
-    --ant-color-primary: #5558DB !important;
-    --ant-color-primary-hover: #6366E8 !important;
-    --ant-color-primary-active: #4346B8 !important;
-    --ant-color-primary-bg: rgba(99, 102, 241, 0.12) !important;
-    --ant-color-primary-bg-hover: rgba(99, 102, 241, 0.18) !important;
-    --ant-color-primary-border: rgba(99, 102, 241, 0.45) !important;
-    --ant-color-primary-border-hover: rgba(99, 102, 241, 0.72) !important;
-    --ant-color-bg-container: #141417 !important;
-    --ant-color-bg-elevated: #1C1C21 !important;
-    --ant-color-bg-layout: #09090B !important;
-    --ant-color-bg-mask: rgba(0, 0, 0, 0.56) !important;
-    --ant-color-bg-container-disabled: #242429 !important;
-    --ant-color-text: #F4F4F5 !important;
-    --ant-color-text-secondary: #A8A8B3 !important;
-    --ant-color-border: #3F3F49 !important;
-    --ant-color-border-secondary: #52525E !important;
-    --ant-color-fill: #1C1C21 !important;
-    --ant-color-fill-secondary: #27272E !important;
-    --ant-select-hover-border-color: #6366E8 !important;
-    --ant-select-active-border-color: #5558DB !important;
-    --ant-select-bg: #111114 !important;
-    --ant-select-selector-bg: #111114 !important;
-    --ant-select-selector-border-color: #3F3F49 !important;
-    --ant-select-selector-hover-border-color: #6366E8 !important;
-    --ant-select-selector-active-border-color: #5558DB !important;
-    --ant-select-selector-box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18) !important;
-    --ant-select-dropdown-bg: #1C1C21 !important;
-    --ant-select-item-bg: #1C1C21 !important;
-    --ant-select-item-hover-bg: rgba(99, 102, 241, 0.16) !important;
-    --ant-select-item-selected-bg: rgba(99, 102, 241, 0.28) !important;
-    --ant-select-item-selected-color: #FFFFFF !important;
-    --ant-select-item-color: #F4F4F5 !important;
-    --ant-select-clear-bg: #111114 !important;
-    --ant-select-clear-color: #A8A8B3 !important;
-    --ant-select-arrow-color: #A8A8B3 !important;
-    --ant-select-placeholder-color: #91919D !important;
-    --ant-color-text-quaternary: #91919D !important;
-    --ant-control-item-bg-hover: rgba(99, 102, 241, 0.14) !important;
-    --ant-control-item-bg-active: rgba(99, 102, 241, 0.22) !important;
-    --ant-control-item-bg-active-danger: rgba(226, 89, 89, 0.14) !important;
-    --ant-control-outline: rgba(99, 102, 241, 0.32) !important;
-  }
-  background-color: #09090B !important;
-  color: #F4F4F5 !important;
-  a {
-    color: #F4F4F5 !important;
-  }
-  a.dis {
-    background-color: #303038 !important;
-  }
-  .no-data {
-    color: #F4F4F5 !important;
-  }
-  .copyright {
-    color: #A8A8B3 !important;
-    a {
-      color: #A8A8B3 !important;
-    }
-  }
-
-  &.css-var-root, .css-var-root {
-    --ant-color-text-tertiary: #91919D !important;
-    --ant-color-text-disabled: #71717D !important;
-    --ant-color-text-placeholder: #91919D !important;
-    --ant-color-text-light-solid: #FFFFFF !important;
-    --ant-color-link: #A5B4FC !important;
-    --ant-color-link-hover: #C7D2FE !important;
-    --ant-color-link-active: #818CF8 !important;
-  }
-
-  a.dis {
-    color: #91919D !important;
-  }
-}
-
-//----------晨曦白----------
-body[data-theme="dawn-white"] {
-  color-scheme: light;
-  &.css-var-root, .css-var-root {
-    --ant-color-primary: #2563EB !important;
-    --ant-color-primary-hover: #1D4ED8 !important;
-    --ant-color-primary-active: #1E40AF !important;
-    --ant-color-primary-bg: rgba(37, 99, 235, 0.12) !important;
-    --ant-color-primary-bg-hover: rgba(37, 99, 235, 0.18) !important;
-    --ant-color-primary-border: rgba(37, 99, 235, 0.45) !important;
-    --ant-color-primary-border-hover: rgba(37, 99, 235, 0.72) !important;
-    --ant-color-bg-container: #F8FAFC !important;
-    --ant-color-bg-elevated: #FFFFFF !important;
-    --ant-color-bg-layout: #F4F6FA !important;
-    --ant-color-bg-mask: rgba(15, 23, 42, 0.36) !important;
-    --ant-color-bg-container-disabled: #F1F5F9 !important;
-    --ant-color-text: #1E293B !important;
-    --ant-color-text-secondary: #64748B !important;
-    --ant-color-border: #CBD5E1 !important;
-    --ant-color-border-secondary: #E2E8F0 !important;
-    --ant-color-fill: #FFFFFF !important;
-    --ant-color-fill-secondary: #EEF2F7 !important;
-    --ant-select-hover-border-color: #1D4ED8 !important;
-    --ant-select-active-border-color: #2563EB !important;
-    --ant-select-bg: #FFFFFF !important;
-    --ant-select-selector-bg: #FFFFFF !important;
-    --ant-select-selector-border-color: #CBD5E1 !important;
-    --ant-select-selector-hover-border-color: #1D4ED8 !important;
-    --ant-select-selector-active-border-color: #2563EB !important;
-    --ant-select-selector-box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
-    --ant-select-dropdown-bg: #FFFFFF !important;
-    --ant-select-item-bg: #FFFFFF !important;
-    --ant-select-item-hover-bg: rgba(37, 99, 235, 0.16) !important;
-    --ant-select-item-selected-bg: rgba(37, 99, 235, 0.28) !important;
-    --ant-select-item-selected-color: #1D4ED8 !important;
-    --ant-select-item-color: #1E293B !important;
-    --ant-select-clear-bg: #FFFFFF !important;
-    --ant-select-clear-color: #64748B !important;
-    --ant-select-arrow-color: #64748B !important;
-    --ant-select-placeholder-color: #64748B !important;
-    --ant-color-text-quaternary: #64748B !important;
-    --ant-control-item-bg-hover: rgba(37, 99, 235, 0.14) !important;
-    --ant-control-item-bg-active: rgba(37, 99, 235, 0.22) !important;
-    --ant-control-item-bg-active-danger: rgba(226, 89, 89, 0.14) !important;
-    --ant-control-outline: rgba(37, 99, 235, 0.32) !important;
-    --ant-color-text-description: #1E293B !important;
-  }
-  background-color: #F4F6FA !important;
-  color: #1E293B !important;
-  a {
-    color: #1E293B !important;
-  }
-  a.dis {
-    background-color: #E2E8F0 !important;
-  }
-  .no-data {
-    color: #1E293B !important;
-  }
-  .copyright {
-    color: #64748B !important;
-    a {
-      color: #64748B !important;
-    }
-  }
-
-  &.css-var-root, .css-var-root {
-    --ant-color-text-tertiary: #64748B !important;
-    --ant-color-text-disabled: #94A3B8 !important;
-    --ant-color-text-placeholder: #64748B !important;
-    --ant-color-text-light-solid: #FFFFFF !important;
-    --ant-color-link: #2563EB !important;
-    --ant-color-link-hover: #1D4ED8 !important;
-    --ant-color-link-active: #1E40AF !important;
-  }
-
-  a.dis {
-    color: #64748B !important;
-  }
-}
-
-//兼容手机
-@media screen and (max-width: 768px) {
-  // 沿用桌面层次缩小尺寸；细边框保留，文字最小 12px。
+// Mobile compatibility
+@media screen and (max-width: @mobile-threshold-value) {
   .css-var-root {
     --ant-select-selector-box-shadow: 0 0 0 2px rgba(0, 56, 92, 0.18) !important;
   }
 
   body {
-    padding: 0px;
-    margin: 0px;
     font-size: 14px !important;
-  }
-
-  p {
-    margin: 0px 0px 0px 0px;
-  }
-
-  .height1 {
-    .size(100%, 1px);
-  }
-
-  .height5 {
-    .size(100%, 4px);
-  }
-
-  .height10 {
-    .size(100%, 8px);
-  }
-
-  .height15 {
-    .size(100%, 11px);
-  }
-
-  .height20 {
-    .size(100%, 15px);
-  }
-
-  .height25 {
-    .size(100%, 19px);
-  }
-
-  .height30 {
-    .size(100%, 23px);
-  }
-
-  .height35 {
-    .size(100%, 26px);
-  }
-
-  .height40 {
-    .size(100%, 30px);
-  }
-
-  .height45 {
-    .size(100%, 34px);
-  }
-
-  .height50 {
-    .size(100%, 38px);
-  }
-
-  .nodata {
-    padding-bottom: 11px;
-  }
-
-  .no-data {
-    padding-top: 23px;
-    padding-bottom: 23px;
-    font-size: 14px;
   }
 
   .copyright {
     padding-top: 8px;
     font-size: 12px;
   }
-
-  body[data-theme="rog-rapture"] {
-    &.css-var-root, .css-var-root {
-      --ant-select-selector-box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.18) !important;
-    }
-  }
-
-  body[data-theme="dark-night"] {
-    &.css-var-root, .css-var-root {
-      --ant-select-selector-box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18) !important;
-    }
-  }
-
-  body[data-theme="dawn-white"] {
-    &.css-var-root, .css-var-root {
-      --ant-select-selector-box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
-    }
-  }
 }
 
-@import "./home/index";
+@import "./theme/dawn-white";
+@import "./theme/dark-night";
+@import "./theme/rog-rapture";
+
+@import "./login/index";
 @import "./main/index";
 @import "./layer/index";
-@import "./loading";
+@import "./loading/index";

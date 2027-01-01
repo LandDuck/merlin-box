@@ -1,0 +1,138 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../../common.less";
+
+//----------红黑电竞风----------
+body[data-theme="rog-rapture"] {
+  .add-node-layer {
+    .tab-group {
+      .tab-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+
+        a {
+          color: #C4C4CC !important;
+          border-bottom-color: transparent !important;
+
+          &:hover {
+            color: #F2F2F4 !important;
+            background-color: #18181C !important;
+          }
+
+          &.active {
+            color: #FF7185 !important;
+            border-bottom-color: #FF7185 !important;
+            background-color: rgba(200, 16, 46, 0.06) !important;
+          }
+        }
+      }
+
+      .tab-content {
+        .add-node-form {
+          .form-item {
+            label {
+              color: #C4C4CC !important;
+            }
+
+            .nlc-input {
+              background-color: #18181C !important;
+              outline-color: rgba(255, 255, 255, .1) !important;
+
+              &:focus-within {
+                background-color: rgba(200, 16, 46, .08) !important;
+                outline-color: rgba(200, 16, 46, .65) !important;
+                box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 18px rgba(200, 16, 46, .25) !important;
+              }
+
+              &.error {
+                background-color: rgba(255, 0, 0, .08) !important;
+                outline-color: rgba(255, 0, 0, .65) !important;
+                box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 18px rgba(255, 0, 0, .25) !important;
+              }
+
+              input, select {
+                background-color: transparent !important;
+                color: #C4C4CC !important;
+
+                option {
+                  background-color: #202024 !important;
+                  color: #C4C4CC !important;
+                }
+
+                &::placeholder {
+                  color: #888892 !important;
+                }
+              }
+            }
+
+            .form-help-tag {
+              background-color: rgba(200, 16, 46, .12) !important;
+              outline-color: rgba(200, 16, 46, .35) !important;
+              color: #FF9AAA !important;
+            }
+          }
+
+          .ant-select {
+            --ant-select-bg: #29292E !important;
+            --ant-select-selector-bg: #29292E !important;
+            --ant-select-clear-bg: #29292E !important;
+            outline-color: rgba(255, 255, 255, .1) !important;
+
+            &:focus-within {
+              --ant-select-bg: rgba(200, 16, 46, .08) !important;
+              --ant-select-selector-bg: rgba(200, 16, 46, .08) !important;
+              --ant-select-clear-bg: rgba(200, 16, 46, .08) !important;
+              outline-color: rgba(200, 16, 46, .65) !important;
+              box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 18px rgba(200, 16, 46, .25) !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="rog-rapture"] {
+    .add-node-layer {
+      .tab-group {
+        .tab-content {
+          .add-node-form {
+            .form-item {
+              .nlc-input {
+                &:focus-within {
+                  box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 14px rgba(200, 16, 46, .25) !important;
+                }
+
+                &.error {
+                  box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 14px rgba(255, 0, 0, .25) !important;
+                }
+              }
+            }
+
+            .ant-select {
+              &:focus-within {
+                box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 14px rgba(200, 16, 46, .25) !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

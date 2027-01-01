@@ -79,14 +79,14 @@ class SubscriptionDialog extends DialogBase {
         const {name, link, nameError, linkError} = this.state;
         const isEdit = !!(this.#config.data && this.#config.data.guid);
 
-        return (<div className="ns-layer change-pwd-layer subscription-layer">
+        return (<div className="ns-layer comm-form-layer subscription-layer">
             <div className={`nlc ${this.state.show ? 'show' : ''}`}>
                 <div className="nlc-inner">
                     <div className="title">{isEdit ? "编辑订阅" : "添加订阅"}</div>
-                    <div className="cpd-rows">
-                        <div className="cpd-row">
-                            <div className="cpd-label">订阅名称</div>
-                            <div className={`cpd-input ${nameError ? 'error' : ''}`}>
+                    <div className="rows">
+                        <div className="row">
+                            <div className="label">订阅名称</div>
+                            <div className={`input ${nameError ? 'error' : ''}`}>
                                 <input
                                     type="text"
                                     placeholder="请输入订阅名称"
@@ -98,9 +98,9 @@ class SubscriptionDialog extends DialogBase {
                                 />
                             </div>
                         </div>
-                        <div className="cpd-row">
-                            <div className="cpd-label">订阅链接</div>
-                            <div className={`cpd-input ${linkError ? 'error' : ''}`}>
+                        <div className="row">
+                            <div className="label">订阅链接</div>
+                            <div className={`input ${linkError ? 'error' : ''}`}>
                                 <input
                                     type="text"
                                     placeholder="请输入 http(s):// 开头的订阅链接"

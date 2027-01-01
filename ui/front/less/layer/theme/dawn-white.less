@@ -1,0 +1,104 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+
+//----------晨曦白----------
+body[data-theme="dawn-white"] {
+  #ns-layer-out, .ns-layer-out {
+    background-color: rgb(15 23 42 / 0.36) !important;
+  }
+
+  .ns-layer {
+    .nlc {
+
+      background-color: #FFFFFF !important;
+      box-shadow: 0px 20px 50px rgba(15, 23, 42, 0.1) !important;
+      outline-color: rgba(71, 85, 105, 0.16) !important;
+
+      .comm-close {
+        img {
+          filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
+        }
+      }
+
+      .comm-title {
+        color: #1E293B !important;
+
+        &.dark {
+          color: #1E293B !important;
+        }
+      }
+    }
+
+    .title {
+      color: #1E293B !important;
+    }
+
+    .btn {
+      .btn-cancel {
+        color: #475569 !important;
+
+        &:hover {
+          color: #1E293B !important;
+        }
+      }
+
+      .btn-ok {
+        background-color: #2563EB !important;
+        box-shadow: 0px 0px 15px rgba(37, 99, 235, 0.20) !important;
+        color: #FFFFFF !important;
+
+        &:hover {
+          background-color: #1D4ED8 !important;
+          box-shadow: 0px 0px 24px rgba(37, 99, 235, 0.45) !important;
+        }
+
+        &:active {
+          background-color: #1E40AF !important;
+          box-shadow: 0px 0px 10px rgba(37, 99, 235, 0.25) !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="dawn-white"] {
+    .ns-layer {
+      .nlc {
+        box-shadow: 0px 15px 38px rgba(15, 23, 42, 0.1) !important;
+      }
+
+      .btn {
+        .btn-ok {
+          box-shadow: 0px 0px 11px rgba(37, 99, 235, 0.20) !important;
+
+          &:hover {
+            box-shadow: 0px 0px 18px rgba(37, 99, 235, 0.45) !important;
+          }
+
+          &:active {
+            box-shadow: 0px 0px 8px rgba(37, 99, 235, 0.25) !important;
+          }
+        }
+      }
+    }
+  }
+}
+

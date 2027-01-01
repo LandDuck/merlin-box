@@ -1,0 +1,72 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+
+@media screen and (max-width: @mobile-threshold-value) {
+  .comm-form-layer {
+
+    .rows {
+      margin-top: 15px;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+
+      .label {
+        font-size: 12px;
+        width: 100%;
+        text-align: left;
+        line-height: 20px;
+      }
+
+      .input {
+        padding: 0 9px;
+        border-radius: 6px;
+        outline: 1px solid rgba(255, 255, 255, .1);
+        outline-offset: -1px;
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+
+        &:focus-within {
+          box-shadow: 0 0 0 1px rgba(14, 165, 255, .25), 0 0 14px rgba(14, 165, 255, .25);
+        }
+
+        &.error {
+          box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 14px rgba(255, 0, 0, .25);
+        }
+
+        input {
+          font-size: 13px;
+          min-width: 0;
+
+          &::placeholder {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+  }
+}

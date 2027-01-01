@@ -48,11 +48,11 @@ class HomeLogin extends PageBase {
     main(params) {
         const domContainer = document.querySelector('#react-content');
         this.root = window.createRoot(domContainer);
-        this.render(<Frame className="home-index" noInner={true}>
+        this.render(<Frame className="page-login" noInner={true}>
             <div className="lt-gradient"></div>
             <div className="rt-gradient"></div>
             <LoginPanel onSuccess={() => {
-                this.render(<Frame className="home-main">
+                this.render(<Frame className="page-main">
                     <div className="rt-gradient"></div>
                     <div className="lb-gradient"></div>
                     <Main/>

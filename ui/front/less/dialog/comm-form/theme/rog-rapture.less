@@ -1,0 +1,71 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../../common.less";
+
+//----------红黑电竞风----------
+body[data-theme="rog-rapture"] {
+  .comm-form-layer {
+
+
+    .row {
+      .label {
+        color: #C4C4CC !important;
+      }
+      .input {
+        background-color: #18181C !important;
+        outline-color: rgba(255, 255, 255, .1) !important;
+        &:focus-within {
+          background-color: rgba(200, 16, 46, .08) !important;
+          outline-color: rgba(200, 16, 46, .65) !important;
+          box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 18px rgba(200, 16, 46, .25) !important;
+        }
+        &.error {
+          background-color: rgba(255, 0, 0, .08) !important;
+          outline-color: rgba(255, 0, 0, .65) !important;
+          box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 18px rgba(255, 0, 0, .25) !important;
+        }
+        input {
+          background-color: transparent !important;
+          color: #C4C4CC !important;
+          &::placeholder {
+            color: #888892 !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="rog-rapture"] {
+    .comm-form-layer {
+      .row {
+        .input {
+          &:focus-within {
+            box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 14px rgba(200, 16, 46, .25) !important;
+          }
+
+          &.error {
+            box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 14px rgba(255, 0, 0, .25) !important;
+          }
+        }
+      }
+    }
+  }
+}

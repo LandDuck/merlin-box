@@ -1,0 +1,129 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+
+//----------晨曦白----------
+body[data-theme="dawn-white"] {
+  .page-login {
+    .rt-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%) !important;
+    }
+
+    .lt-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%) !important;
+    }
+
+    .login-card {
+      background-color: #ffffff !important;
+      outline-color: rgba(71, 85, 105, 0.16) !important;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .login-title {
+      color: #1E293B !important;
+    }
+
+    .login-subtitle {
+      color: #475569 !important;
+    }
+
+    .login-input {
+      background-color: #F8FAFC !important;
+      outline-color: rgba(71, 85, 105, 0.16) !important;
+
+      &:focus-within {
+        background-color: rgba(37, 99, 235, .08) !important;
+        outline-color: rgba(37, 99, 235, .65) !important;
+        box-shadow: 0 0 0 1px rgba(37, 99, 235, .25), 0 0 18px rgba(37, 99, 235, .25) !important;
+      }
+
+      &.error {
+        background-color: rgba(220, 38, 38, .08) !important;
+        outline-color: rgba(220, 38, 38, .65) !important;
+        box-shadow: 0 0 0 1px rgba(220, 38, 38, .25), 0 0 18px rgba(220, 38, 38, .25) !important;
+      }
+
+      input {
+        background-color: transparent !important;
+        color: #475569 !important;
+
+        &::placeholder {
+          color: #64748B !important;
+        }
+      }
+    }
+
+    .login-button {
+      background-color: #2563EB !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 15px rgba(37, 99, 235, .2) !important;
+
+      &:hover {
+        background-color: #1D4ED8 !important;
+        box-shadow: 0 0 24px rgba(37, 99, 235, .45) !important;
+      }
+
+      &:active {
+        background-color: #1E40AF !important;
+        box-shadow: 0 0 10px rgba(37, 99, 235, .25) !important;
+      }
+
+      &:focus-visible {
+        outline-color: rgba(37, 99, 235, .8) !important;
+      }
+    }
+
+    .login-input-icon, .password-toggle {
+      filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="dawn-white"] {
+    .page-login {
+      .login-card {
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1) !important;
+      }
+
+      .login-input {
+        &:focus-within {
+          box-shadow: 0 0 0 1px rgba(37, 99, 235, .25), 0 0 14px rgba(37, 99, 235, .25) !important;
+        }
+
+        &.error {
+          box-shadow: 0 0 0 1px rgba(220, 38, 38, .25), 0 0 14px rgba(220, 38, 38, .25) !important;
+        }
+      }
+
+      .login-button {
+        box-shadow: 0 0 11px rgba(37, 99, 235, .2) !important;
+
+        &:hover {
+          box-shadow: 0 0 18px rgba(37, 99, 235, .45) !important;
+        }
+
+        &:active {
+          box-shadow: 0 0 8px rgba(37, 99, 235, .25) !important;
+        }
+      }
+    }
+  }
+}
+

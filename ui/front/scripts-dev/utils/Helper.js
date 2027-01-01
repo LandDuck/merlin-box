@@ -17,7 +17,6 @@
  */
 import './extend/string.js'
 import AlertDialog from "./dialog/AlertDialog";
-import InputDialog from "./dialog/InputDialog";
 import LogDialog from "./dialog/LogDialog";
 import ChangePwdDialog from "./dialog/ChangePwdDialog";
 import SubscriptionDialog from "./dialog/SubscriptionDialog";
@@ -146,27 +145,6 @@ class Helper {
             let element = this.getLayerOutEle();
             const root = window.createRoot(element);
             root.render(<SubscriptionDialog config={config}/>);
-        });
-    }
-
-    /**
-     * 弹一个输入框
-     * @param config
-     */
-    showInputLayer(config) {
-        if (config && config.dontCloseOther) {
-            if (!config._elId) {
-                config._elId = `ns-layer-out-${this.getUUid()}`;
-            }
-            let element = this.getLayerOutEle("ns-layer-out", config._elId);
-            const root = window.createRoot(element);
-            root.render(<InputDialog config={config}/>);
-            return;
-        }
-        this.closeLayer(() => {
-            let element = this.getLayerOutEle();
-            const root = window.createRoot(element);
-            root.render(<InputDialog config={config}/>);
         });
     }
 

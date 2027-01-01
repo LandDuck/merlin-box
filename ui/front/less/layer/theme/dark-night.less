@@ -1,0 +1,97 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+
+//----------暗夜黑----------
+body[data-theme="dark-night"] {
+  #ns-layer-out, .ns-layer-out {
+    background-color: rgb(0 0 0 / 0.72) !important;
+  }
+
+  .ns-layer {
+    .nlc {
+      background-color: #1C1C21 !important;
+      box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.50) !important;
+      outline-color: rgba(255, 255, 255, 0.10) !important;
+
+      .comm-title {
+        color: #ffffff !important;
+
+        &.dark {
+          color: #F4F4F5 !important;
+        }
+      }
+    }
+
+    .title {
+      color: #F4F4F5 !important;
+    }
+
+    .btn {
+      .btn-cancel {
+        color: #C4C4CD !important;
+
+        &:hover {
+          color: #ffffff !important;
+        }
+      }
+
+      .btn-ok {
+        background-color: #5558DB !important;
+        box-shadow: 0px 0px 15px rgba(99, 102, 241, 0.20) !important;
+        color: #FFFFFF !important;
+
+        &:hover {
+          background-color: #6366E8 !important;
+          box-shadow: 0px 0px 24px rgba(99, 102, 241, 0.45) !important;
+        }
+
+        &:active {
+          background-color: #4346B8 !important;
+          box-shadow: 0px 0px 10px rgba(99, 102, 241, 0.25) !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  body[data-theme="dark-night"] {
+    .ns-layer {
+      .nlc {
+        box-shadow: 0px 15px 38px rgba(0, 0, 0, 0.50) !important;
+      }
+
+      .btn {
+        .btn-ok {
+          box-shadow: 0px 0px 11px rgba(99, 102, 241, 0.20) !important;
+
+          &:hover {
+            box-shadow: 0px 0px 18px rgba(99, 102, 241, 0.45) !important;
+          }
+
+          &:active {
+            box-shadow: 0px 0px 8px rgba(99, 102, 241, 0.25) !important;
+          }
+        }
+      }
+    }
+  }
+}
+

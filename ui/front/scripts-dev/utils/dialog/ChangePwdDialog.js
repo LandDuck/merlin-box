@@ -64,16 +64,16 @@ class ChangePwdDialog extends DialogBase {
             oldPasswordError, newPasswordError, confirmPasswordError
         } = this.state;
 
-        return (<div className="ns-layer change-pwd-layer">
+        return (<div className="ns-layer comm-form-layer">
             <div className={`nlc ${this.state.show ? 'show' : ''}`}>
                 <div className="nlc-inner">
                     <div className="title">修改登录密码</div>
-                    <div className="cpd-rows">
+                    <div className="rows">
 
                         {/* 旧密码 */}
-                        <div className="cpd-row">
-                            <div className="cpd-label">旧密码</div>
-                            <div className={`cpd-input ${oldPasswordError ? 'error' : ''}`}>
+                        <div className="row">
+                            <div className="label">旧密码</div>
+                            <div className={`input ${oldPasswordError ? 'error' : ''}`}>
                                 <input
                                     autoComplete="new-password"
                                     type="password"
@@ -91,9 +91,9 @@ class ChangePwdDialog extends DialogBase {
                         </div>
 
                         {/* 新密码 */}
-                        <div className="cpd-row">
-                            <div className="cpd-label">新密码</div>
-                            <div className={`cpd-input ${newPasswordError ? 'error' : ''}`}>
+                        <div className="row">
+                            <div className="label">新密码</div>
+                            <div className={`input ${newPasswordError ? 'error' : ''}`}>
                                 <input
                                     autoComplete="new-password"
                                     type="password"
@@ -113,9 +113,9 @@ class ChangePwdDialog extends DialogBase {
                         </div>
 
                         {/* 确认新密码 */}
-                        <div className="cpd-row">
-                            <div className="cpd-label">确认密码</div>
-                            <div className={`cpd-input ${confirmPasswordError ? 'error' : ''}`}>
+                        <div className="row">
+                            <div className="label">确认密码</div>
+                            <div className={`input ${confirmPasswordError ? 'error' : ''}`}>
                                 <input
                                     autoComplete="new-password"
                                     type="password"
@@ -137,7 +137,7 @@ class ChangePwdDialog extends DialogBase {
                         <a href="#" className="btn btn-cancel hover-btn" onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            if (!this.$helper.allowClick("cpd-cancel-btn")) {
+                            if (!this.$helper.allowClick("cancel-btn")) {
                                 return;
                             }
                             this.$helper.closeLayer(null, true, this.#config._elId);
@@ -145,7 +145,7 @@ class ChangePwdDialog extends DialogBase {
                         <a href="#" className="btn btn-ok hover-btn" onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            if (!this.$helper.allowClick("cpd-ok-btn")) {
+                            if (!this.$helper.allowClick("ok-btn")) {
                                 return;
                             }
                             if (!this.#validate()) {
