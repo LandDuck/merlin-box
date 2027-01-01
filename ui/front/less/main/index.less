@@ -245,17 +245,7 @@ body[data-theme="rog-rapture"] {
     }
   }
 
-  .page-main {
-    // SVG 使用固定填色，通过滤镜统一图标颜色。
-    .icon-play, .icon-reboot, .icon-update, .icon-check, .icon-stop {
-      filter: brightness(0) invert(1) !important;
-    }
 
-    .section-icon, .base-config-icon, .device-icon, .connect-icon {
-      filter: brightness(0) saturate(100%) invert(57%) sepia(43%) saturate(1500%) hue-rotate(310deg) !important;
-    }
-
-  }
 }
 
 //----------暗夜黑----------
@@ -329,17 +319,7 @@ body[data-theme="dark-night"] {
     }
   }
 
-  .page-main {
-    .icon-play, .icon-reboot, .icon-update, .icon-check, .icon-stop {
-      filter: brightness(0) invert(1) !important;
-    }
 
-    .section-icon, .base-config-icon, .device-icon, .connect-icon {
-      filter: brightness(0) saturate(100%) invert(77%) sepia(21%) saturate(1317%) hue-rotate(192deg) !important;
-    }
-
-
-  }
 }
 
 //----------晨曦白----------
@@ -413,30 +393,15 @@ body[data-theme="dawn-white"] {
     }
   }
 
-  .page-main {
-    .icon-play, .icon-reboot, .icon-update, .icon-check, .icon-stop {
-      filter: brightness(0) invert(1) !important;
-    }
 
-    .section-icon,.base-config-icon, .device-icon, .connect-icon {
-      filter: brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg) !important;
-    }
-
-  }
 
   .page-main {
     // 浅色面板上的操作图标用深灰色，主按钮内仍用白色。
-    .icon-play, .icon-reboot, .icon-update, .icon-check, .icon-stop,
     .delete-icon, .blacklist-icon, .whitelist-icon, .icon-host,
     .dns-config-icon, .sinkhole-icon {
       filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
     }
 
-    .btn-primary {
-      .icon-play, .icon-reboot, .icon-update, .icon-check, .icon-stop {
-        filter: brightness(0) invert(1) !important;
-      }
-    }
   }
 }
 
@@ -444,9 +409,6 @@ body[data-theme="dawn-white"] {
 @media screen and (max-width: 768px) {
   // 沿用桌面层次缩小尺寸；细边框保留，文字最小 12px。
   .page-main {
-
-
-
 
 
     .device-control {

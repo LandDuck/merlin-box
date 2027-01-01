@@ -100,6 +100,10 @@ body[data-theme="rog-rapture"] {
 
       .system-actions {
         border-top-color: rgba(255, 255, 255, .1) !important;
+        // SVG 使用固定填色，通过滤镜统一图标颜色。
+        span {
+          filter: brightness(0) invert(1) !important;
+        }
       }
 
       .btn-primary {
@@ -132,6 +136,7 @@ body[data-theme="rog-rapture"] {
 
       span {
         //background-color: #C4C4CC !important;
+        filter: brightness(0) saturate(100%) invert(57%) sepia(43%) saturate(1500%) hue-rotate(310deg) !important;
       }
     }
 

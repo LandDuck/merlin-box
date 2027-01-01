@@ -100,6 +100,10 @@ body[data-theme="dawn-white"] {
 
       .system-actions {
         border-top-color: rgba(71, 85, 105, 0.16) !important;
+        // SVG 使用固定填色，通过滤镜统一图标颜色。
+        span {
+          filter: brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(884%) hue-rotate(176deg) !important;
+        }
       }
 
       .btn-primary {
@@ -131,6 +135,7 @@ body[data-theme="dawn-white"] {
 
       span {
         //background-color: #475569 !important;
+        filter: brightness(0) saturate(100%) invert(32%) sepia(94%) saturate(2473%) hue-rotate(216deg) !important;
       }
     }
 
