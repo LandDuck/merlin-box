@@ -1,0 +1,137 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@import "../../common.less";
+
+.page-main {
+  .panel-group {
+    display: grid;
+    gap: 24px;
+    //两列布局
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    .panel {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      outline: 1px solid rgba(255, 255, 255, .08);
+      outline-offset: -1px;
+      backdrop-filter: blur(9px);
+      gap: 16px;
+    }
+
+    .blacklist-icon {
+      background-image: url("../../../images/icon-black.svg");
+    }
+
+    .whitelist-icon {
+      background-image: url("../../../images/icon-white.svg");
+    }
+
+    .icon-host {
+      background-image: url("../../../images/icon-host.svg");
+    }
+
+    .base-config-icon {
+      background-image: url("../../../images/icon-base-config.svg");
+    }
+
+    .dns-config-icon {
+      background-image: url("../../../images/icon-dns.svg");
+    }
+
+    .sinkhole-icon {
+      background-image: url("../../../images/icon-block.svg");
+    }
+
+    .panel-editor {
+      height: 300px;
+      padding: 16px;
+      resize: none;
+      overflow: hidden;
+      overflow-y: auto;
+      color: #BEC7D4;
+      background: rgba(17, 24, 39, .4);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      outline: none;
+      font-size: 14px;
+      line-height: 20px;
+
+      &::placeholder {
+        color: rgba(190, 199, 212, .3);
+      }
+
+      &:focus {
+        border-color: rgba(151, 203, 255, .5);
+        box-shadow: 0 0 12px rgba(151, 203, 255, .15);
+      }
+
+      &.error {
+        border-color: rgba(255, 0, 0, .65);
+        background: rgba(255, 0, 0, .08);
+        outline-color: rgba(255, 0, 0, .65);
+        box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 18px rgba(255, 0, 0, .25);
+      }
+
+      //滚动条样式
+      &::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+      }
+    }
+
+    .panel-footer {
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hint {
+      color: rgba(190, 199, 212, .6);
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .apply-button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #97CBFF;
+      color: #00385C;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      min-width: 100px;
+      transition: .2s;
+
+      &:hover {
+        background: #B5DCFF;
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+  }
+}

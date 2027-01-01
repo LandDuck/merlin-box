@@ -1,0 +1,157 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+
+//----------暗夜黑----------
+body[data-theme="rog-rapture"] {
+  .page-main {
+    .tab-group {
+      .tab-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+
+        a {
+          color: #C4C4CC !important;
+          border-bottom-color: transparent !important;
+
+          &:hover {
+            color: #F2F2F4 !important;
+            background-color: #18181C !important;
+          }
+
+          &.active {
+            color: #FF7185 !important;
+            border-bottom-color: #FF7185 !important;
+            background-color: rgba(200, 16, 46, 0.06) !important;
+          }
+        }
+      }
+    }
+
+    .rt-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(200, 16, 46, 0.10) 0%, rgba(200, 16, 46, 0) 70%) !important;
+    }
+
+    .lb-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(200, 16, 46, 0.10) 0%, rgba(200, 16, 46, 0) 70%) !important;
+    }
+
+    .hero-header {
+      .logout-btn {
+        background-color: #1C1C20 !important;
+        color: #F2F2F4 !important;
+
+        &:hover {
+          background-color: #29292E !important;
+        }
+      }
+
+      .hero-title {
+        color: #F2F2F4 !important;
+      }
+
+      .hero-description {
+        color: #C4C4CC !important;
+      }
+    }
+
+    .system-card {
+      background-color: #1C1C20 !important;
+      outline-color: rgba(255, 255, 255, .08) !important;
+
+      .stat-label {
+        color: #C4C4CC !important;
+      }
+
+      .stat-value {
+        color: #F2F2F4 !important;
+
+        &.danger {
+          color: #FFB4AB !important;
+        }
+      }
+
+      .status-dot {
+        background-color: #4AE176 !important;
+      }
+
+      .speed {
+        color: #FF7185 !important;
+      }
+
+      .latency {
+        color: #4AE176 !important;
+      }
+
+      .system-actions {
+        border-top-color: rgba(255, 255, 255, .1) !important;
+      }
+
+      .btn-primary {
+        background-color: #C8102E !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 15px rgba(200, 16, 46, .3) !important;
+
+        &:hover {
+          background-color: #E32646 !important;
+          box-shadow: 0 0 22px rgba(200, 16, 46, .45) !important;
+        }
+      }
+
+      .btn-secondary {
+        background-color: transparent !important;
+        color: #F2F2F4 !important;
+        border-color: rgba(255, 255, 255, .2) !important;
+
+        &:hover {
+          //background-color: #1C1C20 !important;
+          background-color: rgba(255, 113, 133, 0.08) !important;
+        }
+      }
+    }
+
+    .section-title {
+      h2, h3 {
+        color: #F2F2F4 !important;
+      }
+
+      span {
+        //background-color: #C4C4CC !important;
+      }
+    }
+
+
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  //----------暗夜黑----------
+  body[data-theme="rog-rapture"] {
+    .page-main {
+      .system-card {
+        .btn-primary {
+          box-shadow: 0 0 11px rgba(200, 16, 46, .3) !important;
+
+          &:hover {
+            box-shadow: 0 0 17px rgba(200, 16, 46, .45) !important;
+          }
+        }
+      }
+    }
+  }
+}

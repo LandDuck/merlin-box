@@ -246,7 +246,9 @@ async function buildLess(options = {}) {
         filename: LESS_ENTRY,
         compress: minify
     });
-    const css = result.css.replace(/\.\.\/\.\.\//g, "../");
+    const css = result.css
+        .replace(/\.\.\/\.\.\/\.\.\//g, "../")
+        .replace(/\.\.\/\.\.\//g, "../");
     const outputCss = banner ? `${banner}\n${css}` : css;
     await fs.mkdir(path.dirname(output), {
         recursive: true

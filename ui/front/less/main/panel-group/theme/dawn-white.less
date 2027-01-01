@@ -1,0 +1,111 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../../common.less";
+//----------晨曦白----------
+body[data-theme="dawn-white"] {
+  .page-main {
+    .panel-group {
+      .panel {
+        background-color: #FFFFFF !important;
+        outline-color: rgba(71, 85, 105, 0.16) !important;
+      }
+
+
+      .blacklist-icon {
+        background-color: transparent !important;
+      }
+
+      .whitelist-icon {
+        background-color: transparent !important;
+      }
+
+      .icon-host {
+        background-color: transparent !important;
+      }
+
+      .base-config-icon {
+        background-color: transparent !important;
+      }
+
+      .dns-config-icon {
+        background-color: transparent !important;
+      }
+
+      .sinkhole-icon {
+        background-color: transparent !important;
+      }
+
+      .panel-editor {
+        color: #475569 !important;
+        background-color: #F8FAFC !important;
+        border-color: rgba(71, 85, 105, 0.16) !important;
+
+        &::placeholder {
+          color: #64748B !important;
+        }
+
+        &:focus {
+          border-color: rgba(37, 99, 235, .5) !important;
+          box-shadow: 0 0 12px rgba(37, 99, 235, .15) !important;
+        }
+
+        &.error {
+          border-color: rgba(220, 38, 38, .65) !important;
+          background-color: rgba(220, 38, 38, .08) !important;
+          outline-color: rgba(220, 38, 38, .65) !important;
+          box-shadow: 0 0 0 1px rgba(220, 38, 38, .25), 0 0 18px rgba(220, 38, 38, .25) !important;
+        }
+      }
+
+      .hint {
+        color: #64748B !important;
+      }
+
+      .apply-button {
+        background-color: #2563EB !important;
+        color: #FFFFFF !important;
+
+        &:hover {
+          background-color: #1D4ED8 !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  //----------晨曦白----------
+  body[data-theme="dawn-white"] {
+    .page-main {
+      .panel-group {
+        .panel-editor {
+          &:focus {
+            box-shadow: 0 0 9px rgba(37, 99, 235, .15) !important;
+          }
+
+          &.error {
+            box-shadow: 0 0 0 1px rgba(220, 38, 38, .25), 0 0 14px rgba(220, 38, 38, .25) !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+

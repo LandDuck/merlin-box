@@ -395,13 +395,13 @@ class BaseConfig extends React.Component {
      * @return
      */
     render() {
-        return this.state.inited ? <div className="domain-config base-config mb-item">
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon base-config-icon"/>
+        return this.state.inited ? <div className="panel-group base-config mb-item">
+            <div className="panel">
+                <div className="section-title">
+                    <span className="base-config-icon"/>
                     <h3>基础选项</h3>
                 </div>
-                <div className="domain-editor">
+                <div className="panel-editor">
                     <div className="item">
                         <div className="item-name">
                             启用IPV6
@@ -505,12 +505,12 @@ class BaseConfig extends React.Component {
                     </div>
                 </div>
             </div>
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon dns-config-icon"/>
+            <div className="panel">
+                <div className="section-title">
+                    <span className="dns-config-icon"/>
                     <h3>DNS/IP分流</h3>
                 </div>
-                <div className="domain-editor">
+                <div className="panel-editor">
                     <div className="item">
                         <div className="item-name">
                             直连DNS1
@@ -576,7 +576,7 @@ class BaseConfig extends React.Component {
                         </div>
                     </div>
                 </div>
-                <div className="domain-editor">
+                <div className="panel-editor">
                     <div className="item">
                         <div className="item-name">
                             域名分流模式

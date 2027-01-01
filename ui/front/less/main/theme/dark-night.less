@@ -1,0 +1,155 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+//----------暗夜黑----------
+body[data-theme="dark-night"] {
+  .page-main {
+    .tab-group {
+      .tab-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+
+        a {
+          color: #C4C4CD !important;
+          border-bottom-color: transparent !important;
+
+          &:hover {
+            color: #F4F4F5 !important;
+            background-color: #141417 !important;
+          }
+
+          &.active {
+            color: #A5B4FC !important;
+            border-bottom-color: #A5B4FC !important;
+            background-color: rgba(99, 102, 241, 0.06) !important;
+          }
+        }
+      }
+    }
+
+    .rt-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0) 70%) !important;
+    }
+
+    .lb-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0) 70%) !important;
+    }
+
+    .hero-header {
+      .logout-btn {
+        background-color: #18181C !important;
+        color: #F4F4F5 !important;
+
+        &:hover {
+          background-color: #27272E !important;
+        }
+      }
+
+      .hero-title {
+        color: #F4F4F5 !important;
+      }
+
+      .hero-description {
+        color: #C4C4CD !important;
+      }
+    }
+
+    .system-card {
+      background-color: #18181C !important;
+      outline-color: rgba(255, 255, 255, .08) !important;
+
+      .stat-label {
+        color: #C4C4CD !important;
+      }
+
+      .stat-value {
+        color: #F4F4F5 !important;
+
+        &.danger {
+          color: #FFB4AB !important;
+        }
+      }
+
+      .status-dot {
+        background-color: #4AE176 !important;
+      }
+
+      .speed {
+        color: #A5B4FC !important;
+      }
+
+      .latency {
+        color: #4AE176 !important;
+      }
+
+      .system-actions {
+        border-top-color: rgba(255, 255, 255, .1) !important;
+      }
+
+      .btn-primary {
+        background-color: #5558DB !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 15px rgba(99, 102, 241, .3) !important;
+
+        &:hover {
+          background-color: #6366E8 !important;
+          box-shadow: 0 0 22px rgba(99, 102, 241, .45) !important;
+        }
+      }
+
+      .btn-secondary {
+        background-color: transparent !important;
+        color: #F4F4F5 !important;
+        border-color: rgba(255, 255, 255, .2) !important;
+
+        &:hover {
+          background-color: rgba(165, 180, 252, 0.08) !important;
+        }
+      }
+    }
+
+    .section-title {
+      h2, h3 {
+        color: #F4F4F5 !important;
+      }
+
+      span {
+        //background-color: #C4C4CD !important;
+      }
+    }
+
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  //----------暗夜黑----------
+  body[data-theme="dark-night"] {
+    .page-main {
+      .system-card {
+        .btn-primary {
+          box-shadow: 0 0 11px rgba(99, 102, 241, .3) !important;
+
+          &:hover {
+            box-shadow: 0 0 17px rgba(99, 102, 241, .45) !important;
+          }
+        }
+      }
+    }
+  }
+}
+

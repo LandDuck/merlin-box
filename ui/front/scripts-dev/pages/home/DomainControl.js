@@ -234,14 +234,14 @@ class DomainControl extends React.Component {
      * @return
      */
     render() {
-        return <div className="domain-config  mb-item">
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon blacklist-icon"/>
+        return <div className="panel-group  mb-item">
+            <div className="panel">
+                <div className="section-title">
+                    <span className="blacklist-icon"/>
                     <h3>域名黑名单</h3>
                 </div>
                 <textarea
-                    className={`domain-editor ${this.state.blacklistError ? "error" : ""}`}
+                    className={`panel-editor ${this.state.blacklistError ? "error" : ""}`}
                     placeholder={"example.com\ntracker.net\nads.provider.io"}
                     value={this.state.blacklist}
                     onChange={(e) => {
@@ -263,13 +263,13 @@ class DomainControl extends React.Component {
                     </button>
                 </div>
             </div>
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon whitelist-icon"/>
+            <div className="panel">
+                <div className="section-title">
+                    <span className="whitelist-icon"/>
                     <h3>域名白名单</h3>
                 </div>
                 <textarea
-                    className={`domain-editor ${this.state.whitelistError ? "error" : ""}`}
+                    className={`panel-editor ${this.state.whitelistError ? "error" : ""}`}
                     placeholder={"example.com\napi.internal\n*.corp.local"}
                     value={this.state.whitelist}
                     onChange={(e) => {
@@ -291,13 +291,13 @@ class DomainControl extends React.Component {
                     </button>
                 </div>
             </div>
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon sinkhole-icon"/>
+            <div className="panel">
+                <div className="section-title">
+                    <span className="sinkhole-icon"/>
                     <h3>域名屏蔽</h3>
                 </div>
                 <textarea
-                    className={`domain-editor ${this.state.blocklistError ? "error" : ""}`}
+                    className={`panel-editor ${this.state.blocklistError ? "error" : ""}`}
                     placeholder={"malware-site.ru\nphishing-link.com"}
                     value={this.state.blocklist}
                     onChange={(e) => {
@@ -319,13 +319,13 @@ class DomainControl extends React.Component {
                     </button>
                 </div>
             </div>
-            <div className="domain-panel">
-                <div className="panel-title">
-                    <span className="title-icon icon-host"/>
+            <div className="panel">
+                <div className="section-title">
+                    <span className="icon-host"/>
                     <h3>自定义 HOST</h3>
                 </div>
                 <textarea
-                    className={`domain-editor ${this.state.hostlistError ? "error" : ""}`}
+                    className={`panel-editor ${this.state.hostlistError ? "error" : ""}`}
                     placeholder={"192.168.10.11 dev.example.local\n10.0.0.2 api.internal"}
                     value={this.state.hostlist}
                     onChange={(e) => {

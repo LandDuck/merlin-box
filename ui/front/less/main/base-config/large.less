@@ -1,0 +1,54 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@import "../../common.less";
+
+.page-main {
+  .base-config {
+    .panel-editor {
+      height: auto;
+
+      .item {
+        gap: 16px;
+        height: 32px;
+        align-self: stretch;
+        justify-content: space-between;
+        align-items: center;
+        display: flex;
+        margin-bottom: 16px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .item-name {
+          width: 105px;
+          flex-shrink: 0;
+        }
+
+        .item-comp {
+          flex: 1;
+          min-width: 0;
+          overflow: hidden;
+          display: flex;
+          //往右
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+}

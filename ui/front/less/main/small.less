@@ -1,0 +1,233 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@import "../common.less";
+
+@media screen and (max-width: @mobile-threshold-value) {
+  .page-main {
+    padding: 0 12px;
+
+    .tab-group {
+      margin-bottom: 18px;
+      min-width: 0;
+
+      .tab-bar {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 15px;
+        gap: 3px;
+        justify-content: flex-start;
+        overflow-x: auto;
+
+        a {
+          font-size: 12px;
+          line-height: 20px;
+          border-bottom: 2px solid transparent;
+          margin-bottom: -1px;
+          border-radius: 3px 3px 0 0;
+          padding: 8px 12px;
+        }
+      }
+    }
+
+    .mb-item {
+      margin-bottom: 18px;
+    }
+
+    .inner {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .rt-gradient {
+      border-radius: 9999px;
+      width: 100%;
+      height: 320px;
+      right: 0;
+      top: 0;
+    }
+
+    .lb-gradient {
+      border-radius: 9999px;
+      width: 100%;
+      height: 320px;
+      left: 0;
+      bottom: 0;
+    }
+
+    .hero-header {
+      gap: 6px;
+      padding: 56px 0 24px;
+
+      .hero-title {
+        font-size: 28px;
+        line-height: 36px;
+        overflow-wrap: anywhere;
+      }
+
+      .hero-description {
+        font-size: 14px;
+        line-height: 20px;
+        width: 100%;
+      }
+
+      .theme-select {
+        width: 80px;
+        right: 160px;
+        top: 8px;
+      }
+
+      .logout-btn {
+        border-radius: 9px;
+        top: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        line-height: 20px;
+
+        &.change-pwd-btn {
+          right: 80px;
+        }
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+    }
+
+    .system-card {
+      padding: 18px;
+      gap: 18px;
+      border-radius: 9px;
+      outline: 1px solid rgba(255, 255, 255, .08);
+      outline-offset: -1px;
+      backdrop-filter: blur(7px);
+
+      .system-status {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .system-stat {
+        gap: 3px;
+
+        &:nth-child(2) {
+          display: none;
+        }
+
+        &:last-child, &:nth-last-child(2), &:nth-last-child(3) {
+          width: auto;
+        }
+      }
+
+      .stat-label {
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.6px;
+      }
+
+      .stat-value {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .status {
+        gap: 6px;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+      }
+
+      .system-actions {
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .btn-primary, .btn-secondary {
+        border-radius: 9px;
+        height: 40px;
+        padding: 0 12px;
+        gap: 6px;
+        font-size: 12px;
+        justify-content: center;
+      }
+
+      .btn-primary {
+        box-shadow: 0 0 11px rgba(14, 165, 255, .3);
+
+        &:hover {
+          box-shadow: 0 0 17px rgba(14, 165, 255, .45);
+        }
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, .2);
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+
+      .icon-play {
+        width: 8px;
+        height: 9px;
+      }
+
+      .icon-reboot {
+        width: 10px;
+        height: 10px;
+      }
+
+      .icon-update {
+        width: 13px;
+        height: 10px;
+      }
+
+      .icon-check {
+        width: 15px;
+        height: 15px;
+      }
+
+      .icon-stop {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    .section-title {
+      gap: 9px;
+
+      h2, h3 {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      span {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+  }
+}

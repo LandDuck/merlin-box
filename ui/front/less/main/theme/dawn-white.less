@@ -1,0 +1,155 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../common.less";
+//----------晨曦白----------
+body[data-theme="dawn-white"] {
+  .page-main {
+    .tab-group {
+      .tab-bar {
+        border-bottom-color: rgba(71, 85, 105, 0.16) !important;
+
+        a {
+          color: #475569 !important;
+          border-bottom-color: transparent !important;
+
+          &:hover {
+            color: #1E293B !important;
+            background-color: #F8FAFC !important;
+          }
+
+          &.active {
+            color: #2563EB !important;
+            border-bottom-color: #2563EB !important;
+            background-color: rgba(37, 99, 235, 0.06) !important;
+          }
+        }
+      }
+    }
+
+    .rt-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%) !important;
+    }
+
+    .lb-gradient {
+      background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%) !important;
+    }
+
+    .hero-header {
+      .logout-btn {
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
+
+        &:hover {
+          background-color: #EEF2F7 !important;
+        }
+      }
+
+      .hero-title {
+        color: #1E293B !important;
+      }
+
+      .hero-description {
+        color: #475569 !important;
+      }
+
+    }
+
+    .system-card {
+      background-color: #FFFFFF !important;
+      outline-color: rgba(71, 85, 105, 0.16) !important;
+
+      .stat-label {
+        color: #475569 !important;
+      }
+
+      .stat-value {
+        color: #1E293B !important;
+
+        &.danger {
+          color: #B91C1C !important;
+        }
+      }
+
+      .status-dot {
+        background-color: #15803D !important;
+      }
+
+      .speed {
+        color: #2563EB !important;
+      }
+
+      .latency {
+        color: #15803D !important;
+      }
+
+      .system-actions {
+        border-top-color: rgba(71, 85, 105, 0.16) !important;
+      }
+
+      .btn-primary {
+        background-color: #2563EB !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 15px rgba(37, 99, 235, .3) !important;
+
+        &:hover {
+          background-color: #1D4ED8 !important;
+          box-shadow: 0 0 22px rgba(37, 99, 235, .45) !important;
+        }
+      }
+
+      .btn-secondary {
+        background-color: transparent !important;
+        color: #1E293B !important;
+        border-color: rgba(71, 85, 105, 0.2) !important;
+
+        &:hover {
+          background-color: rgba(37, 99, 235, 0.08) !important;
+        }
+      }
+    }
+
+    .section-title {
+      h2, h3 {
+        color: #1E293B !important;
+      }
+
+      span {
+        //background-color: #475569 !important;
+      }
+    }
+
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  //----------晨曦白----------
+  body[data-theme="dawn-white"] {
+    .page-main {
+      .btn-primary {
+        box-shadow: 0 0 11px rgba(37, 99, 235, .3) !important;
+
+        &:hover {
+          box-shadow: 0 0 17px rgba(37, 99, 235, .45) !important;
+        }
+      }
+    }
+  }
+}
+
+

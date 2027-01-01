@@ -1,0 +1,370 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@import "../common.less";
+
+.page-main {
+  padding: 0 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  .tab-group {
+    position: relative;
+    margin-bottom: 24px;
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /*overflow-x: auto;*/
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+      gap: 4px;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      a {
+        flex-shrink: 0;
+        padding: 10px 20px;
+        color: #BEC7D4;
+        font-size: 14px;
+        line-height: 24px;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        border-radius: 4px 4px 0 0;
+        transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+        white-space: nowrap;
+
+        &:hover {
+          color: #DCE2F7;
+          background: rgba(255, 255, 255, 0.05);
+        }
+
+        &.active {
+          color: #0EA5FF;
+          border-bottom-color: #0EA5FF;
+          background: rgba(14, 165, 255, 0.06);
+        }
+      }
+    }
+  }
+
+  .inner {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .mb-item {
+    margin-bottom: 24px;
+  }
+
+  .rt-gradient {
+    width: 600px;
+    height: 600px;
+    right: -100px;
+    top: -100px;
+    position: absolute;
+    background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(14, 165, 255, 0.10) 0%, rgba(14, 165, 255, 0) 70%);
+    border-radius: 9999px;
+  }
+
+  .lb-gradient {
+    width: 600px;
+    height: 600px;
+    left: -100px;
+    bottom: -100px;
+    position: absolute;
+    background: radial-gradient(ellipse 70.71% 70.71% at 50.00% 50.00%, rgba(14, 165, 255, 0.10) 0%, rgba(14, 165, 255, 0) 70%);
+    border-radius: 9999px;
+  }
+
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 0;
+    position: relative;
+
+    .hero-title {
+      margin: 0;
+      color: #DCE2F7;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 56px;
+      text-align: center;
+    }
+
+    .hero-description {
+      width: 576px;
+      max-width: 100%;
+      margin: 0;
+      color: #BEC7D4;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      text-align: center;
+    }
+
+    .theme-select {
+      width: 88px;
+      position: absolute;
+      right: 180px;
+      top: 10px;
+    }
+
+    .logout-btn {
+      position: absolute;
+      right: 0;
+      top: 10px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .08);
+      color: #DCE2F7;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      cursor: pointer;
+      transition: .2s ease;
+
+      &.change-pwd-btn {
+        right: 90px;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, .15);
+      }
+
+      //按下
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+  }
+
+  .system-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    outline: 1px solid rgba(255, 255, 255, .08);
+    outline-offset: -1px;
+    backdrop-filter: blur(9px);
+
+    .system-status {
+      display: flex;
+      gap: 32px;
+    }
+
+    .system-stat {
+      min-width: 0;
+      /*flex: 1;*/
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      &:first-child, &:nth-child(2) {
+        flex: 1;
+      }
+
+      &:last-child, &:nth-last-child(2), &:nth-last-child(3) {
+        width: 80px;
+      }
+    }
+
+    .stat-label {
+      color: #BEC7D4;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      //display: flex;
+      align-items: center;
+      color: #DCE2F7;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+
+      &.danger {
+        color: #FFB4AB;
+      }
+
+      min-width: 0;
+      display: block; // 不用 flex 时，省略号最稳定
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .status {
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4AE176;
+    }
+
+    .speed {
+      color: #97CBFF;
+    }
+
+    .latency {
+      color: #4AE176;
+    }
+
+    .system-actions {
+      display: flex;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      height: 50px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s ease;
+
+      span {
+        background-size: 100% 100%;
+      }
+    }
+
+    .btn-primary {
+      border: none;
+      background: #0EA5FF;
+      color: #00385C;
+      box-shadow: 0 0 15px rgba(14, 165, 255, .3);
+
+      &:hover {
+        background: #38BDF8;
+        box-shadow: 0 0 22px rgba(14, 165, 255, .45);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #DCE2F7;
+      border: 1px solid rgba(255, 255, 255, .2);
+
+      &:hover {
+        background: rgba(255, 255, 255, .08);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+
+    .icon-play {
+      width: 10px;
+      height: 12px;
+      /*border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;*/
+      background-image: url("../../images/icon-start.svg");
+      /*border-left: 9px solid #00385C;*/
+    }
+
+    .icon-reboot {
+      width: 13px;
+      height: 13px;
+      /*border: 2px solid #DCE2F7;
+      border-radius: 50%;*/
+      background-image: url("../../images/icon-restart.svg");
+    }
+
+    .icon-update {
+      width: 17px;
+      height: 13px;
+      /*border: 2px solid #DCE2F7;
+      border-radius: 50%;*/
+      background-image: url("../../images/icon-update.svg");
+    }
+
+    .icon-check {
+      width: 20px;
+      height: 20px;
+      /*border: 2px solid #DCE2F7;
+      border-radius: 50%;*/
+      background-image: url("../../images/icon-check.svg");
+    }
+
+    .icon-stop {
+      width: 13px;
+      height: 13px;
+      /*border: 2px solid #DCE2F7;
+      border-radius: 50%;*/
+      background-image: url("../../images/icon-stop.svg");
+    }
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h2, h3 {
+      margin: 0;
+      color: #DCE2F7;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 28px;
+    }
+
+    span {
+      background-size: 100% 100%;
+      width: 20px;
+      height: 20px;
+      background-color: transparent;
+      display: block;
+      /*background: #97CBFF;*/
+      //background-image: url("../../images/icon-node-title.svg");
+    }
+  }
+
+
+}

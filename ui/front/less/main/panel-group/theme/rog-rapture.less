@@ -1,0 +1,110 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@import "../../../common.less";
+//----------红黑电竞风----------
+body[data-theme="rog-rapture"] {
+  .page-main {
+    .panel-group {
+      .panel {
+        background-color: #1C1C20 !important;
+        outline-color: rgba(255, 255, 255, .08) !important;
+      }
+
+
+
+      .blacklist-icon {
+        background-color: transparent !important;
+      }
+
+      .whitelist-icon {
+        background-color: transparent !important;
+      }
+
+      .icon-host {
+        background-color: transparent !important;
+      }
+
+      .base-config-icon {
+        background-color: transparent !important;
+      }
+
+      .dns-config-icon {
+        background-color: transparent !important;
+      }
+
+      .sinkhole-icon {
+        background-color: transparent !important;
+      }
+
+      .panel-editor {
+        color: #C4C4CC !important;
+        background-color: rgba(10, 10, 12, .4) !important;
+        border-color: rgba(255, 255, 255, .08) !important;
+
+        &::placeholder {
+          color: #888892 !important;
+        }
+
+        &:focus {
+          border-color: rgba(255, 113, 133, .5) !important;
+          box-shadow: 0 0 12px rgba(255, 113, 133, .15) !important;
+        }
+
+        &.error {
+          border-color: rgba(255, 0, 0, .65) !important;
+          background-color: rgba(255, 0, 0, .08) !important;
+          outline-color: rgba(255, 0, 0, .65) !important;
+          box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 18px rgba(255, 0, 0, .25) !important;
+        }
+      }
+
+      .hint {
+        color: rgba(196, 196, 204, .6) !important;
+      }
+
+      .apply-button {
+        background-color: #C8102E !important;
+        color: #FFFFFF !important;
+
+        &:hover {
+          background-color: #E32646 !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: @mobile-threshold-value) {
+  //----------红黑电竞风----------
+  body[data-theme="rog-rapture"] {
+    .page-main {
+      .panel-group {
+        .panel-editor {
+          &:focus {
+            box-shadow: 0 0 9px rgba(255, 113, 133, .15) !important;
+          }
+
+          &.error {
+            box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 14px rgba(255, 0, 0, .25) !important;
+          }
+        }
+      }
+    }
+  }
+}

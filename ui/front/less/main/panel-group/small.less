@@ -1,0 +1,118 @@
+/*
+ * # merlin-box - A sing-box + smartdns routing and proxy script solution for ASUSWRT-Merlin routers.
+ * # Copyright (C) 2027 LandDuck <https://github.com/LandDuck/>
+ * #
+ * # This program is free software: you can redistribute it and/or modify
+ * # it under the terms of the GNU General Public License as published by
+ * # the Free Software Foundation, either version 3 of the License, or
+ * # (at your option) any later version.
+ * #
+ * # This program is distributed in the hope that it will be useful,
+ * # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * # GNU General Public License for more details.
+ * #
+ * # You should have received a copy of the GNU General Public License
+ * # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+@import "../../common.less";
+
+@media screen and (max-width: @mobile-threshold-value) {
+  .page-main {
+    .panel-group {
+      gap: 18px;
+      grid-template-columns: minmax(0, 1fr);
+
+      .panel {
+        padding: 18px;
+        border-radius: 9px;
+        outline: 1px solid rgba(255, 255, 255, .08);
+        outline-offset: -1px;
+        backdrop-filter: blur(7px);
+        min-width: 0;
+
+        .panel-editor:not(:last-child) {
+          margin-bottom: 12px;
+        }
+      }
+
+
+      .blacklist-icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      .whitelist-icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      .icon-host {
+        width: 15px;
+        height: 15px;
+      }
+
+      .base-config-icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      .dns-config-icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      .sinkhole-icon {
+        width: 15px;
+        height: 15px;
+      }
+
+      .panel-editor {
+        padding: 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, .08);
+        font-size: 12px;
+        line-height: 17px;
+        width: 100%;
+        min-width: 0;
+        height: 220px;
+
+        &:focus {
+          box-shadow: 0 0 9px rgba(151, 203, 255, .15);
+        }
+
+        &.error {
+          box-shadow: 0 0 0 1px rgba(255, 0, 0, .25), 0 0 14px rgba(255, 0, 0, .25);
+        }
+
+        &::-webkit-scrollbar {
+          width: 0px;
+          height: 0px;
+        }
+      }
+
+      .panel-footer {
+        padding-top: 9px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hint {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .apply-button {
+        padding: 9px 18px;
+        border-radius: 9px;
+        font-size: 12px;
+        line-height: 16px;
+        min-width: 75px;
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+    }
+  }
+}
